@@ -249,6 +249,12 @@ ZoolMainWindow{
         }
     }
     ZoolAppSettings{id: apps}
+    //Runik/TV: los paneles izquierdo y derecho no se muestran a la vez
+    Connections{
+        target: apps
+        function onShowLatIzqChanged(){ if(apps.showLatIzq && apps.showLatDer)apps.showLatDer=false }
+        function onShowLatDerChanged(){ if(apps.showLatDer && apps.showLatIzq)apps.showLatIzq=false }
+    }
     ZoolRemoteDataManager{id: zrdm}
     ZoolFileDataManager{id: zfdm}
     ZoolDataSheet{id: zds}
@@ -427,7 +433,7 @@ ZoolMainWindow{
                 anchors.bottom: xBottomBar.top
                 Rectangle{
                     id: xLatIzq
-                    width: xApp.width*0.2
+                    width: xApp.width*0.4 //Runik/TV: el doble de ancho
                     height: parent.height
                     color: apps.backgroundColor
                     visible: apps.showLatIzq
@@ -587,7 +593,7 @@ ZoolMainWindow{
                 }
                 Item{
                     id: xLatDer
-                    width: xApp.width*0.2
+                    width: xApp.width*0.4 //Runik/TV: el doble de ancho
                     height: parent.height
                     visible: apps.showLatDer //Runik/TV: Ctrl+Right muestra/oculta
 
@@ -729,6 +735,7 @@ ZoolMainWindow{
         menuBar.aMenuItems.push(menuRuedaZodiacal)
 
 
+        if(apps.showLatIzq && apps.showLatDer)apps.showLatDer=false
         //Runik: los archivos JSON se buscan y guardan en Documents/Zool
         if(!u.folderExist(u.zoolFolder())){
             u.mkdir(u.zoolFolder())
