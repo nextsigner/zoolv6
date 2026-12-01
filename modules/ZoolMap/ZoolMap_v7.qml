@@ -461,10 +461,11 @@ Rectangle{
         //visible: false
         ZoolMapAspsView{
             id: panelAspects
+            //Runik/TV: abajo a la izquierda de toda la ventana, por encima de los paneles
             anchors.bottom: parent.bottom
             anchors.left: parent.left
-            anchors.leftMargin: xLatIzq.visible?0:0-xLatIzq.width
-            parent: xMed
+            parent: capa101
+            z: 1000
             //visible: false
             //visible: r.objectName==='sweg'
         }
@@ -474,7 +475,7 @@ Rectangle{
             anchors.topMargin: !apps.showAspPanelBack?0:height*0.5-(app.fs)
             parent: xMed
             anchors.left: parent.left
-            anchors.leftMargin: xLatIzq.visible?width:width-xLatIzq.width
+            anchors.leftMargin: width
             transform: Scale{ xScale: -1 }
             rotation: 180
             //z: panelAspects.z+1

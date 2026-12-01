@@ -25,8 +25,8 @@ Rectangle{
     Settings{
         id: s
         //fileName: './modules/ZoolElementsView/ZoolElementsView.cfg'
-        location: 'file://'+(u.getPath(4)+'/zoolv6_ZoolElementsView.cfg')
-        property real zoom: 1.0
+        location: 'file://'+(u.getPath(4)+'/zoolv6_ZoolElementsView_tv.cfg')
+        property real zoom: 1.3 //Runik/TV: 30% más grande al iniciar
     }
 
     Row{

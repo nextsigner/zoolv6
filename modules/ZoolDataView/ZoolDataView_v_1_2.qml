@@ -11,14 +11,15 @@ import comps.FocusSen 1.0
 Rectangle {
     id: r
     width: parent.width
-    height: app.fs*1.875 //Runik/TV: 25% más grande (antes app.fs*1.5)
+    //Runik/TV: los datos pasan a otro renglón si no entran en el ancho
+    height: Math.max(app.fs*1.875, row.height+app.fs*0.3)
     color: apps.backgroundColor
     border.width: 1
     border.color: apps.fontColor
 
     property string stringMiddleSeparator: 'VN'
     property url uItemGrabber
-    property int fs: app.fs*0.625
+    property int fs: app.fs*0.8 //Runik/TV: letra más grande (antes app.fs*0.5)
     property var atLeft: []
     property var atRight: []
     property string uExtIdLoaded: ''
@@ -63,16 +64,15 @@ Rectangle {
             color: apps.houseColorBack
         }
     }
-    Row{
+    Flow{
         id: row
-        width: rowDataLeft.width+xSep.width+rowDataRight.width+spacing*2
+        width: r.width-app.fs*0.5
         spacing: app.fs*0.15
         anchors.centerIn: parent
-        visible: !tResizeFs.running
-        Row{
+        Flow{
             id: rowDataLeft
+            width: row.width
             spacing: app.fs*0.15
-            anchors.verticalCenter: parent.verticalCenter
             Rectangle{
                 id: cell0
                 width: txtRow0.contentWidth+app.fs*0.3
@@ -81,7 +81,6 @@ Rectangle {
                 border.width: 2//modelData==='@'?0:1
                 border.color: apps.fontColor
                 radius: app.fs*0.1
-                anchors.verticalCenter: parent.verticalCenter
                 visible: zm.isDataDiff
                 property int cellIndex: -1
                 property string txtData: '<b>Sin guardar</b>'
@@ -129,9 +128,8 @@ Rectangle {
         }
         Item{
             id: xSep
-            width: txtSep.contentWidth+app.fs*0.3+border.width
-            height: txtSep.contentHeight+app.fs*0.3+border.width
-            anchors.verticalCenter: parent.verticalCenter
+            width: txtSep.contentWidth+app.fs*0.3+bgSep.border.width
+            height: txtSep.contentHeight+app.fs*0.3+bgSep.border.width
             visible: r.atRight.length>0
             z:-100
             Rectangle{
@@ -164,7 +162,7 @@ Rectangle {
                 id: txtSep
                 text: '<b>'+r.stringMiddleSeparator+'</b>'
                 //font.pixelSize: !app.backIsSaved?r.height*0.35:r.height*0.5
-                font.pixelSize: r.height*0.5
+                font.pixelSize: r.fs*1.2
                 color: apps.backgroundColor
                 anchors.centerIn: parent
                 z:11
@@ -218,10 +216,10 @@ Rectangle {
 
 
         }
-        Row{
+        Flow{
             id: rowDataRight
+            width: row.width-(xSep.visible?xSep.width+row.spacing:0)
             spacing: app.fs*0.15
-            anchors.verticalCenter: parent.verticalCenter
         }
     }
     Rectangle{
@@ -241,7 +239,6 @@ Rectangle {
             border.width: 2//modelData==='@'?0:1
             border.color: apps.fontColor
             radius: app.fs*0.1
-            anchors.verticalCenter: parent.verticalCenter
             visible: app.t!=='dirprim'&&app.t!=='progsec'?true:!xCellData.isExt?
                                                                (
                                                                    cellIndex<6
@@ -428,7 +425,7 @@ Rectangle {
     //    }
     Timer{
         id: tResizeFs
-        running: row.width>xApp.width
+        running: false //Runik/TV: ya no se achica la letra, se usa otro renglón
         repeat: true
         interval: 50
         onTriggered: {
@@ -446,7 +443,7 @@ Rectangle {
     MenuSep{id:mSep}
     function setDataView(sep, aL, aR){
         //row.visible=false
-        r.fs=r.height*0.5
+        r.fs=app.fs*0.8
         r.stringMiddleSeparator=sep
         r.atLeft=aL
         r.atRight=aR
@@ -530,7 +527,7 @@ Rectangle {
 
     }
     function clearExtData(){
-        r.fs=r.height*0.5
+        r.fs=app.fs*0.8
         r.stringMiddleSeparator=''
         r.atRight=[]
         updateDataView()
