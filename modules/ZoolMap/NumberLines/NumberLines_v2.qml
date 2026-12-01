@@ -63,9 +63,9 @@ Rectangle{
             rotation: index*10
             anchors.centerIn: parent
             Rectangle{
-                width: app.fs*0.5
+                width: app.fs*0.32 //Runik/TV: más chicos, igual que las rayitas (antes 0.5)
                 height: width
-                x:r.mode===1?0-width-app.fs*0.1:0+width-app.fs*0.1
+                x:r.mode===1?0-width-app.fs*0.064:0+width-app.fs*0.064
                 y:0-width*0.5
                 radius: width*0.5
                 color: 'transparent'

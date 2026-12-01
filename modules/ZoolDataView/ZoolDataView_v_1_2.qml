@@ -12,7 +12,7 @@ Rectangle {
     id: r
     width: parent.width
     //Runik/TV: los datos pasan a otro renglón si no entran en el ancho
-    height: Math.max(app.fs*1.875, row.height+app.fs*0.3)
+    height: Math.max(app.fs*1.875, (gridDatos.visible?gridDatos.height*gridDatos.scale:row.height)+app.fs*0.3)
     color: apps.backgroundColor
     border.width: 1
     border.color: apps.fontColor
@@ -64,11 +64,54 @@ Rectangle {
             color: apps.houseColorBack
         }
     }
+    //Runik/TV: con carta exterior (Rev. Solar, Tránsitos, métodos) los datos van en
+    //2 filas encolumnadas: fila 1 carta interior, fila 2 carta exterior.
+    Grid{
+        id: gridDatos
+        anchors.centerIn: parent
+        columns: 1
+        rowSpacing: app.fs*0.1
+        columnSpacing: app.fs*0.15
+        verticalItemAlignment: Grid.AlignVCenter
+        visible: r.atRight.length>0
+        scale: Math.min(1.0, (r.width-app.fs*0.5)/Math.max(1, width))
+    }
+    Component{
+        id: compSepCell
+        Rectangle{
+            width: txtSepCell.contentWidth+app.fs*0.3
+            height: txtSepCell.contentHeight+app.fs*0.3
+            color: apps.fontColor
+            radius: app.fs*0.1
+            Text{
+                id: txtSepCell
+                text: '<b>'+r.stringMiddleSeparator+'</b>'
+                font.pixelSize: r.fs
+                color: apps.backgroundColor
+                anchors.centerIn: parent
+            }
+            MouseArea{
+                anchors.fill: parent
+                acceptedButtons: Qt.AllButtons
+                onClicked: function(mouse){
+                    if(mouse.button===Qt.RightButton){
+                        mSep.stringMiddleSep=r.stringMiddleSeparator
+                        mSep.popup()
+                    }
+                }
+            }
+        }
+    }
+    Component{
+        id: compVacio
+        Item{width: 1; height: 1}
+    }
     Flow{
         id: row
         width: r.width-app.fs*0.5
         spacing: app.fs*0.15
         anchors.centerIn: parent
+        visible: !gridDatos.visible
         Flow{
             id: rowDataLeft
             width: row.width
@@ -459,6 +502,41 @@ Rectangle {
         }
         let aL=r.atLeft
         let aR=r.atRight
+        let viejos=[]
+        for(i=0; i<gridDatos.children.length;i++)viejos.push(gridDatos.children[i])
+        for(i=0; i<viejos.length;i++){
+            viejos[i].parent=null
+            viejos[i].destroy()
+        }
+        if(aR.length>0){
+            //Runik/TV: 2 filas encolumnadas
+            let esMetodo=(app.t==='dirprim'||app.t==='progsec')
+            let vL=[], vR=[]
+            for(i=0; i < aL.length;i++){
+                if(!esMetodo || i<6)vL.push(i)
+            }
+            for(i=0; i < aR.length;i++){
+                let ci=i+aL.length-1
+                if(!esMetodo || ci<3+aL.length-1)vR.push(i)
+            }
+            let n=Math.max(vL.length, vR.length)
+            gridDatos.columns=n+1
+            if(zm.isDataDiff){
+                compCellData.createObject(gridDatos, {txtData:'<b>Sin guardar</b>', cellIndex: -1})
+            }else{
+                compVacio.createObject(gridDatos)
+            }
+            for(i=0; i < n;i++){
+                if(i<vL.length)compCellData.createObject(gridDatos, {txtData:aL[vL[i]], cellIndex: vL[i]})
+                else compVacio.createObject(gridDatos)
+            }
+            compSepCell.createObject(gridDatos)
+            for(i=0; i < n;i++){
+                if(i<vR.length)compCellData.createObject(gridDatos, {txtData:aR[vR[i]], cellIndex: vR[i]+aL.length-1, isExt: true})
+                else compVacio.createObject(gridDatos)
+            }
+            return
+        }
         for(i=0; i < aL.length;i++){
             var obj=compCellData.createObject(rowDataLeft, {txtData:aL[i], cellIndex: i})
         }
