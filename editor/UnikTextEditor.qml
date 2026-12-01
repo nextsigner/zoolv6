@@ -15,7 +15,6 @@ Item{
     property int fs: 16
     property color color:apps.fontColor
     property color backgroundColor:apps.backgroundColor
-    property string text:''
 
     property int col: 0
     property int lin: 0
