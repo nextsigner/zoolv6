@@ -107,7 +107,6 @@ Rectangle {
             border.width: 1
             border.color: index===lv.currentIndex?apps.fontColor:apps.backgroundColor
             //property int a: -1
-            anchors.horizontalCenter: parent.horizontalCenter
             Text{
                 text: a>1?'<b>Año: </b> '+parseInt(r.currentAnioNac + a)+' <b>Edad: </b>'+a+' años.':'<b>Año: </b> '+parseInt(r.currentAnioNac + a)+' <b>Edad: </b>'+a+' año.'
                 font.pixelSize: app.fs*0.5

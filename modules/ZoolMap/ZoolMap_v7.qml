@@ -1378,11 +1378,17 @@ Rectangle{
         let j=JSON.parse(swe.getHousesPos(a, m, d, h, min, gmt, lat, lon, alt, hsys))
         //j.ph=
         j.pc={}
+        //Runik: Swe devuelve rsgdeg (no rsdeg) en las casas
+        for(var ih=1;ih<=12;ih++){
+            if(j.ph['h'+ih] && j.ph['h'+ih].rsdeg===undefined)j.ph['h'+ih].rsdeg=j.ph['h'+ih].rsgdeg
+        }
         let aHousesPos=getJsonPhToArray(j.ph)
         //log.lv('aHousesPos: '+aHousesPos)
         for(var i=0;i<r.aIndexSweBodies.length;i++){
             let jb=JSON.parse(swe.getBodiePosJson(r.aIndexSweBodies[i], a, m, d, h, min, gmt, lon, lat, alt))
             jb['nom']=r.aBodies[i]
+            //Runik: Swe devuelve isRetro (bool); Zool usa retro===0 para retrógrado
+            if(jb.retro===undefined)jb.retro=jb.isRetro?0:1
             jb.ih=getHouseIndexFromArrayDegs(jb.gdec-j.ph.h1.gdec, aHousesPos)
             //jb['ih']=1
             jb.dh=jb.ih

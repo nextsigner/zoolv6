@@ -727,7 +727,8 @@ ApplicationWindow {
                 zoolMap3D.rotCam(1, 'l')
                 return
             }
-            ctrlLeft(true)
+            //Runik/TV: Ctrl+Left muestra/oculta el panel izquierdo (secciones)
+            apps.showLatIzq=!apps.showLatIzq
         }
     }
     function ctrlLeft(ctrl){
@@ -818,7 +819,9 @@ ApplicationWindow {
                 zoolMap3D.rotCam(1, 'r')
                 return
             }
-            ctrlRight(true)
+            //Runik/TV: Ctrl+Right muestra/oculta el panel derecho (lista de cuerpos y casas)
+            apps.showLatDer=!apps.showLatDer
+            if(!apps.showLatDer && apps.zFocus==='xLatDer')apps.zFocus='xMed'
         }
     }
     function ctrlRight(ctrl){

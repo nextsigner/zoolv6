@@ -208,7 +208,7 @@ Menu {
         font.pixelSize: r.fs
 
         // El item ocupa todo el ancho del menú
-        width: parent.width
+        width: parent ? parent.width : implicitWidth
         implicitHeight: r.fs * 1.6
 
         // Soporte para flecha de submenú (opcional pero recomendado)

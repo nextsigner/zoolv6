@@ -278,9 +278,9 @@ ZoolMainWindow{
                     height: parent.height
                     transform: Scale{ xScale: xZoolMap.showDevLines?0.25:1.0; yScale: xZoolMap.showDevLines?0.25:1.0 }
                     color: apps.backgroundColor
-                    x: (xZoolMap.showDevLines?(parent.width*0.5)-width*0.25*0.5:0)-(xLatIzq.visible?0:xLatIzq.width*0.5)
+                    x: (xZoolMap.showDevLines?(parent.width*0.5)-width*0.25*0.5:0)
                     y: xZoolMap.showDevLines?(parent.height*0.5)-height*0.25*0.5:0
-                    clip: xLatIzq.visible//?true
+                    clip: true
                     //ZoolBodies{id: sweg;objectName: 'sweg'; visible: !apps.dev}
                     ZoolMap{
                         id: zm;
@@ -438,13 +438,13 @@ ZoolMainWindow{
                 Item{
                     width: xLatIzq.width;
                     height: 1;
-                    visible: !xLatIzq.visible
+                    visible: false //Runik/TV: al ocultar un panel, xMed usa ese espacio
 
 
                 }
                 Item{
                     id: xMed
-                    width: xApp.width-xLatIzq.width-xLatDer.width
+                    width: xApp.width-(xLatIzq.visible?xLatIzq.width:0)-(xLatDer.visible?xLatDer.width:0)
                     height: parent.height
 
 
@@ -557,10 +557,8 @@ ZoolMainWindow{
                     }
                     */
                     FocusSen{
-                        width: xLatIzq.visible?parent.width:parent.width+xLatIzq.width
-                        //anchors.horizontalCenterOffset: 800//xLatIzq.visible?0:500
+                        width: parent.width
                         anchors.left: parent.left
-                        anchors.leftMargin: xLatIzq.visible?0:0-xLatIzq.width
                         visible: apps.zFocus==='xMed'
                     }
                     Rectangle{
@@ -591,17 +589,26 @@ ZoolMainWindow{
                     id: xLatDer
                     width: xApp.width*0.2
                     height: parent.height
+                    visible: apps.showLatDer //Runik/TV: Ctrl+Right muestra/oculta
 
                     //Chat{id: chat; z: onTop?panelPronEdit.z+1:panelControlsSign.z-1}
                     //PanelControlsSign{id: panelControlsSign}
                     ZoolDataBodies{id: zoolDataBodies}
                     //PanelPronEdit{id: panelPronEdit;}
                     FocusSen{visible: apps.zFocus==='xLatDer'}
-                    ZoolPanelNotifications{
-                        id: zpn
-                        anchors.right: parent.right
-                        anchors.rightMargin: apps.zFocus==='xLatDer'?xLatDer.width:0
-                    }
+                }
+            }
+            //Runik/TV: las notificaciones quedan fuera del panel derecho para verse aunque esté oculto
+            Item{
+                id: xNotificaciones
+                width: xApp.width*0.2
+                anchors.top: zoolDataView.bottom
+                anchors.bottom: xBottomBar.top
+                anchors.right: parent.right
+                ZoolPanelNotifications{
+                    id: zpn
+                    anchors.right: parent.right
+                    anchors.rightMargin: apps.zFocus==='xLatDer'&&apps.showLatDer?xLatDer.width:0
                 }
             }
             //Comps.XDataStatusBar{id: xDataStatusBar}

@@ -44,6 +44,7 @@ Settings{
     property string url: ''
     property string urlBack: ''
     property bool showLatIzq: true
+    property bool showLatDer: false //Runik/TV: panel derecho oculto por defecto (Ctrl+Right)
     property bool showTimes: false
     property bool showLupa: false
     property bool showSWEZ: true
