@@ -18,6 +18,9 @@ Window {
     property bool cargando: true
     property real fs: Math.max(12, Math.min(width, height) * 0.03)
     property var zool: null
+    property string version: {
+        try { return ('' + unik.getFile('version')).replace(/\n/g, '') } catch (e) { return '' }
+    }
 
     function mensajes() {
         try {
@@ -74,12 +77,36 @@ Window {
     Timer { id: tCargar; interval: 300; onTriggered: w.cargar() }
     Component.onCompleted: tCargar.start()
 
-    Text {
+    Column {
         anchors.centerIn: parent
         visible: w.cargando
-        text: "Cargando Zool..."
-        color: "white"
-        font.pixelSize: w.fs * 1.5
+        spacing: w.fs * 0.5
+        Text {
+            text: "<b>Zool</b>"
+            color: "white"
+            font.pixelSize: w.fs * 3
+            anchors.horizontalCenter: parent.horizontalCenter
+        }
+        Text {
+            text: "Aplicación de Astrología\nCreada por Ricardo Martín Pizarro"
+            color: "white"
+            font.pixelSize: w.fs
+            horizontalAlignment: Text.AlignHCenter
+            anchors.horizontalCenter: parent.horizontalCenter
+        }
+        Text {
+            text: "<b>Versión:</b> " + w.version
+            color: "white"
+            font.pixelSize: w.fs
+            anchors.horizontalCenter: parent.horizontalCenter
+        }
+        Item { width: 1; height: w.fs }
+        Text {
+            text: "Cargando Zool..."
+            color: "white"
+            font.pixelSize: w.fs * 1.5
+            anchors.horizontalCenter: parent.horizontalCenter
+        }
     }
 
     // ---------- Panel de error / registro ----------

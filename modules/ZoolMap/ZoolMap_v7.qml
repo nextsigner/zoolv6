@@ -461,11 +461,14 @@ Rectangle{
         //visible: false
         ZoolMapAspsView{
             id: panelAspects
-            //Runik/TV: abajo a la izquierda de toda la ventana, por encima de los paneles
+            //Runik/TV: abajo a la izquierda de la ventana; si el panel izquierdo está
+            //abierto se corre a su derecha para no taparlo. Se muestra cuando la carta ya cargó.
             anchors.bottom: parent.bottom
             anchors.left: parent.left
+            anchors.leftMargin: xLatIzq.visible?xLatIzq.width:0
             parent: capa101
             z: 1000
+            visible: r.currentJson!==undefined && r.currentJson!==null && !tapa.visible
             //visible: false
             //visible: r.objectName==='sweg'
         }
