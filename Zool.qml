@@ -63,11 +63,8 @@ import comps.PushOver 1.0
 import swe 1.0
 
 
-//--3D
-import ZoolMap3D 1.0
 
 
-import QtQuick3D
 import ZoolUnik 1.0
 import ZoolCompat 1.0
 

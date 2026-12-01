@@ -40,7 +40,8 @@ llamar a Swe, así se aceptan GMT con fracciones (por ejemplo 5.5).
   - `QtQuick.Shapes` (líneas de aspectos) → Canvas.
   - `QtQuick.Particles` → animación simple.
   - `Audio` de QtMultimedia 5 → `SoundEffect`.
-- QtQuick3D de Qt 6: `rotation` → `eulerRotation`, brillo de luces en escala de Qt 6.
+- Sin vista 3D (para 3D usar la app zoolar en Runik).
+- Paneles izquierdo (Ctrl+Left) y derecho (Ctrl+Right): uno a la vez, al 40% del ancho.
 - Se quitaron las versiones viejas de módulos que ya no se usaban, Python, los
   actualizadores de Windows/Linux y los paneles que dependían de WebView o Charts.
 

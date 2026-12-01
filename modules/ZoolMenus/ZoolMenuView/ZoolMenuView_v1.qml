@@ -13,18 +13,7 @@ ZoolMenus{
             zm.nextTheme()
         }
     }
-    Action {
-        text: qsTr("Ver en 3D")
-        onTriggered: {
-            if(!zoolMap3D){
-                let c=''
-                c+='import ZoolMap3D 1.0\n'
-                c+='ZoolMap3D{}\n'
-                var objZM3D=Qt.createQmlObject(c, app, 'zm3dcode')
-            }
-            //app.show3D=true
-        }
-    }
+    //Runik/TV: sin vista 3D (para 3D usar la app zoolar)
     Action {
         text: zm.draconiana===1?qsTr("Ver Carta NO Draconiana"):qsTr("Ver Carta Draconiana")
         onTriggered: {
