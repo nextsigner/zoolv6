@@ -257,10 +257,12 @@ Rectangle {
                                         enabled: false
                                         opacity: enabled?1.0:0.65
                                         onCurrentDateChanged:{
-                                            if(dia<0||mes<0||anio<0)return
-                                            let s=''+dia
-                                            s+='.'+mes
-                                            s+='.'+anio
+                                            //Qt6: este manejador puede correr antes que el de ZoolControlsTime,
+                                            //así que dia/mes/anio todavía tienen la fecha anterior: se lee currentDate.
+                                            if(!currentDate)return
+                                            let s=''+currentDate.getDate()
+                                            s+='.'+(currentDate.getMonth()+1)
+                                            s+='.'+currentDate.getFullYear()
                                             txtDataSearchFecha.text=s
                                             calc()
                                         }

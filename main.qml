@@ -47,14 +47,28 @@ Window {
             return
         }
         let o = c.createObject(null)
-        cargando = false
         if (!o) {
+            cargando = false
             errorCarga = "Error al crear Zool.qml:\n\n" + c.errorString() + "\n\nMensajes:\n" + mensajes()
             return
         }
+        cargando = false
         zool = o
         o.closing.connect(function () { Qt.quit() })
-        w.visible = false
+        //En Android la ventana del lanzador quedaba encima hasta tocar la pantalla:
+        //se pasa Zool al frente y se oculta el lanzador.
+        o.raise()
+        o.requestActivate()
+        tOcultar.start()
+    }
+    Timer {
+        id: tOcultar
+        interval: 200
+        onTriggered: {
+            w.lower()
+            w.visible = false
+            if (w.zool) { w.zool.raise(); w.zool.requestActivate() }
+        }
     }
 
     Timer { id: tCargar; interval: 300; onTriggered: w.cargar() }

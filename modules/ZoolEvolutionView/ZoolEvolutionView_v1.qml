@@ -8,9 +8,34 @@ Rectangle{
     border.width: 1
     border.color: apps.fontColor
     visible: false
-    onVisibleChanged: if(visible)updateData()
+    onVisibleChanged: if(visible){updateData(); tAjustar.restart()}
     property int wdeg: (r.width-app.fs*3)/360
     property int currentAscDeg: 0
+    //Runik/TV: ajuste para que todo el contenido entre en el alto de la ventana
+    property real offY: (r.height-colEv.height)/2
+    property real escala: 1.0
+    onHeightChanged: tAjustar.restart()
+    Timer{id: tAjustar; interval: 300; onTriggered: r.ajustar()}
+    function limites(it, acc){
+        for(var i=0;i<it.children.length;i++){
+            let c=it.children[i]
+            if(!c.visible || c.width<=0 && c.height<=0)continue
+            let p=c.mapToItem(colEv, 0, 0)
+            acc.min=Math.min(acc.min, p.y)
+            acc.max=Math.max(acc.max, p.y+c.height)
+            limites(c, acc)
+        }
+        return acc
+    }
+    function ajustar(){
+        if(!r.visible)return
+        let acc=limites(colEv, {min: 0, max: colEv.height})
+        let alto=acc.max-acc.min
+        let margen=app.fs*0.5
+        let e=Math.min(1.0, (r.height-margen*2)/Math.max(1, alto))
+        r.escala=e
+        r.offY=(r.height-alto*e)/2-acc.min*e
+    }
 
     property string txtNac: '<b>Nacimiento</b>'
 
@@ -49,7 +74,12 @@ Rectangle{
 
     property var signColors: ['red', '#FBE103', '#09F4E2', '#0D9FD6','red', '#FBE103', '#09F4E2', '#0D9FD6','red', '#FBE103', '#09F4E2', '#0D9FD6']
     Column{
-        anchors.centerIn: parent
+        id: colEv
+        //Runik/TV: los íconos cuelgan debajo de la banda de signos (hasta ~6 app.fs) y no
+        //cuentan en el alto de la columna; se reserva ese espacio para que no se corte abajo.
+        anchors.horizontalCenter: parent.horizontalCenter
+        y: r.offY
+        transform: Scale{ origin.x: colEv.width/2; origin.y: 0; xScale: r.escala; yScale: r.escala }
         Text{
             text: '<b>Módulo de Astrología Evolutiva</b>'
             color: apps.fontColor
@@ -57,7 +87,7 @@ Rectangle{
             anchors.horizontalCenter: parent.horizontalCenter
         }
         //Espacio vertical para separar título del contenido
-        Item{width: 1; height: app.height*0.2}
+        Item{width: 1; height: Math.min(app.height*0.2, app.fs*3)}
         Rectangle{
             id: xSigns
             width: r.wdeg*360
@@ -447,6 +477,7 @@ Rectangle{
 
     }
     function updateData(){
+        tAjustar.restart()
         //        for(var i=0;i<rowSigns.children.length;i++){
         //            rowSigns.children[i].destroy(0)
         //        }

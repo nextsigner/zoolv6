@@ -11,14 +11,14 @@ import comps.FocusSen 1.0
 Rectangle {
     id: r
     width: parent.width
-    height: app.fs*1.5
+    height: app.fs*1.875 //Runik/TV: 25% más grande (antes app.fs*1.5)
     color: apps.backgroundColor
     border.width: 1
     border.color: apps.fontColor
 
     property string stringMiddleSeparator: 'VN'
     property url uItemGrabber
-    property int fs: app.fs*0.5
+    property int fs: app.fs*0.625
     property var atLeft: []
     property var atRight: []
     property string uExtIdLoaded: ''
