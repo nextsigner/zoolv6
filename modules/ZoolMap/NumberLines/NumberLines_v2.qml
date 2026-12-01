@@ -21,7 +21,7 @@ Rectangle{
             rotation: index
             anchors.centerIn: parent
             Rectangle{
-                width: app.fs*0.25
+                width: app.fs*0.16 //Runik/TV: rayitas más cortas (antes 0.25)
                 height: 1
                 color: apps.fontColor
                 antialiasing: true
@@ -37,7 +37,7 @@ Rectangle{
             rotation: index*10
             anchors.centerIn: parent
             Rectangle{
-                width: app.fs*0.35
+                width: app.fs*0.23 //Runik/TV: rayitas más cortas (antes 0.35)
                 height: 3
                 y:-1
                 color: apps.fontColor
