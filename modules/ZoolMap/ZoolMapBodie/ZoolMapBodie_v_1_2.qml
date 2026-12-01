@@ -38,6 +38,7 @@ Item{
         anchors.centerIn: parent
         rotation: imgGlifoPlanets.rotation
         antialiasing: true
+        mipmap: true
         visible: r.numAstro>=10 && apps.xAsShowIcon
     }
     Image{
@@ -48,6 +49,7 @@ Item{
         anchors.centerIn: parent
         rotation: imgGlifoPlanets.rotation
         antialiasing: true
+        mipmap: true
         visible: apps.xAsShowIcon && r.numAstro<10
     }
     Image{

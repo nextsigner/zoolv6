@@ -19,7 +19,7 @@ Rectangle {
 
     property string stringMiddleSeparator: 'VN'
     property url uItemGrabber
-    property int fs: app.fs*0.56 //Runik/TV: letra más grande (antes app.fs*0.5)
+    property int fs: app.fs*0.53 //Runik/TV: letra más grande (antes app.fs*0.5)
     property var atLeft: []
     property var atRight: []
     property string uExtIdLoaded: ''
@@ -443,7 +443,7 @@ Rectangle {
     MenuSep{id:mSep}
     function setDataView(sep, aL, aR){
         //row.visible=false
-        r.fs=app.fs*0.56
+        r.fs=app.fs*0.53
         r.stringMiddleSeparator=sep
         r.atLeft=aL
         r.atRight=aR
@@ -527,7 +527,7 @@ Rectangle {
 
     }
     function clearExtData(){
-        r.fs=app.fs*0.56
+        r.fs=app.fs*0.53
         r.stringMiddleSeparator=''
         r.atRight=[]
         updateDataView()

@@ -182,6 +182,8 @@ Item {
                     source: folderImgs+'/signs/'+index+'.svg'
                     width: !app.ev?r.w*0.8:r.w*0.4
                     height: width
+                    sourceSize: Qt.size(Math.min(1024, width*4), Math.min(1024, height*4)) //Runik/TV: nítido con zoom
+                    mipmap: true
                     //rotation: 360-parent.parent.rotation+parent.rotation//+30
                     rotation: 360-r.rot-parent.rotation
                     antialiasing: true
