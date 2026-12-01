@@ -1063,6 +1063,7 @@ Rectangle {
         }
     }
     function loadRs(date, index, gmt, lat, lon, alt){
+        r.alCargarRs()
         //if(apps.dev)log.lv('1 loadRs()... gmt: '+gmt)
         //log.lv('loadRs(date: '+date.toString()+', index: '+index+', gmt:'+gmt+', lat:'+lat+', lon:'+lon+', alt:'+alt+')')
         let d = new Date(date)
@@ -1091,6 +1092,7 @@ Rectangle {
         /*let js='{"params":{"t":"'+tipo+'","ms":'+ms+',"n":"'+nom+'","d":'+vd+',"m":'+vm+',"a":'+va+',"h":'+vh+',"min":'+vmin+',"gmt":'+vgmt+',"lat":'+vlat+',"lon":'+vlon+',"alt":'+valt+',"c":"'+vCiudad+'", "hsys":"'+hsys+'", "extId":"'+extId+'"}}'*/
     }
     function loadRsFromOtherPlace(from, date, gmt, lat, lon, alt){
+        r.alCargarRs()
         //if(apps.dev)log.lv('1 loadRs()... gmt: '+gmt)
         let d = new Date(date)
         let ms=new Date(Date.now()).getTime()
@@ -1118,6 +1120,13 @@ Rectangle {
         zm.loadBackFromArgs(nom, vd, vm, va, vh, vmin, gmt, lat, lon, alt, ubicacion, strEdad, 'rs', apps.currentHsys, -1, aR)
         //app.j.loadBack(nom, vd, vm, va, vh, vmin, gmt, lat, lon, alt, ubicacion, strEdad, 'rs', apps.currentHsys, -1, aR)
         /*let js='{"params":{"t":"'+tipo+'","ms":'+ms+',"n":"'+nom+'","d":'+vd+',"m":'+vm+',"a":'+va+',"h":'+vh+',"min":'+vmin+',"gmt":'+vgmt+',"lat":'+vlat+',"lon":'+vlon+',"alt":'+valt+',"c":"'+vCiudad+'", "hsys":"'+hsys+'", "extId":"'+extId+'"}}'*/
+    }
+    //Runik/TV: al cargar una Revolución Solar se quita el foco del campo Edad
+    //y se oculta el panel derecho para dejar a la vista la carta.
+    function alCargarRs(){
+        tiEdad.focus=false
+        apps.showLatDer=false
+        if(apps.zFocus==='xLatDer')apps.zFocus='xMed'
     }
     function loadJson(json){
         lm.clear()
@@ -1348,6 +1357,7 @@ Rectangle {
         //log.lv(app.j.qmltypeof(r)+'.unUsed()...')
     }
     function loadRsExt(sj, gmt, lat, lon, alt){
+        r.alCargarRs()
         let j=JSON.parse(sj)
         let d = new Date(j.a, parseInt(j.m-1), j.d, j.h, j.min)
         let ms=new Date(Date.now()).getTime()
