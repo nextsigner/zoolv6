@@ -69,6 +69,7 @@ import ZoolMap3D 1.0
 
 import QtQuick3D
 import ZoolUnik 1.0
+import ZoolCompat 1.0
 
 ZoolMainWindow{
     id: app
@@ -681,6 +682,8 @@ ZoolMainWindow{
     ZoolMapMenuCtx{id: menuRuedaZodiacal}
     ZoolMenuPlanetsCtxAsc{id: menuPlanetsCtxAsc}
     ZoolMenuCtxHouses{id: menuCtxHouses}
+    //Runik: registro de errores en tiempo de ejecución (botón 'log' o F12)
+    ZoolErrorLog{id: zoolErrorLog}
     //ZoolMenuCtxView3D{id: menuView3D}
     //ZoolMediaLive{id: zoolMediaLive;parent: zoolDataBodies}
 

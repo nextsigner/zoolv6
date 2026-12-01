@@ -1221,7 +1221,7 @@ Rectangle{
     //-->Load Data
     function load(j){
         let panelZFEM=zsm.getPanel('ZoolFileExtDataManager')
-        panelZFEM.clear()
+        if(panelZFEM)panelZFEM.clear()
         if(r.loadingJsonInt)return
         //console.log('Ejecutando ZoolMap.load()...')
         r.dirPrimRot=0

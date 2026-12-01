@@ -1,35 +1,15 @@
 function setFs() {
-    let w = Screen.width
-    let h = Screen.height
-    //Runik/TV: tamaño base para cualquier resolución (pantalla apaisada)
-    app.fs = Math.max(12, Math.min(w*0.031, h*0.055))
-    if(w===1920 && h === 1080){
-        app.fs = w*0.031
-    }
-    if(w===1680 && h === 1050){
-        app.fs = w*0.036
-    }
-    if(w===1400 && h === 1050){
-        app.fs = w*0.041
-    }
-    if(w===1600 && h === 900){
-        app.fs = w*0.031
-    }
-    if(w===1280 && h === 1024){
-        app.fs = w*0.045
-    }
-    if(w===1440 && h === 900){
-        app.fs = w*0.035
-    }
-    if(w===1280 && h === 800){
-        app.fs = w*0.035
-    }
-    if(w===1152 && h === 864){
-        app.fs = w*0.042
-    }
-    if(w===1280 && h === 720){
-        app.fs = w*0.03
-    }
+    //Runik/TV: el tamaño base de fuente (app.fs) es proporcional a la ventana,
+    //igual que en la versión de escritorio (1920x1080 -> ~59).
+    //Se calcula una sola vez y queda en apps.fs, así se puede ajustar desde Configuración.
+    if(apps.fsRunikSet)return
+    let w = app.width>0?app.width:Screen.width
+    let h = app.height>0?app.height:Screen.height
+    let nfs = Math.round(Math.min(w*0.031, h*0.055))
+    if(nfs<15)nfs=15
+    if(nfs>70)nfs=70
+    apps.fs = nfs
+    apps.fsRunikSet = true
 }
 
 //function loadFromArgsBack(d, m, a, h, min, gmt, lat, lon, alt, nom, ciudad, tipo, save){
