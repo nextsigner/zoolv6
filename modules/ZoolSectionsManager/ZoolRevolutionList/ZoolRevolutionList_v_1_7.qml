@@ -244,8 +244,8 @@ Rectangle {
                                     anchors.verticalCenter: parent.verticalCenter
                                     KeyNavigation.tab: tiLon.t
                                     t.maximumLength: 10
-                                    t.validator: RegExpValidator {
-                                        regExp: RegExp(/^(\+|\-)?0*(?:(?!999\.9\d*$)\d{0,3}(?:\.\d*)?|999\.0*)$/)
+                                    t.validator: RegularExpressionValidator {
+                                        regularExpression: /^(\+|\-)?0*(?:(?!999\.9\d*$)\d{0,3}(?:\.\d*)?|999\.0*)$/
                                     }
                                     property bool valid: false
                                     Timer{
@@ -289,8 +289,8 @@ Rectangle {
                                     anchors.verticalCenter: parent.verticalCenter
                                     KeyNavigation.tab: botCrear.visible&&botCrear.opacity===1.0?botCrear:botClear
                                     t.maximumLength: 10
-                                    t.validator: RegExpValidator {
-                                        regExp: RegExp(/^(\+|\-)?0*(?:(?!999\.9\d*$)\d{0,3}(?:\.\d*)?|999\.0*)$/)
+                                    t.validator: RegularExpressionValidator {
+                                        regularExpression: /^(\+|\-)?0*(?:(?!999\.9\d*$)\d{0,3}(?:\.\d*)?|999\.0*)$/
                                     }
                                     property bool valid: false
                                     Timer{
