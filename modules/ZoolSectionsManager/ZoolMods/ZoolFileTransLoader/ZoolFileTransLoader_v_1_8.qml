@@ -1,4 +1,5 @@
 import QtQuick
+import ZoolCompat 1.0
 import QtQuick.Controls
 import QtCore
 import "../../../../comps" as Comps
@@ -120,7 +121,7 @@ Rectangle {
                     t.wrapMode: Text.Normal
                     anchors.verticalCenter: parent.verticalCenter
                 }
-                ComboBox{
+                ZoolComboBox{
                     id: cbHsys
                     width: r.width-app.fs-labelCbHSys.t.contentWidth-parent.spacing
                     height: app.fs*1.5

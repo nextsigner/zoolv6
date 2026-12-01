@@ -1,4 +1,5 @@
 import QtQuick
+import ZoolCompat 1.0
 import QtQuick.Controls
 import QtCore
 import ZoolControlsTime 1.1
@@ -169,7 +170,7 @@ Rectangle {
                     font.pixelSize: app.fs*0.5
                     anchors.verticalCenter: parent.verticalCenter
                 }
-                ComboBox{
+                ZoolComboBox{
                     id: cbGenero
                     model: ['No Binario', 'Femenino', 'Masculino']
                     width: r.width-labelGenero.w-app.fs-parent.spacing
@@ -206,6 +207,8 @@ Rectangle {
                     id: controlTimeFecha
                     gmt: 0
                     fs: r.width*0.07
+                    //Runik: fecha propia, no enlazada a la fecha de la carta que se está viendo
+                    Component.onCompleted: currentDate=new Date(currentDate?currentDate.getTime():Date.now())
                     restartCFocusFromZero: false
                     KeyNavigation.tab: tiCiudad.t
                     setAppTime: false

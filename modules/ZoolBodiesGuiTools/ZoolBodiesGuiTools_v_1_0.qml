@@ -1,4 +1,5 @@
 import QtQuick
+import ZoolCompat 1.0
 import QtQuick.Controls
 import "../../comps"
 import "../../js/Capture.js" as Cap
@@ -469,7 +470,7 @@ Rectangle {
                     }
                 }
             }*/
-            ComboBox{
+            ZoolComboBox{
                 id: cbHsys
                 width: app.fs*4
                 height: app.fs*0.75

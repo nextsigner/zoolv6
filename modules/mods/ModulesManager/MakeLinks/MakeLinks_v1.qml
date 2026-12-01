@@ -1,4 +1,5 @@
 import QtQuick
+import ZoolCompat 1.0
 import QtQuick.Controls
 import QtCore
 
@@ -85,7 +86,7 @@ Item{
                                 color: apps.fontColor
                                 anchors.verticalCenter: parent.verticalCenter
                             }
-                            ComboBox{
+                            ZoolComboBox{
                                 id: cbCriterio
                                 width: r.width*0.3
                                 height: app.fs

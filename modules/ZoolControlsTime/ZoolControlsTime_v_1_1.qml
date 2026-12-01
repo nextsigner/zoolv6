@@ -756,30 +756,12 @@ Rectangle {
     }
 
     function setEditData(){
-        //zpn.log('ZoolControlsTime.setEditData()')
+        //Runik: además del campo, se actualiza currentDate (con setCellData). Antes solo
+        //cambiaba anio/mes/..., y como currentDate seguía enlazada a la fecha de la app,
+        //al cambiar esa fecha se reescribía el año que se había escrito.
         if(editCellData.parent!==r){
-            //log.lv('tiData.text: '+tiData.text)
-            let n = editCellData.parent.objectName
-            //log.lv('n: '+n)
-            let data=-1
-            if(r.cFocus===0){
-                r.anio=parseInt(tiData.text)
-            }
-            if(r.cFocus===1){
-                r.mes=parseInt(tiData.text)
-            }
-            if(r.cFocus===2){
-                r.dia=parseInt(tiData.text)
-            }
-            if(r.cFocus===3){
-                r.gmt=parseInt(tiData.text)
-            }
-            if(r.cFocus===4){
-                r.hora=parseInt(tiData.text)
-            }
-            if(r.cFocus===5){
-                r.minuto=parseInt(tiData.text)
-            }
+            let n=parseInt(tiData.text)
+            if(!isNaN(n) && r.cFocus>=0 && r.cFocus<=5)setCellData(n, r.cFocus)
         }
     }
 

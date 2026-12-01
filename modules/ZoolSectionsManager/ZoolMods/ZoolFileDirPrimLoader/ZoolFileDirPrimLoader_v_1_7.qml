@@ -1,4 +1,5 @@
 import QtQuick
+import ZoolCompat 1.0
 import QtQuick.Controls
 import QtCore
 import "../../../comps" as Comps
@@ -157,7 +158,7 @@ Rectangle {
 
 
 
-                ComboBox{
+                ZoolComboBox{
                     id: cbClaves
                     width: r.width-app.fs
                     font.pixelSize: app.fs*0.5

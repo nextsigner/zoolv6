@@ -605,7 +605,7 @@ Rectangle {
                             font.pixelSize: app.fs*0.6
                             anchors.horizontalCenter: parent.horizontalCenter
                         }
-                        ComboBox{
+                        ZoolComboBox{
                             id: cbTipoProg
                             width: parent.width-app.fs*0.25
                             model: ['Año Próximo', 'Año Pasado', 'Año Actual']
