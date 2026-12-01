@@ -901,7 +901,7 @@ Rectangle {
         if(isNaN(n)){
             return
         }
-        if(editCellData.parent===xAnio && (n<3000 || n>10000)){
+        if(editCellData.parent===xAnio && (n<1 || n>3000)){ //antes rechazaba todo año menor a 3000
             return
         }
         if(editCellData.parent===xMes && (n<1 || n>12)){

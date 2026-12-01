@@ -468,7 +468,10 @@ Rectangle{
             anchors.leftMargin: xLatIzq.visible?xLatIzq.width:0
             parent: capa101
             z: 1000
-            visible: r.currentJson!==undefined && r.currentJson!==null && !tapa.visible
+            //Se oculta con opacity (no con visible): load() no carga aspectos si visible es false
+            property bool mostrar: r.currentJson!==undefined && r.currentJson!==null && !tapa.visible
+            opacity: mostrar?1.0:0.0
+            enabled: mostrar
             //visible: false
             //visible: r.objectName==='sweg'
         }
