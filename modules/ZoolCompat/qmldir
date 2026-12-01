@@ -1,0 +1,5 @@
+module ZoolCompat
+ColorOverlay 1.0 ColorOverlay.qml
+RingMaskImage 1.0 RingMaskImage.qml
+ZoolFileDialog 1.0 ZoolFileDialog.qml
+ZoolColorDialog 1.0 ZoolColorDialog.qml
