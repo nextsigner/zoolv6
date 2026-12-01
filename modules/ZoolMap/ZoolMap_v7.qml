@@ -88,7 +88,7 @@ Rectangle{
     property bool isDataDiff: false
     property bool ev: false
     property bool lockEv: false
-    property int zodiacBandWidth: !r.ev?app.fs:app.fs*0.75
+    property int zodiacBandWidth: (!r.ev?app.fs:app.fs*0.75)*0.7 //Runik/TV: 30% más fina
     property int housesNumWidth: !r.ev?app.fs:app.fs*0.75
     property int housesNumMargin: app.fs*0.25
     property int fs: app.fs
@@ -100,8 +100,8 @@ Rectangle{
     property var objSignsNames: ['ari', 'tau', 'gem', 'cnc', 'leo', 'vir', 'lib', 'sco', 'sgr', 'cap', 'aqr', 'psc']
     property var  aIndexSweBodies: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 11, 15, 57, 12, 16, 17, 18, 19, 20]
 
-    property int planetSizeInt: !r.ev?app.fs*1.5:app.fs
-    property int planetSizeExt: app.fs
+    property int planetSizeInt: (!r.ev?app.fs*1.5:app.fs)*0.7 //Runik/TV: 30% más chicos
+    property int planetSizeExt: app.fs*0.7 //Runik/TV: 30% más chicos
     property int posMaxInt: 1
     property int posMaxExt: 1
     property var aGdecsInt: []
@@ -1226,7 +1226,7 @@ Rectangle{
         //console.log('Ejecutando ZoolMap.load()...')
         r.dirPrimRot=0
         r.draconiana=-1
-        r.planetSizeInt=!r.ev?app.fs*1.5:app.fs
+        r.planetSizeInt=(!r.ev?app.fs*1.5:app.fs)*0.7
 
         for(var i=0;i<xuqp.children.length;i++){
             xuqp.children[i].destroy(0)
@@ -1258,7 +1258,7 @@ Rectangle{
         //console.log('Ejecutando SweGraphic.load()...')
         zm.ev=true
         r.dirPrimRot=0
-        r.planetSizeExt=app.fs
+        r.planetSizeExt=app.fs*0.7
         for(var i=0;i<xuqp.children.length;i++){
             xuqp.children[i].destroy(0)
         }

@@ -23,7 +23,7 @@ Column {
         Text {
             id: txtTit
             text: 'Lista de Cuerpos'
-            font.pixelSize: app.fs * 0.4
+            font.pixelSize: app.fs * 0.56 //Runik/TV: +40%
             width: parent.width - app.fs * 0.2
             horizontalAlignment: Text.AlignHCenter
             color: zm.themeName === 'Zool' ? (r.isBack ? apps.xAsColorBack : apps.xAsColor) : (apps.xAsColor)
@@ -62,7 +62,7 @@ Column {
         Rectangle {
             id: xItem
             width: lv.width
-            height: app.fs
+            height: app.fs*0.85 //Runik/TV: dos renglones
 
             property bool isSelected: !r.isBack ?
                                           (index === zoolDataBodies.currentIndex || (index > 50 && zm.objHousesCircle.currentHouse === index - 21)) :
@@ -86,10 +86,12 @@ Column {
                 anchors.rightMargin: app.fs * 0.2
 
                 // Reemplazamos el separador por un espacio simple para asegurar una sola línea
-                text: !zm.ev?sd.replace(" @ ", " "):sd.replace(" @ ", "<br>")
+                //Runik/TV: siempre en dos renglones para que la letra sea ~40% más grande
+                text: sd.replace(" @ ", "<br>")
                 textFormat: Text.StyledText
                 wrapMode: Text.NoWrap
-                font.pixelSize: app.fs
+                font.pixelSize: app.fs*0.3
+                lineHeight: 0.95
                 fontSizeMode: Text.Fit // Ajusta el tamaño para que quepa en el ancho y alto
                 minimumPixelSize: 5
 
