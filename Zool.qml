@@ -621,9 +621,9 @@ ZoolMainWindow{
                 //clip: true
 
             }
-            ZoolInfoDataView{id: xInfoData}
-            ZoolDataEditor{id: xEditor}
-            ZoolEvolutionView{id: zev}
+            ZoolInfoDataView{id: xInfoData; z: 1500}
+            ZoolDataEditor{id: xEditor; z: 1500}
+            ZoolEvolutionView{id: zev; z: 5000} //Runik/TV: por encima de todo (grilla de aspectos z 1000)
             ZoolIntSplash{id: zis}
         }
         Comps.XSelectColor{
