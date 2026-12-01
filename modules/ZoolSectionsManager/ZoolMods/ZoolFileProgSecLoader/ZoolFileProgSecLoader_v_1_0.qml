@@ -31,7 +31,7 @@ Rectangle {
         anchors.topMargin: app.fs*0.25
         z: col.z+1
         onClicked:{
-            zoolFileManager.s.showConfig=!zoolFileManager.s.showConfig
+            zsm.getPanel('ZoolFileManager').s.showConfig=!zsm.getPanel('ZoolFileManager').s.showConfig
         }
     }*/
 

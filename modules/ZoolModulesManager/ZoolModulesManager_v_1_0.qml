@@ -37,7 +37,7 @@ Rectangle{
     }
 
     Component.onCompleted: {
-        zsm.aPanelsIds.push(app.j.qmltypeof(r))
-        zsm.aPanelesTits.push('Administrar Módulos')
+        //Runik/TV: zsm.aPanelsIds es una lista fija
+        //zsm.aPanelesTits.push('Administrar Módulos')
     }
 }

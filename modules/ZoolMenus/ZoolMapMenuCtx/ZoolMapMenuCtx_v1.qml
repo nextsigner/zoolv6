@@ -58,7 +58,7 @@ ZoolMenus{
                     zsm.getPanel('ZoolSabianos').view.numSign=zsm.getPanel('ZoolSabianos').numSign
                     zsm.getPanel('ZoolSabianos').view.numDegree=zsm.getPanel('ZoolSabianos').numDegree
                     zsm.getPanel('ZoolSabianos').view.loadData()
-                    zsm.getPanel('ZoolSabianos').view.visible=!zsm.getPanel('ZoolSabianos').view.visible
+                    zsm.getPanel('ZoolSabianos').view.visible=!(zsm.isLoaded('ZoolSabianos')&&zsm.getPanel('ZoolSabianos').view.visible)
                 }
                 zsm.getPanel('ZoolSabianos').uSAM='A'
             }
@@ -78,7 +78,7 @@ ZoolMenus{
                     zsm.getPanel('ZoolSabianos').view.numSign=zsm.getPanel('ZoolSabianos').numSign
                     zsm.getPanel('ZoolSabianos').view.numDegree=zsm.getPanel('ZoolSabianos').numDegree
                     zsm.getPanel('ZoolSabianos').view.loadData()
-                    zsm.getPanel('ZoolSabianos').view.visible=!zsm.getPanel('ZoolSabianos').view.visible
+                    zsm.getPanel('ZoolSabianos').view.visible=!(zsm.isLoaded('ZoolSabianos')&&zsm.getPanel('ZoolSabianos').view.visible)
                 }
                 zsm.getPanel('ZoolSabianos').uSAM='S'
             }
@@ -98,7 +98,7 @@ ZoolMenus{
                     zsm.getPanel('ZoolSabianos').view.numSign=zsm.getPanel('ZoolSabianos').numSign
                     zsm.getPanel('ZoolSabianos').view.numDegree=zsm.getPanel('ZoolSabianos').numDegree
                     zsm.getPanel('ZoolSabianos').view.loadData()
-                    zsm.getPanel('ZoolSabianos').view.visible=!zsm.getPanel('ZoolSabianos').view.visible
+                    zsm.getPanel('ZoolSabianos').view.visible=!(zsm.isLoaded('ZoolSabianos')&&zsm.getPanel('ZoolSabianos').view.visible)
                 }
                 zsm.getPanel('ZoolSabianos').uSAM='M'
             }

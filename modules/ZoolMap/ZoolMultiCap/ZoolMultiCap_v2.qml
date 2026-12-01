@@ -178,7 +178,7 @@ Item{
             let fn=u.getPath(3)+'/'+sn+'.png'
             //fn=fn.toLowerCase()
             //fn=app.j.quitarAcentos(fn)
-            if(zsm.getPanel('ZoolSabianos').view.visible){
+            if((zsm.isLoaded('ZoolSabianos')&&zsm.getPanel('ZoolSabianos').view.visible)){
                 fnp=u.getPath(3)+'/Zool/caps/sabianos'
                 if(!u.folderExist(fnp)){
                     u.mkdir(fnp)

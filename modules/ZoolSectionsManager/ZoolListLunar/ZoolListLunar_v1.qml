@@ -519,8 +519,8 @@ Rectangle {
         }
     }
     Component.onCompleted: {
-        zsm.aPanelsIds.push(app.j.qmltypeof(r))
-        zsm.aPanelesTits.push('Lista Lunar')
+        //Runik/TV: zsm.aPanelsIds es una lista fija
+        //zsm.aPanelesTits.push('Lista Lunar')
         let d = new Date(Date.now())
         r.uAnio=d.getFullYear()
         tiAnio.text=r.uAnio

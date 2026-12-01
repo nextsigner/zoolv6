@@ -1020,8 +1020,8 @@ Rectangle {
     }
 
     Component.onCompleted: {
-        zsm.aPanelsIds.push(app.j.qmltypeof(r))
-        zsm.aPanelesTits.push('Revolución Solar')
+        //Runik/TV: zsm.aPanelsIds es una lista fija
+        //zsm.aPanelesTits.push('Revolución Solar')
     }
     Timer{
         id: tSearch

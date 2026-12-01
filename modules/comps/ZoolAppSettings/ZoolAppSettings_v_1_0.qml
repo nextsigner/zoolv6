@@ -197,11 +197,11 @@ Settings{
     onZFocusChanged: {
         if(zFocus==='xMed'||zFocus==='xLatDer'){
             zsm.allToEscape()
-            //zoolFileManager.ti.focus=false
-            //panelRsList.desactivar()
+            //zsm.getPanel('ZoolFileManager').ti.focus=false
+            //zsm.getPanel('ZoolRevolutionList').desactivar()
         }else{
             if(zsm.currentIndex===2){
-                //zoolFileManager.ti.focus=true
+                //zsm.getPanel('ZoolFileManager').ti.focus=true
             }
         }
     }

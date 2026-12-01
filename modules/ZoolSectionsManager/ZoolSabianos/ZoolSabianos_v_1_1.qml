@@ -432,8 +432,8 @@ Rectangle {
         //Component.onCompleted: xSabianos=sabianosView
     }
     Component.onCompleted: {
-        zsm.aPanelsIds.push(app.j.qmltypeof(r))
-        zsm.aPanelesTits.push('Sabianos')
+        //Runik/TV: zsm.aPanelsIds es una lista fija
+        //zsm.aPanelesTits.push('Sabianos')
     }
     function loadData(){
         //data.font.pixelSize=app.fs*0.5*apps.panelSabianosFz

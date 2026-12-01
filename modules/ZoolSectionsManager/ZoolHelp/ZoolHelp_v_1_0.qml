@@ -139,8 +139,8 @@ Rectangle{
     }
 
     Component.onCompleted: {
-        zsm.aPanelsIds.push(app.j.qmltypeof(r))
-        zsm.aPanelesTits.push('Ayuda')
+        //Runik/TV: zsm.aPanelsIds es una lista fija
+        //zsm.aPanelesTits.push('Ayuda')
         getData(0)
     }
     function getData(index){

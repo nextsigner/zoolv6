@@ -329,15 +329,15 @@ ApplicationWindow {
                 return
             }
             if(apps.zFocus==='xLatIzq'){
-                if(zsm.getPanel('ZoolNumPit').isFocus()){
+                if(zsm.isLoaded('ZoolNumPit')&&zsm.getPanel('ZoolNumPit').isFocus()){
                     zsm.getPanel('ZoolNumPit').toEscape()
                     return
                 }
-                if(zsm.getPanel('ZoolNumPit').logView.visible){
+                if(zsm.isLoaded('ZoolNumPit')&&zsm.getPanel('ZoolNumPit').logView.visible){
                     zsm.getPanel('ZoolNumPit').logView.visible=false
                     return
                 }
-                if(zsm.getPanel('ZoolSabianos').view.visible){
+                if((zsm.isLoaded('ZoolSabianos')&&zsm.getPanel('ZoolSabianos').view.visible)){
                     zsm.getPanel('ZoolSabianos').view.visible=false
                     return
                 }
@@ -500,7 +500,7 @@ ApplicationWindow {
                 //zsm.toUp()
                 return
             }
-            if(zsm.getPanel('ZoolSabianos').view.visible){
+            if((zsm.isLoaded('ZoolSabianos')&&zsm.getPanel('ZoolSabianos').view.visible)){
                 zpn.log('Up Sabianos...')
                 zsm.getPanel('ZoolSabianos').view.toup()
                 return
@@ -528,10 +528,10 @@ ApplicationWindow {
                 //                    return
                 //                }
                 if(apps.currentSwipeViewIndex===4){
-                    if(panelRsList.currentIndex>0){
-                        panelRsList.currentIndex--
+                    if(zsm.getPanel('ZoolRevolutionList').currentIndex>0){
+                        zsm.getPanel('ZoolRevolutionList').currentIndex--
                     }else{
-                        panelRsList.currentIndex=panelRsList.listModel.count-1
+                        zsm.getPanel('ZoolRevolutionList').currentIndex=zsm.getPanel('ZoolRevolutionList').listModel.count-1
                     }
                     return
                 }
@@ -561,7 +561,7 @@ ApplicationWindow {
             }
             //xAreaInteractiva.back()
         }else{
-            if(zsm.getPanel('ZoolSabianos').view.visible){
+            if((zsm.isLoaded('ZoolSabianos')&&zsm.getPanel('ZoolSabianos').view.visible)){
                 zsm.getPanel('ZoolSabianos').view.ctrlUp()
                 return
             }
@@ -627,7 +627,7 @@ ApplicationWindow {
                 zsm.currentSectionFocused.toDown()
                 return
             }
-            if(zsm.getPanel('ZoolSabianos').view.visible){
+            if((zsm.isLoaded('ZoolSabianos')&&zsm.getPanel('ZoolSabianos').view.visible)){
                 zsm.getPanel('ZoolSabianos').view.todown()
                 return
             }
@@ -653,10 +653,10 @@ ApplicationWindow {
                 //                    return
                 //                }
                 if(apps.currentSwipeViewIndex===4){
-                    if(panelRsList.currentIndex<panelRsList.listModel.count-1){
-                        panelRsList.currentIndex++
+                    if(zsm.getPanel('ZoolRevolutionList').currentIndex<zsm.getPanel('ZoolRevolutionList').listModel.count-1){
+                        zsm.getPanel('ZoolRevolutionList').currentIndex++
                     }else{
-                        panelRsList.currentIndex=0
+                        zsm.getPanel('ZoolRevolutionList').currentIndex=0
                     }
                     return
                 }
@@ -693,7 +693,7 @@ ApplicationWindow {
             //log.l('zm.currentPlanetIndex: '+zm.currentPlanetIndex)
             //xAreaInteractiva.next()
         }else{
-            if(zsm.getPanel('ZoolSabianos').view.visible){
+            if((zsm.isLoaded('ZoolSabianos')&&zsm.getPanel('ZoolSabianos').view.visible)){
                 zsm.getPanel('ZoolSabianos').view.ctrlDown()
                 return
             }
@@ -737,8 +737,8 @@ ApplicationWindow {
                 app.ci.toLeft(ctrl)
                 return
             }
-            if(zsm.getPanel('ZoolSabianos').view.visible){
-                if(zsm.getPanel('ZoolSabianos').view.visible){
+            if((zsm.isLoaded('ZoolSabianos')&&zsm.getPanel('ZoolSabianos').view.visible)){
+                if((zsm.isLoaded('ZoolSabianos')&&zsm.getPanel('ZoolSabianos').view.visible)){
                     zsm.getPanel('ZoolSabianos').view.toleft()
                     return
                 }
@@ -764,8 +764,8 @@ ApplicationWindow {
                 app.ci.toRight(ctrl)
                 return
             }
-            if(apps.zFocus==='xLatIzq' || zsm.getPanel('ZoolSabianos').view.visible){
-                if(zsm.getPanel('ZoolSabianos').view.visible){
+            if(apps.zFocus==='xLatIzq' || (zsm.isLoaded('ZoolSabianos')&&zsm.getPanel('ZoolSabianos').view.visible)){
+                if((zsm.isLoaded('ZoolSabianos')&&zsm.getPanel('ZoolSabianos').view.visible)){
                     zsm.getPanel('ZoolSabianos').view.toleft()
                     return
                 }
@@ -793,7 +793,7 @@ ApplicationWindow {
             //                zoolDataBodies.latFocus=zoolDataBodies.latFocus===0?1:0
             //                return
             //            }
-            if(menuBar.expanded&&!zsm.getPanel('ZoolSabianos').view.visible){
+            if(menuBar.expanded&&!(zsm.isLoaded('ZoolSabianos')&&zsm.getPanel('ZoolSabianos').view.visible)){
                 menuBar.left()
                 return
             }
@@ -830,8 +830,8 @@ ApplicationWindow {
                 app.ci.toRight(ctrl)
                 return
             }
-            if(zsm.getPanel('ZoolSabianos').view.visible){
-                if(zsm.getPanel('ZoolSabianos').view.visible){
+            if((zsm.isLoaded('ZoolSabianos')&&zsm.getPanel('ZoolSabianos').view.visible)){
+                if((zsm.isLoaded('ZoolSabianos')&&zsm.getPanel('ZoolSabianos').view.visible)){
                     zsm.getPanel('ZoolSabianos').view.toright()
                     return
                 }
@@ -855,12 +855,12 @@ ApplicationWindow {
                 app.ci.toRight(ctrl)
                 return
             }
-            if(apps.zFocus==='xLatIzq' || zsm.getPanel('ZoolSabianos').view.visible){
+            if(apps.zFocus==='xLatIzq' || (zsm.isLoaded('ZoolSabianos')&&zsm.getPanel('ZoolSabianos').view.visible)){
                 if(zsm.currentIndex===2){
                     zsm.getPanel('ZoolFileManager').toRight()
                     return
                 }
-                if(zsm.getPanel('ZoolSabianos').view.visible){
+                if((zsm.isLoaded('ZoolSabianos')&&zsm.getPanel('ZoolSabianos').view.visible)){
                     zsm.getPanel('ZoolSabianos').view.toright()
                     return
                 }
@@ -879,7 +879,7 @@ ApplicationWindow {
                 zoolDataBodies.toRight(ctrl)
                 return
             }
-            if(menuBar.expanded&&!zsm.getPanel('ZoolSabianos').view.visible){
+            if(menuBar.expanded&&!(zsm.isLoaded('ZoolSabianos')&&zsm.getPanel('ZoolSabianos').view.visible)){
                 menuBar.right()
                 return
             }
@@ -965,7 +965,7 @@ ApplicationWindow {
     /*Shortcut{
         sequence: 'Ctrl+n'
         onActivated: {
-            //ncv.visible=!ncv.visible
+            //zsm.getPanel('ZoolNumPit').visible=!zsm.getPanel('ZoolNumPit').visible
         }
     }*/
     //Mostrar/Ocultar lineas de número de grados
@@ -1065,7 +1065,7 @@ ApplicationWindow {
     Shortcut{
         sequence: 'Ctrl+r'
         onActivated: {
-            //panelRsList.state=panelRsList.state==='show'?'hide':'show'
+            //zsm.getPanel('ZoolRevolutionList').state=zsm.getPanel('ZoolRevolutionList').state==='show'?'hide':'show'
             apps.zFocus='xMed'
             zsm.currentIndex=4
         }
@@ -1218,11 +1218,11 @@ ApplicationWindow {
                 return
             }
 
-            //panelSabianos.z=panelRemoto.z+1
-            //if(panelSabianos.z<panelSa)
-            //log.ls('z1:'+panelSabianos.z, xApp.width*0.2, xApp.width*0.2)
+            //zsm.getPanel('ZoolSabianos').z=panelRemoto.z+1
+            //if(zsm.getPanel('ZoolSabianos').z<panelSa)
+            //log.ls('z1:'+zsm.getPanel('ZoolSabianos').z, xApp.width*0.2, xApp.width*0.2)
             //log.ls('z2:'+panelRemoto.z, xApp.width*0.2, xApp.width*0.2)
-            panelSabianos.state=panelSabianos.state==='hide'?'show':'hide'
+            zsm.getPanel('ZoolSabianos').state=zsm.getPanel('ZoolSabianos').state==='hide'?'show':'hide'
         }
     }
     Shortcut{
@@ -1237,7 +1237,7 @@ ApplicationWindow {
     Shortcut{
         sequence: 'Ctrl+Shift+Down'
         onActivated: {
-            if(zsm.getPanel('ZoolSabianos').view.visible){
+            if((zsm.isLoaded('ZoolSabianos')&&zsm.getPanel('ZoolSabianos').view.visible)){
                 zsm.getPanel('ZoolSabianos').view.zoomDown()
                 return
             }
@@ -1248,7 +1248,7 @@ ApplicationWindow {
     Shortcut{
         sequence: 'Ctrl+Shift+Up'
         onActivated: {
-            if(zsm.getPanel('ZoolSabianos').view.visible){
+            if((zsm.isLoaded('ZoolSabianos')&&zsm.getPanel('ZoolSabianos').view.visible)){
                 zsm.getPanel('ZoolSabianos').view.zoomUp()
                 return
             }
@@ -1285,7 +1285,7 @@ ApplicationWindow {
     Shortcut{
         sequence: 'Ctrl++'
         onActivated: {
-            /*if(ncv.log.visible&&apps.numPanelLogFs<app.fs*2){
+            /*if(zsm.getPanel('ZoolNumPit').log.visible&&apps.numPanelLogFs<app.fs*2){
                 apps.numPanelLogFs+=app.fs*0.1
                 return
             }*/
@@ -1295,7 +1295,7 @@ ApplicationWindow {
     Shortcut{
         sequence: 'Ctrl+-'
         onActivated: {
-            /*if(ncv.log.visible&&apps.numPanelLogFs>app.fs*0.5){
+            /*if(zsm.getPanel('ZoolNumPit').log.visible&&apps.numPanelLogFs>app.fs*0.5){
                 apps.numPanelLogFs-=app.fs*0.1
                 return
             }*/

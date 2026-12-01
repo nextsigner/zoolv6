@@ -132,8 +132,8 @@ Rectangle {
         t.start();
     }
     Component.onCompleted: {
-        zsm.aPanelsIds.push(app.j.qmltypeof(r))
-        zsm.aPanelesTits.push('Métodos')
+        //Runik/TV: zsm.aPanelsIds es una lista fija
+        //zsm.aPanelesTits.push('Métodos')
         r.showSection(s.currentQmlTypeShowed)
         r.panelActive=r.getSection(s.currentQmlTypeShowed)
     }

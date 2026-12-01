@@ -14,7 +14,7 @@ import ZoolSectionsManager.ZoolMods.ZoolFileTransLoader.TransList 1.0
 Rectangle {
     id: r
     width: xLatIzq.width
-    height: zsm.getPanel('ZoolMods').hp
+    height: zsm.getPanel('ZoolMods')?zsm.getPanel('ZoolMods').hp:0
     visible: false
     color: apps.backgroundColor
     border.width: 2
@@ -87,7 +87,7 @@ Rectangle {
         anchors.topMargin: app.fs*0.25
         z: col.z+1
         onClicked:{
-            zoolMods.s.showConfig=!zoolMods.s.showConfig
+            zsm.getPanel('ZoolMods').s.showConfig=!zsm.getPanel('ZoolMods').s.showConfig
         }
     }
     Flickable{

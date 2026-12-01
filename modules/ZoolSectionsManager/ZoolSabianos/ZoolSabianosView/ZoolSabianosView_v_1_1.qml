@@ -27,7 +27,7 @@ Rectangle {
     onVisibleChanged: {
         if(!visible){
             if(app.ciPrev)app.ci=app.ciPrev
-            apps.zFocus=panelSabianos.prevZFocus
+            apps.zFocus=zsm.getPanel('ZoolSabianos').prevZFocus
         }else{
             app.ci=app.ciPrev
             app.ci=r

@@ -130,8 +130,8 @@ Rectangle {
         t.start();
     }
     Component.onCompleted: {
-        zsm.aPanelsIds.push(app.j.qmltypeof(r))
-        zsm.aPanelesTits.push('Administrar archivos')
+        //Runik/TV: zsm.aPanelsIds es una lista fija
+        //zsm.aPanelesTits.push('Administrar archivos')
         r.showSection(s.currentQmlTypeShowed)
         r.panelActive=r.getSection(s.currentQmlTypeShowed)
     }

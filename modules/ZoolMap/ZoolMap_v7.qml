@@ -1221,7 +1221,7 @@ Rectangle{
 
     //-->Load Data
     function load(j){
-        let panelZFEM=zsm.getPanel('ZoolFileExtDataManager')
+        let panelZFEM=zsm.getPanelSiExiste('ZoolFileExtDataManager')
         if(panelZFEM)panelZFEM.clear()
         if(r.loadingJsonInt)return
         //console.log('Ejecutando ZoolMap.load()...')
@@ -1434,7 +1434,7 @@ Rectangle{
         var scorrJson=json.replace(/\n/g, '')
         aspsCircle.clear()
         //zsm.getPanel('ZoolRevolutionList').clear()
-        //panelRsList.clear()
+        //zsm.getPanel('ZoolRevolutionList').clear()
         //planetsCircleBack.visible=false
         if(!r.lockEv){
             r.ev=false
@@ -1503,7 +1503,7 @@ Rectangle{
         sabianos.numDegree=parseInt(app.currentJson.ph.h1.rsgdeg - 1)
         sabianos.loadData()
         if(apps.sabianosAutoShow){
-            //panelSabianos.state='show'
+            //zsm.getPanel('ZoolSabianos').state='show'
             zsm.currentIndex=1
         }*/
         zm.updateGui()
@@ -1894,7 +1894,7 @@ Rectangle{
         sabianos.numDegree=parseInt(app.currentJson.ph.h1.rsgdeg - 1)
         sabianos.loadData()
         if(apps.sabianosAutoShow){
-            //panelSabianos.state='show'
+            //zsm.getPanel('ZoolSabianos').state='show'
             zsm.currentIndex=1
         }*/
         zm.updateGui()

@@ -147,7 +147,7 @@ Item{
         if(saved){
             let njson=JSON.stringify(json)
             zm.fileData=njson
-            zsm.getPanel('ZoolFileExtDataManager').updateList()
+            {let pzfe=zsm.getPanelSiExiste('ZoolFileExtDataManager'); if(pzfe)pzfe.updateList()}
             if(apps.enableShareInServer){
                 zsfdm.save(json)
             }
@@ -257,7 +257,7 @@ Item{
         }
         if(apps.dev)log.lv('saveExtToJsonFile( '+extId+'): Nuevo Json: '+JSON.stringify(njson, null, 2))
         let isSaved=u.setFile(apps.url, JSON.stringify(njson))
-        if(isSaved)zsm.getPanel('ZoolFileExtDataManager').updateList()
+        if(isSaved){let pzfe=zsm.getPanelSiExiste('ZoolFileExtDataManager'); if(pzfe)pzfe.updateList()}
         return isSaved
     }
 

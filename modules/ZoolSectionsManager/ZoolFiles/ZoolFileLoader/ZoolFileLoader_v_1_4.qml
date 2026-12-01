@@ -8,7 +8,7 @@ import QtCore
 Rectangle {
     id: r
     width: xLatIzq.width
-    height: zsm.getPanel('ZoolFileManager').hp
+    height: zsm.getPanel('ZoolFileManager')?zsm.getPanel('ZoolFileManager').hp:0
     visible: false
     color: apps.backgroundColor
     border.width: 2

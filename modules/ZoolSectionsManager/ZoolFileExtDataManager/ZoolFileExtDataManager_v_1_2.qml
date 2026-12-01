@@ -552,8 +552,8 @@ Rectangle {
         visible: apps.dev
     }
     Component.onCompleted: {
-        zsm.aPanelsIds.push(app.j.qmltypeof(r))
-        zsm.aPanelesTits.push('Lista de Exteriores')
+        //Runik/TV: zsm.aPanelsIds es una lista fija
+        //zsm.aPanelesTits.push('Lista de Exteriores')
         app.objZoolFileExtDataManager=r
     }
     function deleteVnData(fileName){

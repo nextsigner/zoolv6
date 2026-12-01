@@ -27,12 +27,23 @@ Item{
     width: xLatIzq.width
     height: xLatIzq.height//-indicatorSV.height-xPanelesTits.height
     clip: true
-    property int currentIndex: count-1//apps.currentSwipeViewIndex
+    property int currentIndex: -1
     property var currentSectionPrev: r
-    property int count: indicatorSV.count
-    property var aPanelsIds: []
-    property var currentSectionFocused: r
-    property var aPanelesTits: []
+    property int count: aPanelsIds.length
+    //Runik/TV: lista fija de paneles (antes cada panel se agregaba al crearse)
+    property var aPanelsIds: ['ZoolFileManager', 'ZoolFileExtDataManager', 'ZoolMods', 'ZoolListLunar', 'ZoolRevolutionList', 'ZoolNumPit', 'ZoolSabianos', 'ZoolHelp', 'ModulesManager', 'ZoolConfig']
+    property var aPanelesTits: ['Administrar archivos', 'Lista de Exteriores', 'Métodos', 'Lista Lunar', 'Revolución Solar', 'Numerología', 'Sabianos', 'Ayuda', 'Extras', 'Ajustes']
+    property var aComps: [cZoolFileManager, cZoolFileExtDataManager, cZoolMods, cZoolListLunar, cZoolRevolutionList, cZoolNumPit, cZoolSabianos, cZoolHelp, cModulesManager, cZoolConfig]
+    Component{id: cZoolFileManager; ZoolFileManager{}}
+    Component{id: cZoolFileExtDataManager; ZoolFileExtDataManager{}}
+    Component{id: cZoolMods; ZoolMods{}}
+    Component{id: cZoolListLunar; ZoolListLunar{}}
+    Component{id: cZoolRevolutionList; ZoolRevolutionList{}}
+    Component{id: cZoolNumPit; ZoolNumPit{}}
+    Component{id: cZoolSabianos; ZoolSabianos{}}
+    Component{id: cZoolHelp; ZoolHelp{}}
+    Component{id: cModulesManager; ModulesManager{}}
+    Component{id: cZoolConfig; ZoolConfig{}}
     property string uPanelIdHovered: ''
     property string cPanelName: ''
 
@@ -43,14 +54,12 @@ Item{
     onCurrentSectionFocusedChanged: {
         r.currentSectionFocusedName=app.j.qmltypeof(currentSectionFocused)
     }
-    onAPanelsIdsChanged: {
-        indicatorSV.count=aPanelsIds.length
-    }
     onCurrentIndexChanged:{
+        if(currentIndex<0)return
         apps.currentSwipeViewIndex=currentIndex
         r.showPanel(r.aPanelsIds[zsm.currentIndex])
         if(r.currentSectionPrev!==r){
-            let panelPrevio=getPanel(app.j.qmltypeof(currentSectionPrev))
+            let panelPrevio=getPanelSiExiste(app.j.qmltypeof(currentSectionPrev))
             let panelType=app.j.qmltypeof(panelPrevio)
             //if(r.currentSectionPrev.hasUnUsedFunction){
                 //r.currentSectionPrev.unUsed();
@@ -60,8 +69,9 @@ Item{
             //}
         }
 
-        r.currentSectionPrev=getPanel(app.j.qmltypeof(getPanelObject(currentIndex)))
-        zsm.getPanel('ZoolRevolutionList').desactivar()
+        r.currentSectionPrev=getPanelObject(currentIndex)
+        let prl=getPanelSiExiste('ZoolRevolutionList')
+        if(prl)prl.desactivar()
     }
     MouseArea{
         anchors.fill: parent
@@ -89,36 +99,22 @@ Item{
             width: r.width
             height: r.height-xPanelesTits.height-xIndicadorSV.height
 
-            //10
-            Comps.XPaneles{ZoolConfig{id: zoolConfig;}}
-
-            //9
-            Comps.XPaneles{ModulesManager{}}
-
-            //8
-            Comps.XPaneles{ZoolHelp{id: zoolHelp;}}
-
-            //7
-            Comps.XPaneles{ZoolSabianos{id: panelSabianos}}
-
-            //6
-            Comps.XPaneles{ZoolNumPit{id: ncv}}
-
-            //5
-            Comps.XPaneles{ZoolRevolutionList{id: panelRsList}}
-
-            //4
-            Comps.XPaneles{ZoolListLunar{id: zoolListLunar;}}
-
-            //3
-            Comps.XPaneles{ZoolMods{id: zoolMods}}
-
-            //2
-            Comps.XPaneles{ZoolFileExtDataManager{id: zoolFileExtDataManager;}}
-
-
-            //1
-            Comps.XPaneles{ZoolFileManager{id: zoolFileManager}}
+            //Runik/TV: cada módulo se crea recién cuando hace falta (Loader),
+            //así no ocupan memoria los paneles que no se usan.
+            Repeater{
+                id: repPanels
+                model: r.aPanelsIds.length
+                Comps.XPaneles{
+                    property alias ld: ldPanel
+                    Loader{
+                        id: ldPanel
+                        width: parent.width
+                        height: parent.height
+                        active: false
+                        sourceComponent: r.aComps[index]
+                    }
+                }
+            }
         }
         Rectangle{
             id: xIndicadorSV
@@ -184,7 +180,7 @@ Item{
             PageIndicator {
                 id: indicatorSV
                 interactive: true
-                count: 0//zsm.aPanelsIds.length
+                count: zsm.aPanelsIds.length
                 currentIndex: apps.currentSwipeViewIndex//zsm.currentIndex
                 anchors.centerIn: parent
                 onCurrentIndexChanged: zsm.currentIndex=currentIndex
@@ -240,12 +236,6 @@ Item{
                         }
                     }
                 }
-                Timer{
-                    running: parent.count===0
-                    repeat: true
-                    interval: 1000
-                    onTriggered: parent.count=zsm.aPanelsIds.length
-                }
             }
             ZoolButton{
                 text:'\uf0ab'
@@ -283,75 +273,69 @@ Item{
         repeat: false
         interval: 2000
         onTriggered: {
-            showPanel(r.aPanelsIds[apps.currentSwipeViewIndex])
-            //r.currentIndex=apps.currentSwipeViewIndex
+            let ci=apps.currentSwipeViewIndex
+            if(ci<0||ci>=r.aPanelsIds.length)ci=0
+            if(r.currentIndex<0)r.currentIndex=ci
+            else showPanel(r.aPanelsIds[r.currentIndex])
         }
     }
     Component.onCompleted: {
         allToEscape()
     }
-    function getPanel(typeOfSection){
-        let obj
-        for(var i=0;i<xPanels.children.length;i++){
-            let o=xPanels.children[i].children[0]
-            //if(apps.dev)log.lv('getPanel( '+typeOfSection+' ): ' +app.j.qmltypeof(o))
-            if(''+app.j.qmltypeof(o)===''+typeOfSection){
-                obj=o
-                break
-            }
+    //-->Runik/TV: paneles creados a demanda
+    function loaderAt(i){
+        if(i<0||i>=r.aPanelsIds.length)return null
+        let it=repPanels.itemAt(i)
+        return it?it.ld:null
+    }
+    //Devuelve el panel del índice i; si crear no es false y no existe, lo crea.
+    function panelAt(i, crear){
+        let l=loaderAt(i)
+        if(!l)return undefined
+        if(!l.active){
+            if(crear===false)return undefined
+            l.active=true
         }
-        return obj
+        return l.item?l.item:undefined
+    }
+    function isLoaded(typeOfSection){
+        let l=loaderAt(r.aPanelsIds.indexOf(''+typeOfSection))
+        return l?(l.active&&l.item!==null):false
+    }
+    function getPanelSiExiste(typeOfSection){
+        return panelAt(r.aPanelsIds.indexOf(''+typeOfSection), false)
+    }
+    function getPanel(typeOfSection){
+        return panelAt(r.aPanelsIds.indexOf(''+typeOfSection), true)
     }
     function getPanelObject(index){
-        if(xPanels.children[Math.abs(xPanels.children.length-1-index)]){
-            return xPanels.children[Math.abs(xPanels.children.length-1-index)].children[0]
-        }else{
-            return xPanels.children[0]
-        }
+        let o=panelAt(index, true)
+        return o?o:panelAt(0, true)
     }
     function showPanel(typeOfSection){
-        //let newCi=-1
-        for(var i=0;i<xPanels.children.length;i++){
-            let o=xPanels.children[i].children[0]
-            //if(apps.dev)log.lv('getPanel( '+typeOfSection+' ): ' +app.j.qmltypeof(o))
-            if(''+app.j.qmltypeof(o)===''+typeOfSection){
+        let ti=r.aPanelsIds.indexOf(''+typeOfSection)
+        for(var i=0;i<r.aPanelsIds.length;i++){
+            let o=panelAt(i, i===ti)
+            if(!o)continue
+            if(i===ti){
                 o.visible=true
                 r.cPanelName=typeOfSection
-                //newCi=i
-                //r.currentSectionFocused=o
             }else{
                 o.visible=false
             }
         }
-        //r.currentIndex=newCi
     }
     function getPanelIndex(typeOfSection){
-        let ci=-1
-        let obj
-        for(var i=0;i<xPanels.children.length;i++){
-            let o=xPanels.children[i].children[0]
-            if(apps.dev)log.lv('getPanel( '+typeOfSection+' ): ' +app.j.qmltypeof(o))
-            if(''+app.j.qmltypeof(o)===''+typeOfSection){
-                obj=o
-                ci=zsm.aPanelsIds.indexOf(app.j.qmltypeof(o))
-                break
-            }
-        }
-
-        return ci
+        return r.aPanelsIds.indexOf(''+typeOfSection)
     }
     function getPanelVisible(){
-        let obj
-        for(var i=0;i<xPanels.children.length;i++){
-            let o=xPanels.children[i].children[0]
-            if(o.visible){
-                obj=o
-                //zpn.log('o.type: '+app.j.qmltypeof(o))
-                break
-            }
+        for(var i=0;i<r.aPanelsIds.length;i++){
+            let o=panelAt(i, false)
+            if(o && o.visible)return o
         }
-        return obj
+        return undefined
     }
+    //<--Runik/TV
     function setCurrentSectionFocusedName(){
         let s='-->:'+app.j.qmltypeof(currentSectionFocused)
         s+=' -->: '+currentSectionFocused.objectName
@@ -430,30 +414,22 @@ Item{
     }
     function toEscape(){
         cleanDinamicItems()
-        getPanelVisible().toEscape()
+        let o=getPanelVisible()
+        if(o)o.toEscape()
     }
     function toHelp(){
         cleanDinamicItems()
-        getPanelVisible().toHelp()
+        let o=getPanelVisible()
+        if(o)o.toHelp()
     }
     //<--Teclado
 
     function allToEscape(){
         cleanDinamicItems()
-        let aTypes=[]
-        for(var i=0;i<xPanels.children.length;i++){
-            aTypes.push(app.j.qmltypeof(xPanels.children[i].children[0]))
-        }
-        //zpn.log('aTypes: '+aTypes)
-        for(i=0;i<xPanels.children.length;i++){
-            let o=xPanels.children[i].children[0]
-            let sn=app.j.qmltypeof(o)
-            //zpn.log('r.aPanelsIds:'+r.aPanelsIds)
-            //zpn.log('sn:'+sn)
-            if(aTypes.indexOf(sn)>=0){
-                //console.log('toEscaped() in '+aTypes[i])
-                if(o)o.toEscape()
-            }
+        //Runik/TV: solo los paneles ya creados
+        for(var i=0;i<r.aPanelsIds.length;i++){
+            let o=panelAt(i, false)
+            if(o && typeof o.toEscape==='function')o.toEscape()
         }
     }
 }

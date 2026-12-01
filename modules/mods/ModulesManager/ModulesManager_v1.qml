@@ -39,8 +39,8 @@ Rectangle {
         anchors.horizontalCenter: parent.horizontalCenter
     }
     Component.onCompleted: {
-        zsm.aPanelsIds.push(app.j.qmltypeof(r))
-        zsm.aPanelesTits.push('Extras')
+        //Runik/TV: zsm.aPanelsIds es una lista fija
+        //zsm.aPanelesTits.push('Extras')
         r.showSection(s.currentQmlTypeShowed)
         r.panelActive=r.getSection(s.currentQmlTypeShowed)
 

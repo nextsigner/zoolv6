@@ -14,7 +14,7 @@ import comps.FocusSen 1.0
 Rectangle {
     id: r
     width: xLatIzq.width
-    height: zsm.getPanel('ZoolFileManager').hp
+    height: zsm.getPanel('ZoolFileManager')?zsm.getPanel('ZoolFileManager').hp:0
     visible: false
     color: apps.backgroundColor
     border.width: 2
@@ -80,7 +80,7 @@ Rectangle {
     //        anchors.topMargin: app.fs*0.25
     //        z: col.z+1
     //        onClicked:{
-    //            zoolFileManager.s.showConfig=!zoolFileManager.s.showConfig
+    //            zsm.getPanel('ZoolFileManager').s.showConfig=!zsm.getPanel('ZoolFileManager').s.showConfig
     //        }
     //    }
     Flickable{
