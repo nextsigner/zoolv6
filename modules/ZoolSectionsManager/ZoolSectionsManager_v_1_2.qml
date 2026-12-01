@@ -29,6 +29,7 @@ Item{
     clip: true
     property int currentIndex: -1
     property var currentSectionPrev: r
+    property var currentSectionFocused: r
     property int count: aPanelsIds.length
     //Runik/TV: lista fija de paneles (antes cada panel se agregaba al crearse)
     property var aPanelsIds: ['ZoolFileManager', 'ZoolFileExtDataManager', 'ZoolMods', 'ZoolListLunar', 'ZoolRevolutionList', 'ZoolNumPit', 'ZoolSabianos', 'ZoolHelp', 'ModulesManager', 'ZoolConfig']
