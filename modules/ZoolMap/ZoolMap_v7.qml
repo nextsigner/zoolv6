@@ -24,7 +24,8 @@ import ZoolMap.ZoolMultiCap 2.0
 
 Rectangle{
     id: r
-    height: parent.height-app.fs*0.25
+    //Cuadrado que entra completo en el área disponible (alto o ancho, el menor)
+    height: Math.min(parent.height, parent.width)-app.fs*0.25
     width: height
     anchors.centerIn: parent
     border.width: xZoolMap.showDevLines?50:0

@@ -289,7 +289,9 @@ ZoolMainWindow{
                 border.width: xZoolMap.showDevLines?10:0
                 border.color: '#ff8833'
                 color: xZoolMap.showDevLines?'gray':'transparent'
-                anchors.horizontalCenter: parent.horizontalCenter
+                //Runik/TV: el mapa ocupa exactamente el área de xMed (lo que dejan libre los paneles).
+                //Antes se centraba en toda la ventana y con la lista derecha visible quedaba corrido y recortado.
+                x: xMed.x
                 anchors.bottom: parent.bottom
                 property bool showDevLines: false
                 Rectangle{

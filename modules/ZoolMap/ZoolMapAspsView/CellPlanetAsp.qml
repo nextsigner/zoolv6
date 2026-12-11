@@ -26,6 +26,8 @@ Rectangle {
         }
     }
     Image {
+        sourceSize: Qt.size(Math.min(1024, Math.max(1, width*6)), Math.min(1024, Math.max(1, height*6))) //nítido con zoom
+        smooth: true
         id: img
         source: folderImgs+'/glifos/'+app.planetasRes[r.indexPlanet]+'.svg'
         width: parent.width*0.8

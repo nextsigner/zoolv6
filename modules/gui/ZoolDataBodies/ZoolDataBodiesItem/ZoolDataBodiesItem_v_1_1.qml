@@ -8,10 +8,19 @@ Column {
     property bool isLatFocus: false
     property int currentIndex: !isBack ? zoolDataBodies.currentIndex : zoolDataBodies.currentIndexBack
     property int hZBSL: 0
+    property alias count: lm.count
+    //Al moverse con Arriba/Abajo, la lista se desplaza para que el ítem elegido se vea
+    onCurrentIndexChanged: {
+        if(currentIndex>=0 && currentIndex<lm.count){
+            lv.positionViewAtIndex(currentIndex, ListView.Contain)
+        }else{
+            lv.positionViewAtBeginning()
+        }
+    }
     Rectangle {
         id: headerLv
         width: r.width
-        height: app.fs * 0.85
+        height: app.fs * 1.5 //Runik/TV: el doble
         color: zm.themeName === 'Zool' ? (r.isBack ? apps.houseColorBack : apps.houseColor) : (apps.backgroundColor)
         border.width: 1
         border.color: zm.themeName === 'Zool' ? (r.isBack ? apps.houseColorBack : apps.houseColor) : (apps.fontColor)
@@ -23,7 +32,12 @@ Column {
         Text {
             id: txtTit
             text: 'Lista de Cuerpos'
-            font.pixelSize: app.fs * 0.56 //Runik/TV: +40%
+            font.pixelSize: app.fs * 1.12 //Runik/TV: el doble
+            font.bold: true
+            fontSizeMode: Text.Fit
+            minimumPixelSize: 8
+            height: parent.height
+            verticalAlignment: Text.AlignVCenter
             width: parent.width - app.fs * 0.2
             horizontalAlignment: Text.AlignHCenter
             color: zm.themeName === 'Zool' ? (r.isBack ? apps.xAsColorBack : apps.xAsColor) : (apps.xAsColor)
@@ -62,15 +76,20 @@ Column {
         Rectangle {
             id: xItem
             width: lv.width
-            height: app.fs*0.85 //Runik/TV: dos renglones
+            height: app.fs*1.5 //Runik/TV: dos renglones, letra el doble
 
-            property bool isSelected: !r.isBack ?
-                                          (index === zoolDataBodies.currentIndex || (index > 50 && zm.objHousesCircle.currentHouse === index - 21)) :
-                                          (index === zoolDataBodies.currentIndexBack || (index > 50 && zm.objHousesCircleBack.currentHouse === index - 21))
+            //Seleccionado: donde está el cursor (Arriba/Abajo). No activa nada.
+            property bool isSelected: !r.isBack ? index === zoolDataBodies.currentIndex : index === zoolDataBodies.currentIndexBack
+            //Activado: el cuerpo o la casa que se marcó en el mapa (con Intro o clic)
+            property bool isActivated: {
+                if(index < 20) return !r.isBack ? index === zm.currentPlanetIndex : index === zm.currentPlanetIndexBack
+                if(index >= 24) return !r.isBack ? zm.objHousesCircle.currentHouse === index - 23 : zm.objHousesCircleBack.currentHouse === index - 23
+                return false
+            }
 
             color: zm.themeName === 'Zool' ? (isSelected ? apps.fontColor : apps.backgroundColor) : apps.backgroundColor
-            border.width: 1
-            border.color: zm.themeName === 'Zool' ? (!r.isBack ? apps.houseColor : apps.houseColorBack) : (index === zoolDataBodies.currentIndex ? apps.backgroundColor : apps.fontColor)
+            border.width: isActivated ? Math.max(3, app.fs*0.1) : 1
+            border.color: isActivated ? (isSelected ? apps.backgroundColor : apps.fontColor) : (zm.themeName === 'Zool' ? (!r.isBack ? apps.houseColor : apps.houseColorBack) : (isSelected ? apps.backgroundColor : apps.fontColor))
 
             Rectangle {
                 anchors.fill: parent
@@ -90,7 +109,7 @@ Column {
                 text: sd.replace(" @ ", "<br>")
                 textFormat: Text.StyledText
                 wrapMode: Text.NoWrap
-                font.pixelSize: app.fs*0.3
+                font.pixelSize: app.fs*0.6 //Runik/TV: el doble
                 lineHeight: 0.95
                 fontSizeMode: Text.Fit // Ajusta el tamaño para que quepa en el ancho y alto
                 minimumPixelSize: 5
@@ -109,9 +128,12 @@ Column {
                     if (mouse.modifiers & Qt.ControlModifier) {
                         if (index <= 21) u.sendToTcpServer(nioqml.host, nioqml.port, nioqml.user, 'zool', 'zi|' + index + '|' + is + '')
                     } else {
-                        if (index > 50) {
-                            if (!r.isBack) { zoolDataBodies.latFocus = 0; zm.objHousesCircle.currentHouse = index - 21 }
-                            else { zoolDataBodies.latFocus = 1; zm.objHousesCircleBack.currentHouse = index - 21 }
+                        if (index >= 20) {
+                            //Puntos (Asc, FC, Desc, MC) y casas: igual que con Intro
+                            zoolDataBodies.latFocus = r.isBack ? 1 : 0
+                            if (!r.isBack) zoolDataBodies.currentIndex = index
+                            else zoolDataBodies.currentIndexBack = index
+                            zoolDataBodies.toEnter()
                         } else {
                             if (!r.isBack) {
                                 zoolDataBodies.latFocus = 0

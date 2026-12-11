@@ -270,6 +270,11 @@ ApplicationWindow {
         if(it && it.objectName==='zctTiData' && it.zctOwner)return it.zctOwner
         return null
     }
+    //Lista derecha (cuerpos y casas) visible y el foco no está en el panel izquierdo:
+    //Arriba/Abajo navegan la lista e Intro activa el ítem elegido.
+    function latDerNav(){
+        return apps.showLatDer && (apps.zFocus==='xLatDer' || apps.zFocus==='xMed')
+    }
     function ctrlReturnEnter(ctrl, tecla){
         //Si se está escribiendo en una celda de fecha (ej. el año), se guarda y se pasa a la siguiente
         let zct=zctActive()
@@ -283,6 +288,11 @@ ApplicationWindow {
         }
         if(menuBar.expanded){
             menuBar.e()
+            return
+        }
+        if(latDerNav()){
+            apps.zFocus='xLatDer'
+            zoolDataBodies.toEnter()
             return
         }
         if(apps.zFocus==='xLatDer'){
@@ -522,6 +532,11 @@ ApplicationWindow {
                 menuBar.u()
                 return
             }
+            if(latDerNav()){
+                apps.zFocus='xLatDer'
+                zoolDataBodies.toUp()
+                return
+            }
             if(apps.zFocus==='xLatIzq'){
                 zsm.currentSectionFocused.toUp()
                 //zsm.toUp()
@@ -653,6 +668,11 @@ ApplicationWindow {
             }
             if(menuBar.expanded){
                 menuBar.d()
+                return
+            }
+            if(latDerNav()){
+                apps.zFocus='xLatDer'
+                zoolDataBodies.toDown()
                 return
             }
             if(apps.zFocus==='xLatIzq'){
@@ -854,6 +874,8 @@ ApplicationWindow {
             //Runik/TV: Ctrl+Right muestra/oculta el panel derecho (lista de cuerpos y casas)
             apps.showLatDer=!apps.showLatDer
             if(!apps.showLatDer && apps.zFocus==='xLatDer')apps.zFocus='xMed'
+            //Al mostrar la lista, el foco pasa a ella para navegarla con Arriba/Abajo
+            if(apps.showLatDer)apps.zFocus='xLatDer'
         }
     }
     function ctrlRight(ctrl){

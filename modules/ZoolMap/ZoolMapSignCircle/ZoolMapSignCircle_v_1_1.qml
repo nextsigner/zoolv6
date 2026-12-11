@@ -215,6 +215,8 @@ Item {
                 rotation: 0-(index*10)-4.95
                 anchors.centerIn: parent
                 Image {
+                    sourceSize: Qt.size(Math.min(1024, Math.max(1, width*6)), Math.min(1024, Math.max(1, height*6))) //nítido con zoom
+                    smooth: true
                     id: iconoSignoDec
                     source: folderImgs+'/signs/'+index+'.svg'
                     width: !app.ev?r.w*0.8:r.w*0.4
@@ -247,6 +249,8 @@ Item {
                 rotation: 0-(index*10)-4.95-120
                 anchors.centerIn: parent
                 Image {
+                    sourceSize: Qt.size(Math.min(1024, Math.max(1, width*6)), Math.min(1024, Math.max(1, height*6))) //nítido con zoom
+                    smooth: true
                     id: iconoSignoDec24
                     source: folderImgs+'/signs/'+index+'.svg'
                     width: !app.ev?r.w*0.8:r.w*0.4
@@ -279,6 +283,8 @@ Item {
                 rotation: 0-(index*10)-4.95-120-120
                 anchors.centerIn: parent
                 Image {
+                    sourceSize: Qt.size(Math.min(1024, Math.max(1, width*6)), Math.min(1024, Math.max(1, height*6))) //nítido con zoom
+                    smooth: true
                     id: iconoSignoDec36
                     source: '../../../imgs/signos/'+index+'.svg'
                     width: !app.ev?r.w*0.8:r.w*0.4

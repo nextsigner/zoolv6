@@ -53,6 +53,8 @@ Item{
         visible: apps.xAsShowIcon && r.numAstro<10
     }
     Image{
+        sourceSize: Qt.size(Math.min(1024, Math.max(1, width*6)), Math.min(1024, Math.max(1, height*6))) //nítido con zoom
+        smooth: true
         id: imgGlifoPlanets
         width: r.width*(apps.xAsShowIcon?r.porcIncrement*(0.5):1.0)//!apps.xAsShowIcon||r.numAstro<10?r.width*0.75:r.width*0.35
         height: width

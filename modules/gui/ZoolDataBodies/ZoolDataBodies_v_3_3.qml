@@ -72,118 +72,83 @@ Rectangle {
     }
 
     //--Teclado
+    //Arriba/Abajo solo mueven el cursor por la lista (no activan nada).
+    //Intro activa en el mapa el cuerpo, punto o casa del ítem elegido.
+    //Ítems: 0-19 cuerpos, 20-23 Asc/FC/Desc/MC, 24-35 casas 1 a 12.
+    function maxIndex(){
+        let o=r.latFocus===0?xBodiesInt:xBodiesExt
+        return o.count>0?o.count-1:35
+    }
     function toUp(ctrl){
-        if(zoolDataBodies.latFocus===0){
-            if(currentIndex>-1){
-                currentIndex--
-            }else{
-                currentIndex=23
-            }
+        let m=maxIndex()
+        if(r.latFocus===0){
+            currentIndex=currentIndex>0?currentIndex-1:m
+        }else{
+            currentIndexBack=currentIndexBack>0?currentIndexBack-1:m
         }
-        if(zoolDataBodies.latFocus===1){
-            if(currentIndexBack>-1){
-                currentIndexBack--
-            }else{
-                currentIndexBack=23
-            }
-        }
-        //        if(currentIndexBack===-1){
-        //            zm.centerZoomAndPos()
-        //        }
     }
     function toDown(ctrl){
-        if(zoolDataBodies.latFocus===0){
-            if(currentIndex<23){
-                currentIndex++
-            }else{
-                currentIndex=-1
-            }
+        let m=maxIndex()
+        if(r.latFocus===0){
+            currentIndex=(currentIndex<m && currentIndex>=-1)?currentIndex+1:0
+        }else{
+            currentIndexBack=(currentIndexBack<m && currentIndexBack>=-1)?currentIndexBack+1:0
         }
-        if(zoolDataBodies.latFocus===1){
-            if(currentIndexBack<23){
-                currentIndexBack++
-            }else{
-                currentIndexBack=-1
-            }
-        }
-
     }
     function toLeft(ctrl){
-        zoolDataBodies.latFocus=0
+        r.latFocus=0
     }
     function toRight(ctrl){
-        zoolDataBodies.latFocus=1
+        if(zm.ev)r.latFocus=1
     }
     property int uIhEntered: -1
     function toEnter(){
-        if(latFocus===0){
-            if(xBodiesInt.currentIndex>19){
-                zm.objHousesCircle.currentHouse=xBodiesInt.currentIndex-19
-                let i=parseInt(xBodiesInt.currentIndex-19)
-                let ih=0
-                let jsonNot={}
-                if(i===2){
-                    ih=4
-                }else if(i===3){
-                    ih=7
-                }else if(i===4){
-                    ih=10
-                }else{
-                    ih=1
-                }
-                if(i!==r.uIhEntered){
-                    zm.objHousesCircle.selectAscDescFcMc(ih, true)
-                    r.uIhEntered=i
-                }else{
-                    zm.currentPlanetIndex=-1
-                    zm.objHousesCircle.currentHouse=-1
-                    zm.objHousesCircle.selectAscDescFcMc(ih, false)
-                    r.uIhEntered=-1
-                }
+        let isBack=r.latFocus!==0
+        let ci=!isBack?r.currentIndex:r.currentIndexBack
+        if(ci<0)return
+        let hc=!isBack?zm.objHousesCircle:zm.objHousesCircleBack
+        if(ci>=24){
+            //Casas 1 a 12
+            let casa=ci-23
+            if(!isBack)zm.currentPlanetIndex=-1
+            else zm.currentPlanetIndexBack=-1
+            hc.currentHouse=hc.currentHouse===casa?-1:casa
+        }else if(ci>=20){
+            //Asc (casa 1), FC (4), Desc (7), MC (10)
+            let ih=[1, 4, 7, 10][ci-20]
+            let i=ci-19
+            if(i!==r.uIhEntered){
+                hc.selectAscDescFcMc(ih, true)
+                r.uIhEntered=i
             }else{
-                if(zm.currentPlanetIndex!==xBodiesInt.currentIndex){
-                    zm.currentPlanetIndex=xBodiesInt.currentIndex
-                }else{
-                    zm.currentPlanetIndex=-1
-                    zm.objHousesCircle.currentHouse=-1
-                    zm.centerZoomAndPos()
-                }
+                if(!isBack)zm.currentPlanetIndex=-1
+                else zm.currentPlanetIndexBack=-1
+                hc.currentHouse=-1
+                hc.selectAscDescFcMc(ih, false)
+                r.uIhEntered=-1
             }
         }else{
-            if(xBodiesExt.currentIndex>19){
-                zm.objHousesCircleBack.currentHouse=xBodiesInt.currentIndex-19
-                let i=parseInt(xBodiesInt.currentIndex-19)
-                let ih=0
-                let jsonNot={}
-                if(i===2){
-                    ih=4
-                }else if(i===3){
-                    ih=7
-                }else if(i===4){
-                    ih=10
+            //Cuerpos
+            if(!isBack){
+                if(zm.currentPlanetIndex!==ci){
+                    zm.currentPlanetIndex=ci
                 }else{
-                    ih=1
-                }
-                if(i!==r.uIhEntered){
-                    zm.objHousesCircleBack.selectAscDescFcMc(ih, true)
-                    r.uIhEntered=i
-                }else{
-                    zm.currentPlanetIndexBack=-1
-                    zm.objHousesCircleBack.currentHouse=-1
-                    zm.objHousesCircleBack.selectAscDescFcMc(ih, false)
-                    r.uIhEntered=-1
+                    zm.currentPlanetIndex=-1
+                    hc.currentHouse=-1
+                    zm.centerZoomAndPos()
                 }
             }else{
-                if(zm.currentPlanetIndexBack!==xBodiesExt.currentIndex){
-                    zm.currentPlanetIndexBack=xBodiesExt.currentIndex
+                if(zm.currentPlanetIndexBack!==ci){
+                    zm.currentPlanetIndexBack=ci
                 }else{
-                    app.currentPlanetIndexBack=-1
-                    zm.objHousesCircleBack.currentHouse=-1
+                    zm.currentPlanetIndexBack=-1
+                    hc.currentHouse=-1
                 }
             }
         }
-
-
+        //Activar/desactivar en el mapa cambia currentIndex: el cursor queda donde estaba
+        if(!isBack)r.currentIndex=ci
+        else r.currentIndexBack=ci
     }
     //<--Teclado
 }
