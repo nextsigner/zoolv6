@@ -903,6 +903,12 @@ Rectangle {
             scrollA(0)
             return
         }
+        //Altura e Informe: se muestra desde el campo Lugar (con su título) en la parte superior
+        if(esDentroDe(it, tiAlt) || esDentroDe(it, xInforme)){
+            let pl=tiCiudad.mapToItem(col, 0, 0)
+            scrollA(pl.y-app.fs*1.2)
+            return
+        }
         //El campo (con su título, que está arriba) queda en la parte superior
         let p=it.mapToItem(col, 0, 0)
         scrollA(p.y-app.fs*1.2)
@@ -1411,8 +1417,9 @@ Rectangle {
         }else{
             //log.lv('Entrando a tiNombre...')
             if(tiAlt.t.activeFocus){
+                //Tab en Altura pasa al Informe
                 tiAlt.t.focus=false
-                cbInputCoords.forceActiveFocus()
+                taInforme.forceActiveFocus()
             }else if(cbInputCoords.activeFocus){
                 cbInputCoords.focus=false
                 taInforme.forceActiveFocus()

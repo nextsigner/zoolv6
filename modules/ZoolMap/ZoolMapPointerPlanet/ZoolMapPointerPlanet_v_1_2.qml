@@ -155,7 +155,7 @@ Item {
                                 source: "../../../imgs/casa.svg"
                                 width: parent.width*0.8
                                 height: width
-                                rotation: r.iconoSignRot + 180 - r.rotation - 105 //casita derecha (105° antihorario)
+                                rotation: r.iconoSignRot + 180 - r.rotation - 115 //casita derecha (115° antihorario)
                                 antialiasing: true
                                 visible: true //Zool v6: glifo blanco directo, sin ColorOverlay
                                 anchors.centerIn: parent
@@ -184,7 +184,7 @@ Item {
                                 source: "../../../imgs/casa.svg"
                                 width: parent.width*0.8
                                 height: width
-                                rotation: r.iconoSignRot + 180 - r.rotation - 105 //casita derecha (105° antihorario)
+                                rotation: r.iconoSignRot + 180 - r.rotation - 115 //casita derecha (115° antihorario)
                                 antialiasing: true
                                 visible: true //Zool v6: glifo blanco directo, sin ColorOverlay
                                 anchors.centerIn: parent
