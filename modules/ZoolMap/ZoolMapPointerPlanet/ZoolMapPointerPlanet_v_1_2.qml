@@ -94,115 +94,143 @@ Item {
                     Row{
                         spacing: r.pointerFs*0.25
                         anchors.horizontalCenter: parent.horizontalCenter
-                        Rectangle{
-                            width: r.pointerFs//*0.8
-                            height: width
-                            radius: width*0.5
-                            color: zm.pointerBgColor
-                            border.width: 2/r.zk
-                            border.color: zm.pointerFontColor
-                            anchors.verticalCenter: parent.verticalCenter
-                            Image {
-                                sourceSize: Qt.size(Math.min(1024, width*4), Math.min(1024, height*4)) //nítido con zoom
-                                smooth: true
-                                id: img0
-                                source: r.folderImgs+'/glifos/'+app.planetasRes[r.p]+'.svg'
-                                width: parent.width*0.8
-                                height: width
-                                anchors.centerIn: parent
-                                antialiasing: true
-                                visible: true //Zool v6: glifo blanco directo, sin ColorOverlay
-                            }
-                            //(ColorOverlay de img0 quitado: el SVG ya es blanco)
-                            //                            MouseArea{
-                            //                                anchors.fill: parent
-                            //                                onClicked: apps.xAsShowIcon=!apps.xAsShowIcon
-                            //                            }
-                        }
-                        Rectangle{
-                            width: r.pointerFs//*0.8
-                            height: width
-                            radius: width*0.5
-                            color: zm.pointerBgColor
-                            border.width: 2/r.zk
-                            border.color: zm.pointerFontColor
-                            anchors.verticalCenter: parent.verticalCenter
-                            Image {
-                                sourceSize: Qt.size(Math.min(1024, width*4), Math.min(1024, height*4)) //nítido con zoom
-                                smooth: true
-                                id: img1
-                                source: r.is>=0?r.folderImgs+'/signs/'+r.is+'.svg':''
-                                width: parent.width*0.8
-                                height: width
-                                anchors.centerIn: parent
-                                antialiasing: true
-                                visible: true //Zool v6: glifo blanco directo, sin ColorOverlay
-                            }
-                            //(ColorOverlay de img1 quitado: el SVG ya es blanco)
-                        }
-                        Rectangle{
+                        Item{ //círculo: se dibuja al tamaño de pantalla y se compensa el zoom (nítido y redondo)
                             width: r.pointerFs
                             height: width
-                            radius: width*0.5
-                            color: zm.pointerBgColor
-                            border.width: 2/r.zk
-                            border.color: zm.pointerFontColor
                             anchors.verticalCenter: parent.verticalCenter
-                            Image {
-                                sourceSize: Qt.size(Math.min(1024, width*4), Math.min(1024, height*4)) //nítido con zoom
-                                smooth: true
-                                id: img2
-                                source: "../../../imgs/casa.svg"
-                                width: parent.width*0.8
+                            Rectangle{
+                                width: r.pointerFs*r.zk
                                 height: width
-                                rotation: r.iconoSignRot + 180 - r.rotation - 115 //casita derecha (115° antihorario)
-                                antialiasing: true
-                                visible: true //Zool v6: glifo blanco directo, sin ColorOverlay
                                 anchors.centerIn: parent
-                            }
-                            //(ColorOverlay de img2 quitado: el SVG ya es blanco)
-                            Text{
-                                font.pixelSize: r.ih<=9?parent.width*0.54:parent.width*0.36 //10% más chico: entra en la casita
-                                text: '<b>'+r.ih+'</b>'
+                                scale: 1/r.zk
+                                antialiasing: true
+                                radius: width*0.5
                                 color: zm.pointerBgColor
-                                anchors.centerIn: parent
+                                border.width: 2
+                                border.color: zm.pointerFontColor
+                                Image {
+                                    sourceSize: Qt.size(Math.min(1024, width*4), Math.min(1024, height*4)) //nítido con zoom
+                                    smooth: true
+                                    id: img0
+                                    source: r.folderImgs+'/glifos/'+app.planetasRes[r.p]+'.svg'
+                                    width: parent.width*0.8
+                                    height: width
+                                    anchors.centerIn: parent
+                                    antialiasing: true
+                                    visible: true //Zool v6: glifo blanco directo, sin ColorOverlay
+                                }
+                                //(ColorOverlay de img0 quitado: el SVG ya es blanco)
+                                //                            MouseArea{
+                                //                                anchors.fill: parent
+                                //                                onClicked: apps.xAsShowIcon=!apps.xAsShowIcon
+                                //                            }
                             }
                         }
-                        Rectangle{
+                        Item{ //círculo: se dibuja al tamaño de pantalla y se compensa el zoom (nítido y redondo)
                             width: r.pointerFs
                             height: width
-                            radius: width*0.5
-                            color: zm.pointerBgColor
-                            border.width: 2/r.zk
-                            border.color: zm.pointerFontColor
+                            anchors.verticalCenter: parent.verticalCenter
+                            Rectangle{
+                                width: r.pointerFs*r.zk
+                                height: width
+                                anchors.centerIn: parent
+                                scale: 1/r.zk
+                                antialiasing: true
+                                radius: width*0.5
+                                color: zm.pointerBgColor
+                                border.width: 2
+                                border.color: zm.pointerFontColor
+                                Image {
+                                    sourceSize: Qt.size(Math.min(1024, width*4), Math.min(1024, height*4)) //nítido con zoom
+                                    smooth: true
+                                    id: img1
+                                    source: r.is>=0?r.folderImgs+'/signs/'+r.is+'.svg':''
+                                    width: parent.width*0.8
+                                    height: width
+                                    anchors.centerIn: parent
+                                    antialiasing: true
+                                    visible: true //Zool v6: glifo blanco directo, sin ColorOverlay
+                                }
+                                //(ColorOverlay de img1 quitado: el SVG ya es blanco)
+                            }
+                        }
+                        Item{ //círculo: se dibuja al tamaño de pantalla y se compensa el zoom (nítido y redondo)
+                            width: r.pointerFs
+                            height: width
+                            anchors.verticalCenter: parent.verticalCenter
+                            Rectangle{
+                                width: r.pointerFs*r.zk
+                                height: width
+                                anchors.centerIn: parent
+                                scale: 1/r.zk
+                                antialiasing: true
+                                radius: width*0.5
+                                color: zm.pointerBgColor
+                                border.width: 2
+                                border.color: zm.pointerFontColor
+                                Image {
+                                    sourceSize: Qt.size(Math.min(1024, width*4), Math.min(1024, height*4)) //nítido con zoom
+                                    smooth: true
+                                    id: img2
+                                    source: "../../../imgs/casa.svg"
+                                    width: parent.width*0.8
+                                    height: width
+                                    rotation: 0 //derecha, igual que el texto del cartel (el cartel ya está enderezado)
+                                    antialiasing: true
+                                    visible: true //Zool v6: glifo blanco directo, sin ColorOverlay
+                                    anchors.centerIn: parent
+                                }
+                                //(ColorOverlay de img2 quitado: el SVG ya es blanco)
+                                Text{
+                                    font.pixelSize: r.ih<=9?parent.width*0.54:parent.width*0.36 //10% más chico: entra en la casita
+                                    text: '<b>'+r.ih+'</b>'
+                                    color: zm.pointerBgColor
+                                    anchors.centerIn: parent
+                                }
+                            }
+                        }
+                        Item{ //círculo: se dibuja al tamaño de pantalla y se compensa el zoom (nítido y redondo)
+                            width: r.pointerFs
+                            height: width
                             anchors.verticalCenter: parent.verticalCenter
                             visible: app.t==='dirprim' && r.isExt
-                            Image {
-                                sourceSize: Qt.size(Math.min(1024, width*4), Math.min(1024, height*4)) //nítido con zoom
-                                smooth: true
-                                id: img2DirPrim
-                                source: "../../../imgs/casa.svg"
-                                width: parent.width*0.8
+                            Rectangle{
+                                width: r.pointerFs*r.zk
                                 height: width
-                                rotation: r.iconoSignRot + 180 - r.rotation - 115 //casita derecha (115° antihorario)
+                                anchors.centerIn: parent
+                                scale: 1/r.zk
                                 antialiasing: true
-                                visible: true //Zool v6: glifo blanco directo, sin ColorOverlay
-                                anchors.centerIn: parent
-                            }
-                            //(ColorOverlay de img2DirPrim quitado: el SVG ya es blanco)
-                            Text{
-                                font.pixelSize: r.ihExt<=9?parent.width*0.54:parent.width*0.36
-                                text: '<b>'+r.ihExt+'</b>'
+                                radius: width*0.5
                                 color: zm.pointerBgColor
-                                anchors.centerIn: parent
-                            }
-                            Text{
-                                font.pixelSize: parent.width*0.2
-                                text: app.t==='dirprim'?'Dir.Prim':'Ext.'
-                                color: apps.fontColor
-                                anchors.horizontalCenter: parent.horizontalCenter
-                                anchors.top: parent.bottom
-                                //anchors.centerIn: parent
+                                border.width: 2
+                                border.color: zm.pointerFontColor
+                                Image {
+                                    sourceSize: Qt.size(Math.min(1024, width*4), Math.min(1024, height*4)) //nítido con zoom
+                                    smooth: true
+                                    id: img2DirPrim
+                                    source: "../../../imgs/casa.svg"
+                                    width: parent.width*0.8
+                                    height: width
+                                    rotation: 0 //derecha, igual que el texto del cartel (el cartel ya está enderezado)
+                                    antialiasing: true
+                                    visible: true //Zool v6: glifo blanco directo, sin ColorOverlay
+                                    anchors.centerIn: parent
+                                }
+                                //(ColorOverlay de img2DirPrim quitado: el SVG ya es blanco)
+                                Text{
+                                    font.pixelSize: r.ihExt<=9?parent.width*0.54:parent.width*0.36
+                                    text: '<b>'+r.ihExt+'</b>'
+                                    color: zm.pointerBgColor
+                                    anchors.centerIn: parent
+                                }
+                                Text{
+                                    font.pixelSize: parent.width*0.2
+                                    text: app.t==='dirprim'?'Dir.Prim':'Ext.'
+                                    color: apps.fontColor
+                                    anchors.horizontalCenter: parent.horizontalCenter
+                                    anchors.top: parent.bottom
+                                    //anchors.centerIn: parent
+                                }
                             }
                         }
                     }
