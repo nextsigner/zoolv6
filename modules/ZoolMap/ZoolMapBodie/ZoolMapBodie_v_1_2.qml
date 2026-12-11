@@ -52,30 +52,28 @@ Item{
         mipmap: true
         visible: apps.xAsShowIcon && r.numAstro<10
     }
+    //Zool v6: el glifo SVG ya es blanco (tema oscuro), se muestra directo, sin ColorOverlay.
+    //Se rasteriza a 4 veces su tamaño (como los signos) para que se vea nítido con zoom.
     Image{
-        sourceSize: Qt.size(Math.min(1024, Math.max(1, width*6)), Math.min(1024, Math.max(1, height*6))) //nítido con zoom
-        smooth: true
         id: imgGlifoPlanets
-        width: r.width*(apps.xAsShowIcon?r.porcIncrement*(0.5):1.0)//!apps.xAsShowIcon||r.numAstro<10?r.width*0.75:r.width*0.35
+        width: r.width*(apps.xAsShowIcon?r.porcIncrement*(0.5):1.0)
         height: width
+        scale: !apps.xAsShowIcon || (r.numAstro>=10)?0.75:1.0
         anchors.centerIn: parent
-        source: r.folderImgs+'/glifos/'+app.planetasRes[r.numAstro]+'.svg'
-        visible: false//!apps.xAsShowIcon  && (r.numAstro<10)
+        source: r.numAstro>=0?r.folderImgs+'/glifos/'+app.planetasRes[r.numAstro]+'.svg':''
+        sourceSize: Qt.size(Math.min(1024, width*4), Math.min(1024, height*4))
+        smooth: true
+        visible: !apps.xAsShowIcon?true:(r.numAstro>=10)
         rotation: !r.isBack?
                       0-parent.parent.rotation
                     :
                       0-parent.parent.rotation+zm.dirPrimRot
+        onStatusChanged: if(status===Image.Error)console.warn('ZoolMapBodie: no se pudo cargar el glifo '+source)
     }
-    ColorOverlay {
+    //Compatibilidad: código que usaba coGlifoPlanets
+    QtObject{
         id: coGlifoPlanets
-        //anchors.fill: imgGlifoPlanets
-        width: !apps.xAsShowIcon || (r.numAstro>=10)?imgGlifoPlanets.width*0.75:imgGlifoPlanets.width
-        height: width
-        anchors.centerIn: imgGlifoPlanets
-        source: imgGlifoPlanets
-        color: (r.numAstro<10)?r.c:'white'
-        rotation: imgGlifoPlanets.rotation
-        visible: !apps.xAsShowIcon?true:(r.numAstro>=10)
+        property color color: 'white'
     }
     Rectangle{
         id: nodoCenPointer

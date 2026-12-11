@@ -360,9 +360,23 @@ ApplicationWindow {
     //            Qt.quit()
     //        }
     //    }
+    //Escape (y la tecla Atrás de Android: en modo escritorio el Esc del teclado físico
+    //puede llegar como Atrás). Nunca cierra la app sin preguntar.
     Shortcut{
-        sequence: 'Esc'
-        onActivated: {
+        sequences: ['Esc', 'Back']
+        context: Qt.ApplicationShortcut
+        onActivated: r.escapar()
+    }
+    //Si Android/Qt intenta cerrar la ventana (Atrás, gesto, etc.), se cancela y se hace
+    //lo mismo que con Escape: cerrar diálogo, esconder panel o preguntar si salir.
+    property bool salidaConfirmada: false
+    onClosing: (close) => {
+        if(r.salidaConfirmada)return
+        close.accepted=false
+        r.escapar()
+    }
+    function escapar(){
+        {
             //1) Si hay un cuadro de diálogo, ESC lo cierra (nunca cierra la app)
             let d=dlg()
             if(d){

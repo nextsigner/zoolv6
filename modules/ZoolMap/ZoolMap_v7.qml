@@ -233,7 +233,7 @@ Rectangle{
     property real bodieBgOpacityExt: 1.0
     property color houseLineColor: 'white'
     property color houseLineColorBack: '#ffffff'
-    property bool showSignsCircleColors: false
+    property bool showSignsCircleColors: true
     property color iconSignColor: "white"
     property color borderSignColor: "white"
     property int borderSignCircleWidth: 2
@@ -300,15 +300,54 @@ Rectangle{
     }
     function setAreasWidth(forInt){
         if(forInt){
-            //ai.d=ae.d-(zm.planetSizeInt*(posMaxInt)*2)-(zm.planetSizeInt*2)
-            ca.d=signCircle.width-(signCircle.w*2)-(zm.planetSizeInt*(posMaxInt)*2)
             r.objHousesCircleBack.width=ae.width//*0.25
         }else{
             ai.d=ae.d-(zm.planetSizeExt*(posMaxExt)*2)-(zm.planetSizeExt*2)
-            ca.d=signCircle.width-(signCircle.w*2)-(zm.planetSizeInt*(posMaxInt)*2)//-(zm.planetSizeInt*(posMaxExt)*2)//-((ae.d-ai.d)*0.25)
             r.objHousesCircleBack.width=ae.width//*0.25
         }
+        Qt.callLater(r.ajustarCa)
     }
+    //-->Círculo de aspectos (ca)
+    //Su diámetro lo define el cuerpo más cercano al centro (interior y, con ev, también el
+    //exterior): llega justo hasta el borde interno de ese cuerpo, sin taparlo.
+    //Cada cuerpo (ZoolMapAs) es un ítem del ancho de su órbita con el glifo pegado al borde,
+    //así que el borde interno del glifo está a (ancho/2 - tamaño del cuerpo) del centro.
+    function caDiametroIdeal(){
+        let minR=-1
+        let revisar=function(pc, ps){
+            if(!pc)return
+            for(let i=0;i<pc.children.length;i++){
+                let o=pc.children[i]
+                if(!o || o.numAstro===undefined || !o.visible || o.width<=0)continue
+                let ri=o.width*0.5-ps
+                if(minR<0 || ri<minR)minR=ri
+            }
+        }
+        revisar(planetsCircle, r.planetSizeInt)
+        if(r.ev)revisar(planetsCircleBack, r.planetSizeExt)
+        if(minR<=0)return -1
+        return Math.floor(minR*2-r.planetSizeInt*0.3) //pequeño margen
+    }
+    function ajustarCa(){
+        let d=caDiametroIdeal()
+        if(d<=0)return
+        //Solo si cambia de verdad: cada cambio de tamaño redibuja las líneas de aspectos
+        if(Math.abs(ca.d-d)>2)ca.d=d
+    }
+    //Al cambiar app.fs (Ctrl++ / Ctrl+-) se recalculan los tamaños de los cuerpos y el círculo
+    onFsChanged: {
+        r.planetSizeInt=(!r.ev?r.fs*1.5:r.fs)*0.546
+        r.planetSizeExt=r.fs*0.546
+        tAjustarCa.restart()
+    }
+    onPlanetSizeIntChanged: tAjustarCa.restart()
+    onPlanetSizeExtChanged: tAjustarCa.restart()
+    Timer{
+        id: tAjustarCa
+        interval: 150
+        onTriggered: r.ajustarCa()
+    }
+    //<--Círculo de aspectos (ca)
     onAutomaticChanged: {
         if(automatic){
             tAutoMaticPlanets.currentJsonData=zm.currentData
@@ -1082,7 +1121,7 @@ Rectangle{
                 //opacity=1.0
             }
         }
-        Behavior on opacity{NumberAnimation{duration: 1000}}
+        Behavior on opacity{NumberAnimation{duration: 250}}
         Timer{
             running: (tapa.visible && tapa.opacity>0.0) || tapa.opacity>0.0
             repeat: true
@@ -1196,7 +1235,7 @@ Rectangle{
         r.bodieBgBorderColorBack='#ffffff'
         r.houseLineColor='#ffffff'
         r.houseLineColorBack='#ffffff'
-        r.showSignsCircleColors=false
+        r.showSignsCircleColors=true //colores de los signos de la rueda
         r.iconSignColor='#ffffff'
         r.borderSignColor='#ffffff'
         r.borderSignCircleWidth=1
@@ -2247,20 +2286,13 @@ Rectangle{
         if(zm.ev){
             if(zm.ev && ae.width===ai.width){
                 ai.width=ae.width-(r.planetSizeExt*r.posMaxExt*2)-zm.housesNumWidth*2
-                if(zm.ev && ca.width<r.minCaWidth){
-                    //zpn.logTemp('ca < r.minCaWidth'+ca.width, 2000)
-                    ca.d=r.minCaWidth+1
-                }
             }
-            if(zm.ev && ca.width<r.minCaWidth){
-                ca.d=r.minCaWidth+1
-                zm.setPlanetsSize(false, 0)
-            }
-        }else{
-            //ai.d=r.width//-(zm.planetSizeInt*(r.maxAbsPosExt+1)*2)
         }
-        if(aiPlanets.width<ca.d){
-            ca.d=aiPlanets.width
+        //Diámetro del círculo de aspectos según el cuerpo más cercano al centro
+        r.ajustarCa()
+        if(ca.d>0 && ca.d<r.minCaWidth && r.planetSizeInt>app.fs*0.3){
+            //Si quedó muy chico, se achican un poco los cuerpos
+            zm.setPlanetsSize(false, 0)
         }
         if(app.t==='dirprim')housesCircleBack.width=ae.width
     }

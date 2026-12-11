@@ -111,7 +111,7 @@ Item {
                             border.color: zm.pointerFontColor
                             anchors.verticalCenter: parent.verticalCenter
                             Image {
-                                sourceSize: Qt.size(Math.min(1024, Math.max(1, width*6)), Math.min(1024, Math.max(1, height*6))) //nítido con zoom
+                                sourceSize: Qt.size(Math.min(1024, width*4), Math.min(1024, height*4)) //nítido con zoom
                                 smooth: true
                                 id: img0
                                 source: r.folderImgs+'/glifos/'+app.planetasRes[r.p]+'.svg'
@@ -143,7 +143,7 @@ Item {
                             border.color: zm.pointerFontColor
                             anchors.verticalCenter: parent.verticalCenter
                             Image {
-                                sourceSize: Qt.size(Math.min(1024, Math.max(1, width*6)), Math.min(1024, Math.max(1, height*6))) //nítido con zoom
+                                sourceSize: Qt.size(Math.min(1024, width*4), Math.min(1024, height*4)) //nítido con zoom
                                 smooth: true
                                 id: img1
                                 source: r.is>=0?r.folderImgs+'/signs/'+r.is+'.svg':''
@@ -171,7 +171,7 @@ Item {
                             border.color: zm.pointerFontColor
                             anchors.verticalCenter: parent.verticalCenter
                             Image {
-                                sourceSize: Qt.size(Math.min(1024, Math.max(1, width*6)), Math.min(1024, Math.max(1, height*6))) //nítido con zoom
+                                sourceSize: Qt.size(Math.min(1024, width*4), Math.min(1024, height*4)) //nítido con zoom
                                 smooth: true
                                 id: img2
                                 source: "../../../imgs/casa.svg"
@@ -207,7 +207,7 @@ Item {
                             anchors.verticalCenter: parent.verticalCenter
                             visible: app.t==='dirprim' && r.isExt
                             Image {
-                                sourceSize: Qt.size(Math.min(1024, Math.max(1, width*6)), Math.min(1024, Math.max(1, height*6))) //nítido con zoom
+                                sourceSize: Qt.size(Math.min(1024, width*4), Math.min(1024, height*4)) //nítido con zoom
                                 smooth: true
                                 id: img2DirPrim
                                 source: "../../../imgs/casa.svg"
@@ -330,7 +330,7 @@ Item {
                 anchors.rightMargin: 0-width*0.3
                 rotation: 90
                 Image{
-                    sourceSize: Qt.size(Math.min(1024, Math.max(1, width*6)), Math.min(1024, Math.max(1, height*6))) //nítido con zoom
+                    sourceSize: Qt.size(Math.min(1024, width*4), Math.min(1024, height*4)) //nítido con zoom
                     smooth: true
                     id: imgFlecha
                     source: '../../../imgs/flecha.svg'

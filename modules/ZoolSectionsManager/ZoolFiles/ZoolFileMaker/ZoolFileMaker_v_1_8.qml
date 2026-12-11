@@ -217,15 +217,13 @@ Rectangle {
                             tiCiudad.t.focus=true
                         }
                     }
+                    //Vista previa: se espera a que se termine de cargar la fecha (Tab/Intro
+                    //pasan por varias celdas) en vez de recalcular en cada celda.
                     onGmtChanged:{
-                        if(cbPreview.checked){
-                            loadTemp()
-                        }
+                        if(cbPreview.checked)tPreview.restart()
                     }
                     onCurrentDateChanged: {
-                        if(cbPreview.checked){
-                            loadTemp()
-                        }
+                        if(cbPreview.checked)tPreview.restart()
                         //log.l('PanelVN CurrenDate: '+currentDate.toString())
                         //log.visible=true
                         //log.x=xApp.width*0.2
@@ -862,6 +860,14 @@ Rectangle {
         id: xuqp
     }
     Timer{
+        id: tPreview
+        interval: 1200
+        onTriggered: if(cbPreview.checked)loadTemp()
+    }
+    //Lugar cuyas coordenadas ya se buscaron: si no cambió, no se vuelve a buscar
+    //(la búsqueda muestra un panel que tapa todo el módulo y lo hacía parpadear).
+    property string uLugarBuscado: ''
+    Timer{
         id: tSearch
         running: false
         repeat: false
@@ -1362,6 +1368,7 @@ Rectangle {
     }
     function loadTemp(){
         if(!cbInputCoords.checked){
+            if(tiCiudad.t.text!=='' && tiCiudad.t.text===r.uLugarBuscado && r.lat!==-100.00 && r.lon!==-100.00)return
             searchGeoLoc(true)
         }else{
             if(r.ulat===-1&&r.ulon===-1){
@@ -1453,6 +1460,7 @@ Rectangle {
                                                r.ulon=r.lon
                                                r.loadingCoords=false
                                                rLoadingError.visible=false
+                                               r.uLugarBuscado=lugar
                                            }else{
                                                //reject('No se encontraron coordenadas para el lugar especificado.');
                                                //log.clear()
@@ -1522,6 +1530,7 @@ Rectangle {
                         r.ulon=r.lon
                         r.loadingCoords=false
                         rLoadingError.visible=false
+                        r.uLugarBuscado=lugar
 
                         res = "Lat: " + lat + "\nLon: " + lon + "\nAlt: " + alt + " m";
                     } else {

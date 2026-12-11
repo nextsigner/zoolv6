@@ -24,10 +24,9 @@ Item {
         visible: r.esSvg
         source: r.esSvg ? r.imgUrl : ''
         fillMode: r.fillMode === Image.PreserveAspectFit ? Image.PreserveAspectFit : Image.Stretch
-        sourceSize: Qt.size(Math.min(1024, Math.max(1, r.width * 6)), Math.min(1024, Math.max(1, r.height * 6)))
+        sourceSize: Qt.size(Math.min(1024, r.width * 4), Math.min(1024, r.height * 4))
         smooth: true
-        mipmap: true
-        antialiasing: true
+        onStatusChanged: if (status === Image.Error) console.warn('ColorOverlay: no se pudo cargar ' + source)
     }
 
     Canvas {

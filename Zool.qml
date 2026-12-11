@@ -46,7 +46,6 @@ import gui.ZoolDataBodies 3.3
 
 import comps.ZoolPanelNotifications 1.1
 import web.ZoolWebStatusManager 1.0
-import comps.ZoolIntSplash 1.0
 //import MinymaClient 1.0
 
 import ZoolDataManager 1.0
@@ -643,7 +642,8 @@ ZoolMainWindow{
             ZoolInfoDataView{id: xInfoData; z: 1500}
             ZoolDataEditor{id: xEditor; z: 1500}
             ZoolEvolutionView{id: zev; z: 5000} //Runik/TV: por encima de todo (grilla de aspectos z 1000)
-            ZoolIntSplash{id: zis}
+            //Zool v6: sin splash interno (tapaba el mapa ~9 s). El lanzador main.qml ya muestra
+            //"Cargando Zool..." mientras se crea la app.
         }
         ZoolLogView{
             id: log;
@@ -946,7 +946,10 @@ ZoolMainWindow{
     }
     function confirmarSalir(){
         zoolDialogo.abrir('¿Cerrar Zool?', ['No', 'Sí, cerrar'], 0, function(i){
-            if(i===1)Qt.quit()
+            if(i===1){
+                app.salidaConfirmada=true
+                Qt.quit()
+            }
         }, null)
     }
     function pedirCaptura(){
@@ -959,7 +962,9 @@ ZoolMainWindow{
         return n<10?'0'+n:''+n
     }
     function capturar(modo){
-        let carpeta=u.zoolFolder()+'/capturas'
+        //Documentos/Zool/Capturas (se crea si no existe)
+        if(!u.folderExist(u.zoolFolder()))u.mkdir(u.zoolFolder())
+        let carpeta=u.zoolFolder()+'/Capturas'
         if(!u.folderExist(carpeta))u.mkdir(carpeta)
         let d=new Date()
         let nom='zool_'+d.getFullYear()+dosDigitos(d.getMonth()+1)+dosDigitos(d.getDate())
@@ -967,7 +972,9 @@ ZoolMainWindow{
         nom+=(modo===1?'_mapa':'_ventana')+'.png'
         let ruta=carpeta+'/'+nom
         let dpr=Screen.devicePixelRatio>0?Screen.devicePixelRatio:1
-        let ci=app.contentItem
+        //Se captura xVisibleItems (toda la app). No sirve app.contentItem: lo crea C++ y
+        //grabToImage falla ("no QML Engine"), por eso salía "No se pudo capturar la pantalla".
+        let ci=xVisibleItems
         let ok=ci.grabToImage(function(res){
             if(modo!==1){
                 app.guardarYCompartirCaptura(res, ruta)

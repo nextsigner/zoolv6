@@ -57,7 +57,9 @@ Window {
         }
         cargando = false
         zool = o
-        o.closing.connect(function () { Qt.quit() })
+        //Zool cancela el cierre (close.accepted=false) para preguntar antes de salir:
+        //solo se cierra si Zool lo aceptó.
+        o.closing.connect(function (close) { if (!close || close.accepted) Qt.quit() })
         //En Android la ventana del lanzador quedaba encima hasta tocar la pantalla:
         //se pasa Zool al frente y se oculta el lanzador.
         o.raise()
