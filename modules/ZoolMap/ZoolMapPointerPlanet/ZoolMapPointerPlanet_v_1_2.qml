@@ -24,6 +24,9 @@ Item {
     property int cotaLong: (r.pointerFs*2)//-(r.pointerFs*4*2.0)
     property color bc: 'red'
     property real xs: zm.xs
+    //Divisor para que bordes, línea de cota y flecha mantengan el mismo grosor en pantalla
+    //sin importar el zoom del mapa (el mapa se agranda con un Scale de factor xs)
+    property real zk: Math.max(0.1, r.xs)
     property var aMargins: [0.5, 0.3, 0.4, 0.4, 0.4, 0.5, 0.5, 0.5, 0.4, 0.3, 0.5, 0.5, 0.3, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
 
     property bool isExt: false
@@ -56,7 +59,7 @@ Item {
         anchors.centerIn: parent
         Rectangle{
             width: r.cotaLong*0.5+((r.cotaLong*0.5)/zm.zoom)
-            height: apps.pointerLineWidth*2
+            height: apps.pointerLineWidth*2/r.zk //grosor fijo en pantalla con cualquier zoom
             color: r.bc //línea de cota siempre roja
             anchors.verticalCenter: parent.verticalCenter
             anchors.right: parent.horizontalCenter
@@ -67,7 +70,7 @@ Item {
                 height: col.height+r.pointerFs*0.5
                 //color: !isCapturing?zm.pointerBgColor:zm.pointerBgColor
                 color: zm.pointerBgColor//!isCapturing?zm.pointerBgColor:r.bc
-                border.width: 3
+                border.width: 3/r.zk
                 border.color: r.bc //borde siempre rojo, sin animación
                 radius: r.pointerFs*0.25
                 //rotation: r.iconoSignRot-eje.rotation
@@ -96,7 +99,7 @@ Item {
                             height: width
                             radius: width*0.5
                             color: zm.pointerBgColor
-                            border.width: 2
+                            border.width: 2/r.zk
                             border.color: zm.pointerFontColor
                             anchors.verticalCenter: parent.verticalCenter
                             Image {
@@ -121,7 +124,7 @@ Item {
                             height: width
                             radius: width*0.5
                             color: zm.pointerBgColor
-                            border.width: 2
+                            border.width: 2/r.zk
                             border.color: zm.pointerFontColor
                             anchors.verticalCenter: parent.verticalCenter
                             Image {
@@ -142,7 +145,7 @@ Item {
                             height: width
                             radius: width*0.5
                             color: zm.pointerBgColor
-                            border.width: 2
+                            border.width: 2/r.zk
                             border.color: zm.pointerFontColor
                             anchors.verticalCenter: parent.verticalCenter
                             Image {
@@ -159,7 +162,7 @@ Item {
                             }
                             //(ColorOverlay de img2 quitado: el SVG ya es blanco)
                             Text{
-                                font.pixelSize: r.ih<=9?parent.width*0.6:parent.width*0.4
+                                font.pixelSize: r.ih<=9?parent.width*0.54:parent.width*0.36 //10% más chico: entra en la casita
                                 text: '<b>'+r.ih+'</b>'
                                 color: zm.pointerBgColor
                                 anchors.centerIn: parent
@@ -170,7 +173,7 @@ Item {
                             height: width
                             radius: width*0.5
                             color: zm.pointerBgColor
-                            border.width: 2
+                            border.width: 2/r.zk
                             border.color: zm.pointerFontColor
                             anchors.verticalCenter: parent.verticalCenter
                             visible: app.t==='dirprim' && r.isExt
@@ -188,7 +191,7 @@ Item {
                             }
                             //(ColorOverlay de img2DirPrim quitado: el SVG ya es blanco)
                             Text{
-                                font.pixelSize: r.ihExt<=9?parent.width*0.6:parent.width*0.4
+                                font.pixelSize: r.ihExt<=9?parent.width*0.54:parent.width*0.36
                                 text: '<b>'+r.ihExt+'</b>'
                                 color: zm.pointerBgColor
                                 anchors.centerIn: parent
@@ -278,13 +281,13 @@ Item {
                     anchors.fill: parent
                     radius: parent.radius
                     color: 'transparent'
-                    border.width: 1
+                    border.width: 1/r.zk
                     border.color: zm.pointerBgColor
                     visible: zm.capturing
                 }
             }
             Item{
-                width: apps.pointerLineWidth*4*2
+                width: apps.pointerLineWidth*4*2/r.zk
                 height: width
                 anchors.verticalCenter: parent.verticalCenter
                 anchors.right: parent.right
