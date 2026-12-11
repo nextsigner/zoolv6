@@ -57,7 +57,7 @@ Item {
         Rectangle{
             width: r.cotaLong*0.5+((r.cotaLong*0.5)/zm.zoom)
             height: apps.pointerLineWidth*2
-            color: !zm.capturing?rectData.border.color:r.bc
+            color: r.bc //línea de cota siempre roja
             anchors.verticalCenter: parent.verticalCenter
             anchors.right: parent.horizontalCenter
             anchors.rightMargin: apps.xAsShowIcon?r.width*(r.aMargins[r.p]):r.width*0.5//+zm.fs*0.25
@@ -68,7 +68,7 @@ Item {
                 //color: !isCapturing?zm.pointerBgColor:zm.pointerBgColor
                 color: zm.pointerBgColor//!isCapturing?zm.pointerBgColor:r.bc
                 border.width: 3
-                border.color: !zm.capturing?zm.pointerBorderColor:r.bc
+                border.color: r.bc //borde siempre rojo, sin animación
                 radius: r.pointerFs*0.25
                 //rotation: r.iconoSignRot-eje.rotation
                 rotation: !r.isExt?
@@ -83,17 +83,6 @@ Item {
                 MouseArea{
                     anchors.fill: parent
                     onClicked: zm.pointerRotToCenter=!zm.pointerRotToCenter
-                }
-                SequentialAnimation on border.color {
-                    running: !zm.capturing
-                    loops: Animation.Infinite
-                    onRunningChanged: {
-                        if(!running)rectData.border.color=r.bc//zm.pointerBorderColor
-                    }
-                    ColorAnimation { from: zm.pointerBorderColor; to: zm.pointerBgColor; duration: 400 }
-                    ColorAnimation { from: zm.pointerBgColor; to: zm.pointerBorderColor; duration: 400 }
-                    ColorAnimation { from: zm.pointerBorderColor; to: zm.pointerFontColor; duration: 400 }
-                    ColorAnimation { from: zm.pointerFontColor; to: zm.pointerBorderColor; duration: 400 }
                 }
                 Column{
                     id: col
@@ -305,28 +294,11 @@ Item {
                     sourceSize: Qt.size(Math.min(1024, width*4), Math.min(1024, height*4)) //nítido con zoom
                     smooth: true
                     id: imgFlecha
-                    source: '../../../imgs/flecha.svg'
+                    //Punta de flecha siempre roja (SVG rojo, sin ColorOverlay)
+                    source: '../../../imgs/flecha_roja.svg'
                     width: parent.width
                     height: width
                     anchors.centerIn: parent
-                    visible: false
-                }
-                ColorOverlay {
-                    id: co33
-                    width: imgFlecha.width+2
-                    height: imgFlecha.height+2
-                    anchors.centerIn: imgFlecha
-                    source: imgFlecha
-                    color: r.bc
-                    antialiasing: true
-                    visible: zm.capturing
-                }
-                ColorOverlay {
-                    id: co3
-                    anchors.fill: imgFlecha
-                    source: imgFlecha
-                    color: !zm.capturing?rectData.border.color:r.bc
-                    antialiasing: true
                 }
             }
         }

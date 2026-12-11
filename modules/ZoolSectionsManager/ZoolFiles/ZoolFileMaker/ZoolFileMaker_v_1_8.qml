@@ -677,6 +677,8 @@ Rectangle {
                     onClicked: {
                         clear()
                     }
+                    Keys.onReturnPressed: clear()
+                    Keys.onEnterPressed: clear()
                 }
                 Button{
                     id: botCrear
@@ -688,10 +690,12 @@ Rectangle {
                         if(focus)flk.contentY=flk.contentHeight-flk.height
                     }
                     onClicked: {
-                        focus=true
-                        toEnter()
-                        //mk()
+                        forceActiveFocus()
+                        r.crearOModificar()
                     }
+                    //INTRO sobre el botón ejecuta Crear o Modificar
+                    Keys.onReturnPressed: r.crearOModificar()
+                    Keys.onEnterPressed: r.crearOModificar()
                     //
                     Timer{
                         running: r.visible
@@ -1063,6 +1067,51 @@ Rectangle {
         tiNombre.t.forceActiveFocus()
 
     }
+    //-->Crear / Modificar (botón, clic o INTRO)
+    //Se crea el archivo real (no la vista previa temporal). Si faltan las coordenadas del
+    //lugar, primero se buscan y se crea al encontrarlas.
+    property bool crearPendiente: false
+    property bool previewAntesDeCrear: false
+    function crearOModificar(){
+        if(tiNombre.t.text===''){
+            zpn.logTemp('Falta el nombre.', 5000)
+            tiNombre.t.forceActiveFocus()
+            flk.contentY=0
+            return
+        }
+        if(tiCiudad.t.text===''){
+            zpn.logTemp('Falta el lugar de nacimiento.', 5000)
+            tiCiudad.t.forceActiveFocus()
+            return
+        }
+        controlTimeFecha.setEditData()
+        r.previewAntesDeCrear=cbPreview.checked
+        tPreview.stop()
+        cbPreview.checked=false
+        if(cbInputCoords.checked){
+            r.lat=parseFloat(tiLat.t.text)
+            r.lon=parseFloat(tiLon.t.text)
+            r.ulat=r.lat
+            r.ulon=r.lon
+            hacerCrear()
+            return
+        }
+        let faltan=(r.lat===-100.00 || r.lon===-100.00 || tiCiudad.t.text!==r.uLugarBuscado)
+        if(faltan){
+            r.crearPendiente=true
+            searchGeoLoc(true)
+            return
+        }
+        hacerCrear()
+    }
+    function hacerCrear(){
+        r.crearPendiente=false
+        let modificar=botCrear.text==='Modificar'
+        setNewJsonFileData()
+        zpn.logTemp((modificar?'Carta modificada: ':'Carta creada: ')+tiNombre.t.text, 5000)
+        if(r.previewAntesDeCrear)cbPreview.checked=true
+    }
+    //<--Crear / Modificar
     function mk(){
         tiNombre.t.focus=false
         cbGenero.focus=false
@@ -1169,8 +1218,7 @@ Rectangle {
                 cbInputCoords.focus=false
                 botCrear.forceActiveFocus()
             }else if(botCrear.activeFocus){
-                //mk()
-                setNewJsonFileData()
+                r.crearOModificar()
             }else{
                 cbInputCoords.focus=false
                 tiNombre.t.forceActiveFocus()
@@ -1461,6 +1509,7 @@ Rectangle {
                                                r.loadingCoords=false
                                                rLoadingError.visible=false
                                                r.uLugarBuscado=lugar
+                                               if(r.crearPendiente)r.hacerCrear()
                                            }else{
                                                //reject('No se encontraron coordenadas para el lugar especificado.');
                                                //log.clear()
@@ -1531,6 +1580,7 @@ Rectangle {
                         r.loadingCoords=false
                         rLoadingError.visible=false
                         r.uLugarBuscado=lugar
+                        if(r.crearPendiente)r.hacerCrear()
 
                         res = "Lat: " + lat + "\nLon: " + lon + "\nAlt: " + alt + " m";
                     } else {
@@ -1538,6 +1588,7 @@ Rectangle {
                         zpn.logTemp(res, 10000)
 
                         rLoadingError.visible=true
+                        r.crearPendiente=false
                         r.loadingCoords=false
 
                     }
@@ -1546,6 +1597,7 @@ Rectangle {
                     zpn.logTemp("Error en la petición: " + xhr.status, 10000);
                     r.loadingCoords=false
                     rLoadingError.visible=true
+                    r.crearPendiente=false
                 }
             }
         }

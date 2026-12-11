@@ -300,6 +300,13 @@ ApplicationWindow {
             zct.enterCell()
             return
         }
+        //INTRO sobre un botón con foco (ej. Crear/Modificar en Crear Carta): se activa el botón.
+        //(Los CheckBox no: son "checkable".)
+        let afb=r.activeFocusItem
+        if(afb && afb.checkable===false && typeof afb.clicked==='function' && afb.enabled && afb.visible){
+            afb.clicked()
+            return
+        }
         if(apps.zFocus==='cmd'){
             xBottomBar.toEnter()
             return
@@ -1018,9 +1025,27 @@ ApplicationWindow {
     //Ver/Ocultar xLatIzq
     Shortcut{
         sequence: 'Ctrl+Shift+Right'
-        onActivated: {
-            apps.showLatIzq=!apps.showLatIzq
+        context: Qt.ApplicationShortcut
+        onActivated: r.rotarPuntero(true)
+    }
+    //Ctrl+Shift+Left / Ctrl+Shift+Right: rotan el cartel (PointerPlanet) del cuerpo activo,
+    //de a 5 grados en un sentido u otro. Si hay un cuerpo del mapa exterior activo, rota ese.
+    //(El panel izquierdo se muestra/oculta con Ctrl+Left.)
+    Shortcut{
+        sequence: 'Ctrl+Shift+Left'
+        context: Qt.ApplicationShortcut
+        onActivated: r.rotarPuntero(false)
+    }
+    function rotarPuntero(sentido){
+        if(dlg())return
+        let o=null
+        if(zm.currentPlanetIndexBack>=0 && app.currentXAsBack)o=app.currentXAsBack
+        else if(zm.currentPlanetIndex>=0 && app.currentXAs)o=app.currentXAs
+        if(!o || typeof o.rot!=='function'){
+            zpn.logTemp('No hay ningún cuerpo activo con su cartel visible para rotar.', 3000)
+            return
         }
+        o.rot(sentido)
     }
     //Mostrar/Activar Show Log
     Shortcut{
