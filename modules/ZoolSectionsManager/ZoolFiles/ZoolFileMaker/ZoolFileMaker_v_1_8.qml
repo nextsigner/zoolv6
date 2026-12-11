@@ -687,7 +687,6 @@ Rectangle {
                     KeyNavigation.tab: tiNombre.t
                     visible: r.ulat!==-1&&r.ulon!==-1&&tiNombre.text!==''&&tiCiudad.text!==''
                     onFocusChanged: {
-                        if(focus)flk.contentY=flk.contentHeight-flk.height
                     }
                     onClicked: {
                         forceActiveFocus()
@@ -863,6 +862,58 @@ Rectangle {
     Item{
         id: xuqp
     }
+    //-->Scroll según el foco
+    //Nombre, género, fecha y hora: el formulario arriba del todo (contentY=0).
+    //Lugar, coordenadas, altura, informe y botones: ese campo queda arriba de la vista.
+    //El movimiento es animado (elástico, lento y suave).
+    NumberAnimation{
+        id: animScroll
+        target: flk
+        property: 'contentY'
+        duration: 1200
+        easing.type: Easing.OutElastic
+        easing.amplitude: 1.0
+        easing.period: 0.9
+    }
+    function scrollA(y){
+        let max=Math.max(0, flk.contentHeight-flk.height)
+        y=Math.max(0, Math.min(max, y))
+        if(Math.abs(flk.contentY-y)<2)return
+        animScroll.stop()
+        animScroll.from=flk.contentY
+        animScroll.to=y
+        animScroll.start()
+    }
+    function esDentroDe(it, cont){
+        while(it){
+            if(it===cont)return true
+            it=it.parent
+        }
+        return false
+    }
+    function ajustarScroll(){
+        Qt.callLater(r.ajustarScrollAhora)
+    }
+    function ajustarScrollAhora(){
+        if(!r.visible)return
+        let w=r.ventanaFM
+        let it=w?w.activeFocusItem:null
+        if(!it || !esDentroDe(it, col))return
+        if(esDentroDe(it, tiNombre) || esDentroDe(it, cbGenero) || esDentroDe(it, controlTimeFecha)){
+            scrollA(0)
+            return
+        }
+        //El campo (con su título, que está arriba) queda en la parte superior
+        let p=it.mapToItem(col, 0, 0)
+        scrollA(p.y-app.fs*1.2)
+    }
+    property var ventanaFM: Window.window
+    Connections{
+        target: r.ventanaFM
+        ignoreUnknownSignals: true
+        function onActiveFocusItemChanged(){ r.ajustarScroll() }
+    }
+    //<--Scroll según el foco
     Timer{
         id: tPreview
         interval: 1200
@@ -1076,7 +1127,7 @@ Rectangle {
         if(tiNombre.t.text===''){
             zpn.logTemp('Falta el nombre.', 5000)
             tiNombre.t.forceActiveFocus()
-            flk.contentY=0
+            r.ajustarScroll()
             return
         }
         if(tiCiudad.t.text===''){
@@ -1140,7 +1191,7 @@ Rectangle {
         if(tiNombre.t.text===''){
             controlTimeFecha.cFocus=-1
             tiNombre.t.forceActiveFocus()
-            flk.contentY=0
+            r.ajustarScroll()
         }else if(tiNombre.t.activeFocus){
             controlTimeFecha.cFocus=-1
             cbGenero.forceActiveFocus()
@@ -1165,7 +1216,7 @@ Rectangle {
             if(tiNombre.t.text===''){
                 zpn.logTemp('Aún no se ha complatado el campo para el nombre.', 10000)
                 tiNombre.t.forceActiveFocus()
-                flk.contentY=0
+                r.ajustarScroll()
                 return
 
             }
@@ -1189,7 +1240,7 @@ Rectangle {
                 }else{
                     tiLat.t.forceActiveFocus()
                 }
-                flk.contentY=flk.contentHeight-flk.height
+                r.ajustarScroll()
             }else{
                 tiCiudad.t.focus=false
                 if(tiAlt.t.activeFocus){
@@ -1199,7 +1250,7 @@ Rectangle {
                     cbInputCoords.focus=false
                     tiAlt.t.forceActiveFocus()
                 }
-                flk.contentY=flk.contentHeight-flk.height
+                r.ajustarScroll()
                 return
             }
             if(cbInputCoords.activeFocus){
@@ -1222,7 +1273,7 @@ Rectangle {
             }else{
                 cbInputCoords.focus=false
                 tiNombre.t.forceActiveFocus()
-                flk.contentY=0
+                r.ajustarScroll()
             }
         }
         /*if(tiNombre.t.text===''){
@@ -1249,7 +1300,7 @@ Rectangle {
             cbGenero.forceActiveFocus()
         }else{
             tiNombre.t.forceActiveFocus()
-            flk.contentY=0
+            r.ajustarScroll()
         }*/
     }
     function toRight(){
@@ -1293,7 +1344,7 @@ Rectangle {
         if(tiNombre.t.text===''){
             controlTimeFecha.cFocus=-1
             tiNombre.t.forceActiveFocus()
-            flk.contentY=0
+            r.ajustarScroll()
         }else if(tiNombre.t.activeFocus){
             controlTimeFecha.cFocus=-1
             cbGenero.forceActiveFocus()
@@ -1316,7 +1367,7 @@ Rectangle {
             if(tiNombre.t.text===''){
                 zpn.logTemp('Aún no se ha complatado el campo para el nombre.', 10000)
                 tiNombre.t.forceActiveFocus()
-                flk.contentY=0
+                r.ajustarScroll()
                 return
 
             }
@@ -1340,7 +1391,7 @@ Rectangle {
                 }else{
                     tiLat.t.forceActiveFocus()
                 }
-                flk.contentY=flk.contentHeight-flk.height
+                r.ajustarScroll()
             }else{
                 tiCiudad.t.focus=false
                 if(tiAlt.t.activeFocus){
@@ -1350,7 +1401,7 @@ Rectangle {
                     cbInputCoords.focus=false
                     tiAlt.t.forceActiveFocus()
                 }
-                flk.contentY=flk.contentHeight-flk.height
+                r.ajustarScroll()
                 return
             }
             if(cbInputCoords.activeFocus){
@@ -1371,7 +1422,7 @@ Rectangle {
             }else{
                 cbInputCoords.focus=false
                 tiNombre.t.forceActiveFocus()
-                flk.contentY=0
+                r.ajustarScroll()
             }
         }
     }
