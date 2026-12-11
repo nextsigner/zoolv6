@@ -119,16 +119,9 @@ Item {
                                 height: width
                                 anchors.centerIn: parent
                                 antialiasing: true
-                                visible: false
+                                visible: true //Zool v6: glifo blanco directo, sin ColorOverlay
                             }
-                            ColorOverlay {
-                                id: co0
-                                anchors.fill: img0
-                                source: img0
-                                color: zm.pointerFontColor
-                                //rotation: img1.rotation
-                                antialiasing: true
-                            }
+                            //(ColorOverlay de img0 quitado: el SVG ya es blanco)
                             //                            MouseArea{
                             //                                anchors.fill: parent
                             //                                onClicked: apps.xAsShowIcon=!apps.xAsShowIcon
@@ -151,16 +144,9 @@ Item {
                                 height: width
                                 anchors.centerIn: parent
                                 antialiasing: true
-                                visible: false
+                                visible: true //Zool v6: glifo blanco directo, sin ColorOverlay
                             }
-                            ColorOverlay {
-                                id: co1
-                                anchors.fill: img1
-                                source: img1
-                                color: zm.pointerFontColor
-                                //rotation: img1.rotation
-                                antialiasing: true
-                            }
+                            //(ColorOverlay de img1 quitado: el SVG ya es blanco)
                         }
                         Rectangle{
                             width: r.pointerFs
@@ -179,17 +165,10 @@ Item {
                                 height: width
                                 rotation: r.iconoSignRot + 180 - r.rotation
                                 antialiasing: true
-                                visible: false
+                                visible: true //Zool v6: glifo blanco directo, sin ColorOverlay
                                 anchors.centerIn: parent
                             }
-                            ColorOverlay {
-                                id: co2
-                                anchors.fill: img2
-                                source: img2
-                                color: zm.pointerFontColor
-                                //rotation: img1.rotation
-                                antialiasing: true
-                            }
+                            //(ColorOverlay de img2 quitado: el SVG ya es blanco)
                             Text{
                                 font.pixelSize: r.ih<=9?parent.width*0.6:parent.width*0.4
                                 text: '<b>'+r.ih+'</b>'
@@ -215,17 +194,10 @@ Item {
                                 height: width
                                 rotation: r.iconoSignRot + 180 - r.rotation
                                 antialiasing: true
-                                visible: false
+                                visible: true //Zool v6: glifo blanco directo, sin ColorOverlay
                                 anchors.centerIn: parent
                             }
-                            ColorOverlay {
-                                id: co2DirPrim
-                                anchors.fill: img2DirPrim
-                                source: img2DirPrim
-                                color: zm.pointerFontColor
-                                //rotation: img1.rotation
-                                antialiasing: true
-                            }
+                            //(ColorOverlay de img2DirPrim quitado: el SVG ya es blanco)
                             Text{
                                 font.pixelSize: r.ihExt<=9?parent.width*0.6:parent.width*0.4
                                 text: '<b>'+r.ihExt+'</b>'

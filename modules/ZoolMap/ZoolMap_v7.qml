@@ -307,6 +307,16 @@ Rectangle{
         }
         Qt.callLater(r.ajustarCa)
     }
+    //Ejecuta una etapa de la carga midiendo el tiempo; si falla, lo anota y sigue
+    function etapa(nombre, f){
+        let t0=Date.now()
+        try{
+            f()
+            app.proc(nombre+' ('+(Date.now()-t0)+' ms)')
+        }catch(e){
+            app.proc('ERROR en '+nombre+': '+e+(e.stack?' | '+e.stack:''))
+        }
+    }
     //-->Círculo de aspectos (ca)
     //Su diámetro lo define el cuerpo más cercano al centro (interior y, con ev, también el
     //exterior): llega justo hasta el borde interno de ese cuerpo, sin taparlo.
@@ -641,7 +651,9 @@ Rectangle{
                     bgc: '#ff8833'
                     onWheel: {
                         let sent=wheel.angleDelta.y > 0
-                        setZoom(sent, mouseX, mouseY)
+                        //Pasos según el giro (una muesca = 120); el zoom es multiplicativo
+                        let pasos=Math.max(1, Math.abs(wheel.angleDelta.y)/120)
+                        setZoom(sent, mouseX, mouseY, pasos)
                         let jsonNot={}
                         jsonNot.id='onWheel'
                         jsonNot.text='mouseX: '+mouseX+' xLatIzq.width: '+xLatIzq.width
@@ -1489,25 +1501,33 @@ Rectangle{
         r.currentJson=j
 
         //-->ZoolMap
-        signCircle.rot=parseFloat(j.ph.h1.gdec).toFixed(2)
-        housesCircle.loadHouses(j)
-        planetsCircle.loadJson(j)
-        aspsCircle.load(j)
-        zoolDataBodies.loadJson(j)
-        zoolElementsView.load(j, false)
-        let jsonAsps=aspsCircle.getAsps(j)
-        panelAspects.load(jsonAsps)
-        r.currentNakshatra=nakshatraView.getNakshatraName(nakshatraView.getIndexNakshatra(j.pc.c1.gdec))
+        //Cada etapa se mide y, si falla, se anota en el informe (F12) y se sigue con la próxima:
+        //antes un error en una etapa cortaba la carga y no se mostraban, por ejemplo, los datos de arriba.
+        r.etapa('Rueda: signos', function(){ signCircle.rot=parseFloat(j.ph.h1.gdec).toFixed(2) })
+        r.etapa('Rueda: casas', function(){ housesCircle.loadHouses(j) })
+        r.etapa('Rueda: cuerpos', function(){ planetsCircle.loadJson(j) })
+        r.etapa('Rueda: aspectos', function(){ aspsCircle.load(j) })
+        r.etapa('Lista derecha', function(){ zoolDataBodies.loadJson(j) })
+        r.etapa('Elementos', function(){ zoolElementsView.load(j, false) })
+        r.etapa('Panel de aspectos', function(){
+            let jsonAsps=aspsCircle.getAsps(j)
+            panelAspects.load(jsonAsps)
+        })
+        r.etapa('Nakshatra', function(){ r.currentNakshatra=nakshatraView.getNakshatraName(nakshatraView.getIndexNakshatra(j.pc.c1.gdec)) })
 
-        zm.setPos(0, 0, 0)
-        let o1=j.ph['h1']
-        zm.uAscDegree=parseInt(o1.rsgdeg)
-        o1=j.ph['h10']
+        r.etapa('Posición y Asc', function(){
+            zm.setPos(0, 0, 0)
+            let o1=j.ph['h1']
+            zm.uAscDegree=parseInt(o1.rsgdeg)
+        })
 
-        zsm.showPanel('ZoolNumPit')
-        let panel=zsm.getPanel('ZoolNumPit')
-        let date= new Date(j.params.a, j.params.m-1, j.params.d, j.params.h, j.params.min)
-        panel.setCurrentDate(date)
+        //Antes se abría el panel de Numerología (más de 3000 líneas) en cada carga solo para
+        //pasarle la fecha; ahora solo si ya está abierto. Al abrirse toma la fecha del mapa.
+        r.etapa('Numerología', function(){
+            let panel=zsm.getPanelSiExiste('ZoolNumPit')
+            let date= new Date(j.params.a, j.params.m-1, j.params.d, j.params.h, j.params.min)
+            if(panel)panel.setCurrentDate(date)
+        })
 
 
         //log.lv('Dato: '+panel.objectName)
@@ -1691,7 +1711,8 @@ Rectangle{
         let jsonData=zfdm.getJsonAbs()
         let p=zfdm.getJsonAbsParams(false)
         //sweg.load(jsonData)
-        zm.load(jsonData)
+        app.proc('Cargando archivo: '+filePath)
+        r.etapa('Cálculo y dibujo del mapa', function(){ zm.load(jsonData) })
         let nom=p.n.replace(/_/g, ' ')
         let vd=p.d
         let vm=p.m
@@ -1764,9 +1785,9 @@ Rectangle{
         //let p=zfdm.getJsonAbsParams(false)
         //sweg.load(jsonData)
         if(!isExt){
-            zm.load(p)
+            r.etapa('Cálculo y dibujo del mapa', function(){ zm.load(p) })
         }else{
-            zm.loadBack(p)
+            r.etapa('Cálculo y dibujo del mapa exterior', function(){ zm.loadBack(p) })
         }
         let nom=p.n.replace(/_/g, ' ')
         let vd=p.d
@@ -2459,7 +2480,8 @@ Rectangle{
     }
 
     //-->ZoomAndPan
-    function setZoom(sent, mouseX, mouseY){
+    function setZoom(sent, mouseX, mouseY, pasos){
+        if(pasos===undefined)pasos=1
         r.enableAnZoomAndPos=false
         pinchArea.m_x1 = scaler.origin.x
         pinchArea.m_y1 = scaler.origin.y
@@ -2467,16 +2489,19 @@ Rectangle{
         pinchArea.m_x2 = mouseX
         pinchArea.m_y2 = mouseY
 
+        //Zoom multiplicativo: cada muesca de la rueda acerca o aleja un 25%.
+        //Antes sumaba 0.1 por muesca: de 1x a 6x hacían falta 50 muescas (lento).
+        var f = Math.pow(1.25, pasos)
         var newZoom
         if (sent) {
-            newZoom = pinchArea.m_zoom1+0.1
+            newZoom = pinchArea.m_zoom1*f
             if (newZoom <= pinchArea.m_max) {
                 pinchArea.m_zoom2 = newZoom
             } else {
                 pinchArea.m_zoom2 = pinchArea.m_max
             }
         } else {
-            newZoom = pinchArea.m_zoom1-0.1
+            newZoom = pinchArea.m_zoom1/f
             if (newZoom >= pinchArea.m_min) {
                 pinchArea.m_zoom2 = newZoom
             } else {

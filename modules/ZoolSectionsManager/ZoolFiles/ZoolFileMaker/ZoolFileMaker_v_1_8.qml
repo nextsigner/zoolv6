@@ -140,8 +140,8 @@ Rectangle {
                 t.horizontalAlignment: TextInput.AlignLeft
                 onTextChanged: if(cbPreview.checked)loadTemp()
                 onEnterPressed: {
-                    cbGenero.focus=true
-                    //controlTimeFecha.focus=true
+                    cbGenero.forceActiveFocus()
+                    //controlTimeFecha.forceActiveFocus()
                     //controlTimeFecha.cFocus=0
                 }
                 FocusSen{
@@ -214,7 +214,7 @@ Rectangle {
                     setAppTime: false
                     onCFocusChanged:{
                         if(cFocus===-1){
-                            tiCiudad.t.focus=true
+                            tiCiudad.t.forceActiveFocus()
                         }
                     }
                     //Vista previa: se espera a que se termine de cargar la fecha (Tab/Intro
@@ -353,7 +353,7 @@ Rectangle {
                             visible: parent.t.text===''?false:!parent.valid
                         }
                         onEnterPressed: {
-                            //controlTimeFecha.focus=true
+                            //controlTimeFecha.forceActiveFocus()
                             //controlTimeFecha.cFocus=0
                         }
                         FocusSen{
@@ -416,7 +416,7 @@ Rectangle {
                         }
                         //onPressed: {
                         onEnterPressed: {
-                            //controlTimeFecha.focus=true
+                            //controlTimeFecha.forceActiveFocus()
                             //controlTimeFecha.cFocus=0
                         }
                         FocusSen{
@@ -535,7 +535,7 @@ Rectangle {
                             tiAlt.uNum=num
                         }
                         onEnterPressed: {
-                            //controlTimeFecha.focus=true
+                            //controlTimeFecha.forceActiveFocus()
                             //controlTimeFecha.cFocus=0
                         }
                         FocusSen{
@@ -618,7 +618,7 @@ Rectangle {
                             color: apps.fontColor
                             wrapMode: TextArea.WordWrap
                             Keys.onTabPressed: {
-                                botCrear.focus=true
+                                botCrear.forceActiveFocus()
                             }
                         }
                     }
@@ -1060,7 +1060,7 @@ Rectangle {
         //Se cambia currentDate (no solo anio/mes/...) para que la fecha quede sincronizada
         controlTimeFecha.currentDate=new Date(Date.now())
 
-        tiNombre.t.focus=true
+        tiNombre.t.forceActiveFocus()
 
     }
     function mk(){
@@ -1090,12 +1090,12 @@ Rectangle {
     function toEnter(){
         if(tiNombre.t.text===''){
             controlTimeFecha.cFocus=-1
-            tiNombre.t.focus=true
+            tiNombre.t.forceActiveFocus()
             flk.contentY=0
-        }else if(tiNombre.t.focus){
+        }else if(tiNombre.t.activeFocus){
             controlTimeFecha.cFocus=-1
-            cbGenero.focus=true
-        }else if(cbGenero.focus){
+            cbGenero.forceActiveFocus()
+        }else if(cbGenero.activeFocus){
             cbGenero.focus=false
             controlTimeFecha.cFocus=0
         }else if(controlTimeFecha.cFocus<5 && controlTimeFecha.cFocus!==-1){
@@ -1108,14 +1108,14 @@ Rectangle {
             cbGenero.focus=false
             controlTimeFecha.cFocus=-1
             controlTimeFecha.setEditData()
-            tiCiudad.t.focus=true
-        }else if(tiCiudad.t.focus){
+            tiCiudad.t.forceActiveFocus()
+        }else if(tiCiudad.t.activeFocus){
             cbGenero.focus=false
             controlTimeFecha.cFocus=-1
             tiCiudad.t.focus=false
             if(tiNombre.t.text===''){
                 zpn.logTemp('Aún no se ha complatado el campo para el nombre.', 10000)
-                tiNombre.t.focus=true
+                tiNombre.t.forceActiveFocus()
                 flk.contentY=0
                 return
 
@@ -1127,80 +1127,80 @@ Rectangle {
             }else{
                 tiCiudad.t.focus=false
             }
-            if(cbInputCoords.checked && !tiAlt.t.focus){
+            if(cbInputCoords.checked && !tiAlt.t.activeFocus){
                 tiCiudad.t.focus=false
-                if(tiLat.t.focus){
-                    tiLon.t.focus=true
-                }else if(tiLon.t.focus){
-                    tiAlt.t.focus=true
+                if(tiLat.t.activeFocus){
+                    tiLon.t.forceActiveFocus()
+                }else if(tiLon.t.activeFocus){
+                    tiAlt.t.forceActiveFocus()
                     return
-                }else if(tiAlt.t.focus){
-                    cbInputCoords.focus=true
+                }else if(tiAlt.t.activeFocus){
+                    cbInputCoords.forceActiveFocus()
                     return
                 }else{
-                    tiLat.t.focus=true
+                    tiLat.t.forceActiveFocus()
                 }
                 flk.contentY=flk.contentHeight-flk.height
             }else{
                 tiCiudad.t.focus=false
-                if(tiAlt.t.focus){
+                if(tiAlt.t.activeFocus){
                     tiAlt.t.focus=false
-                    cbInputCoords.focus=true
+                    cbInputCoords.forceActiveFocus()
                 }else{
                     cbInputCoords.focus=false
-                    tiAlt.t.focus=true
+                    tiAlt.t.forceActiveFocus()
                 }
                 flk.contentY=flk.contentHeight-flk.height
                 return
             }
-            if(cbInputCoords.focus){
+            if(cbInputCoords.activeFocus){
                 cbInputCoords.focus=false
-                botCrear.focus=true
+                botCrear.forceActiveFocus()
             }
         }else{
             //log.lv('Entrando a tiNombre...')
-            if(tiAlt.t.focus){
+            if(tiAlt.t.activeFocus){
                 tiAlt.t.focus=false
-                cbInputCoords.focus=true
-            }else if(cbInputCoords.focus){
+                cbInputCoords.forceActiveFocus()
+            }else if(cbInputCoords.activeFocus){
                 cbInputCoords.focus=false
-                taInforme.focus=true
-            }else if(taInforme.focus){
+                taInforme.forceActiveFocus()
+            }else if(taInforme.activeFocus){
                 cbInputCoords.focus=false
-                botCrear.focus=true
-            }else if(botCrear.focus){
+                botCrear.forceActiveFocus()
+            }else if(botCrear.activeFocus){
                 //mk()
                 setNewJsonFileData()
             }else{
                 cbInputCoords.focus=false
-                tiNombre.t.focus=true
+                tiNombre.t.forceActiveFocus()
                 flk.contentY=0
             }
         }
         /*if(tiNombre.t.text===''){
-            tiNombre.t.focus=true
+            tiNombre.t.forceActiveFocus()
         }else if(cbGenero.currentText==='No Binario'){
-            cbGenero.focus=true
-        }else if(cbGenero.focus){
+            cbGenero.forceActiveFocus()
+        }else if(cbGenero.activeFocus){
             controlTimeFecha.cFocus=0
         }else if(controlTimeFecha.cFocus<5 && controlTimeFecha.cFocus!==-1){
             controlTimeFecha.setEditData()
             controlTimeFecha.cFocus++
         }else if(controlTimeFecha.cFocus>=4){
-            tiCiudad.t.focus=true
+            tiCiudad.t.forceActiveFocus()
         }else if(tiCiudad.t.text===''){
             controlTimeFecha.setEditData()
             controlTimeFecha.cFocus=-1
-            tiCiudad.t.focus=true
-        }else if(tiCiudad.t.focus){
-            //tiNombre.t.focus=true
-            botCrear.focus=true
-        }else if(botCrear.focus){
+            tiCiudad.t.forceActiveFocus()
+        }else if(tiCiudad.t.activeFocus){
+            //tiNombre.t.forceActiveFocus()
+            botCrear.forceActiveFocus()
+        }else if(botCrear.activeFocus){
             mk()
-        }else if(tiNombre.t.focus){
-            cbGenero.focus=true
+        }else if(tiNombre.t.activeFocus){
+            cbGenero.forceActiveFocus()
         }else{
-            tiNombre.t.focus=true
+            tiNombre.t.forceActiveFocus()
             flk.contentY=0
         }*/
     }
@@ -1219,7 +1219,7 @@ Rectangle {
             controlTimeFecha.toUp()
             return
         }
-        if(cbGenero.focus){
+        if(cbGenero.activeFocus){
             if(cbGenero.currentIndex>0){
                 cbGenero.currentIndex--
             }else{
@@ -1232,7 +1232,7 @@ Rectangle {
             controlTimeFecha.toDown()
             return
         }
-        if(cbGenero.focus){
+        if(cbGenero.activeFocus){
             if(cbGenero.currentIndex<cbGenero.model.length-1){
                 cbGenero.currentIndex++
             }else{
@@ -1244,12 +1244,12 @@ Rectangle {
         //log.lv('controlTimeFecha.cFocus: '+controlTimeFecha.cFocus)
         if(tiNombre.t.text===''){
             controlTimeFecha.cFocus=-1
-            tiNombre.t.focus=true
+            tiNombre.t.forceActiveFocus()
             flk.contentY=0
-        }else if(tiNombre.t.focus){
+        }else if(tiNombre.t.activeFocus){
             controlTimeFecha.cFocus=-1
-            cbGenero.focus=true
-        }else if(cbGenero.focus){
+            cbGenero.forceActiveFocus()
+        }else if(cbGenero.activeFocus){
             cbGenero.focus=false
             controlTimeFecha.cFocus=0
         }else if(controlTimeFecha.cFocus<5 && controlTimeFecha.cFocus!==-1){
@@ -1260,14 +1260,14 @@ Rectangle {
             cbGenero.focus=false
             controlTimeFecha.cFocus=-1
             controlTimeFecha.setEditData()
-            tiCiudad.t.focus=true
-        }else if(tiCiudad.t.focus){
+            tiCiudad.t.forceActiveFocus()
+        }else if(tiCiudad.t.activeFocus){
             cbGenero.focus=false
             controlTimeFecha.cFocus=-1
             tiCiudad.t.focus=false
             if(tiNombre.t.text===''){
                 zpn.logTemp('Aún no se ha complatado el campo para el nombre.', 10000)
-                tiNombre.t.focus=true
+                tiNombre.t.forceActiveFocus()
                 flk.contentY=0
                 return
 
@@ -1279,50 +1279,50 @@ Rectangle {
             }else{
                 tiCiudad.t.focus=false
             }
-            if(cbInputCoords.checked && !tiAlt.t.focus){
+            if(cbInputCoords.checked && !tiAlt.t.activeFocus){
                 tiCiudad.t.focus=false
-                if(tiLat.t.focus){
-                    tiLon.t.focus=true
-                }else if(tiLon.t.focus){
-                    tiAlt.t.focus=true
+                if(tiLat.t.activeFocus){
+                    tiLon.t.forceActiveFocus()
+                }else if(tiLon.t.activeFocus){
+                    tiAlt.t.forceActiveFocus()
                     return
-                }else if(tiAlt.t.focus){
-                    cbInputCoords.focus=true
+                }else if(tiAlt.t.activeFocus){
+                    cbInputCoords.forceActiveFocus()
                     return
                 }else{
-                    tiLat.t.focus=true
+                    tiLat.t.forceActiveFocus()
                 }
                 flk.contentY=flk.contentHeight-flk.height
             }else{
                 tiCiudad.t.focus=false
-                if(tiAlt.t.focus){
+                if(tiAlt.t.activeFocus){
                     tiAlt.t.focus=false
-                    cbInputCoords.focus=true
+                    cbInputCoords.forceActiveFocus()
                 }else{
                     cbInputCoords.focus=false
-                    tiAlt.t.focus=true
+                    tiAlt.t.forceActiveFocus()
                 }
                 flk.contentY=flk.contentHeight-flk.height
                 return
             }
-            if(cbInputCoords.focus){
+            if(cbInputCoords.activeFocus){
                 cbInputCoords.focus=false
-                botCrear.focus=true
+                botCrear.forceActiveFocus()
             }
         }else{
             //log.lv('Entrando a tiNombre...')
-            if(tiAlt.t.focus){
+            if(tiAlt.t.activeFocus){
                 tiAlt.t.focus=false
-                cbInputCoords.focus=true
-            }else if(cbInputCoords.focus){
+                cbInputCoords.forceActiveFocus()
+            }else if(cbInputCoords.activeFocus){
                 cbInputCoords.focus=false
-                taInforme.focus=true
-            }else if(taInforme.focus){
+                taInforme.forceActiveFocus()
+            }else if(taInforme.activeFocus){
                 cbInputCoords.focus=false
-                botCrear.focus=true
+                botCrear.forceActiveFocus()
             }else{
                 cbInputCoords.focus=false
-                tiNombre.t.focus=true
+                tiNombre.t.forceActiveFocus()
                 flk.contentY=0
             }
         }
@@ -1364,7 +1364,7 @@ Rectangle {
 
     function setInitFocus(){
         tiNombre.t.selectAll()
-        tiNombre.t.focus=true
+        tiNombre.t.forceActiveFocus()
     }
     function loadTemp(){
         if(!cbInputCoords.checked){

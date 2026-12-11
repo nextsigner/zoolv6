@@ -132,17 +132,10 @@ Item {
                                 height: width
                                 rotation: r.iconoSignRot + 180 - r.rotation
                                 antialiasing: true
-                                visible: false
+                                visible: true //Zool v6: glifo blanco directo, sin ColorOverlay
                                 anchors.centerIn: parent
                             }
-                            ColorOverlay {
-                                id: co2
-                                anchors.fill: img2
-                                source: img2
-                                color: apps.backgroundColor
-                                //rotation: img1.rotation
-                                antialiasing: true
-                            }
+                            //(ColorOverlay de img2 quitado: el SVG ya es blanco)
                             Text{
                                 font.pixelSize: r.ih<=9?parent.width*0.6:parent.width*0.4
                                 text: '<b>'+r.ih+'</b>'
@@ -167,16 +160,9 @@ Item {
                                 height: width
                                 anchors.centerIn: parent
                                 antialiasing: true
-                                visible: false
+                                visible: true //Zool v6: glifo blanco directo, sin ColorOverlay
                             }
-                            ColorOverlay {
-                                id: co1
-                                anchors.fill: img1
-                                source: img1
-                                color: apps.backgroundColor
-                                //rotation: img1.rotation
-                                antialiasing: true
-                            }
+                            //(ColorOverlay de img1 quitado: el SVG ya es blanco)
                         }
                     }
                     Row{

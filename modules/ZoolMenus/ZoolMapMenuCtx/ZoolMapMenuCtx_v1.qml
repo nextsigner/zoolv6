@@ -155,7 +155,7 @@ ZoolMenus{
     }
     ZoolMenuHelp{}
     Action {text: qsTr("Salir"); onTriggered: {
-            Qt.quit()
+            app.confirmarSalir() //pregunta antes de cerrar
         }
     }
     Component{

@@ -367,15 +367,25 @@ ApplicationWindow {
         context: Qt.ApplicationShortcut
         onActivated: r.escapar()
     }
-    //Si Android/Qt intenta cerrar la ventana (Atrás, gesto, etc.), se cancela y se hace
-    //lo mismo que con Escape: cerrar diálogo, esconder panel o preguntar si salir.
+    //Si Android/Qt intenta cerrar la ventana (Atrás, gesto, Qt.quit...), se cancela y se
+    //pregunta. Ojo: en Qt 6 Qt.quit() primero cierra las ventanas; si una rechaza el
+    //cierre, no sale. Por eso, al confirmar, salidaConfirmada=true.
     property bool salidaConfirmada: false
     onClosing: (close) => {
         if(r.salidaConfirmada)return
         close.accepted=false
-        r.escapar()
+        if(!dlg())app.confirmarSalir()
     }
     function escapar(){
+        try{
+            r.escaparPasos()
+        }catch(e){
+            //Si algo falla, que Escape igual permita salir
+            console.warn('escapar(): '+e)
+            if(!dlg())app.confirmarSalir()
+        }
+    }
+    function escaparPasos(){
         {
             //1) Si hay un cuadro de diálogo, ESC lo cierra (nunca cierra la app)
             let d=dlg()
@@ -388,10 +398,16 @@ ApplicationWindow {
                 zct.cancelEdit()
                 return
             }
-            //zpn.log('app.ci.objectName: '+app.ci.objectName+' Escape!')
-            //zpn.log('app.ci.type: '+app.j.qmltypeof(app.ci))
-            //if(app.ci && app.ci.objectName.indexOf('mm_ModulesLoader')<0){
-            if(app.ci && app.j.qmltypeof(app.ci)!=='ModulesLoader'){
+            //2) Si se está escribiendo en un campo de texto, ESC le quita el foco
+            //(así vuelven a funcionar los atajos de teclado)
+            let afi=r.activeFocusItem
+            if(afi && afi.cursorPosition!==undefined && afi.readOnly!==true){
+                afi.focus=false
+                xApp.forceActiveFocus()
+                return
+            }
+            //app.ci por defecto es xApp (no tiene toEscape): solo si es otro objeto
+            if(app.isCiActive() && typeof app.ci.toEscape==='function'){
                 //zpn.log('app.ci.objectName: '+app.ci.objectName+' Escape!')
                 console.log('app.ci->app.j.qmltype:'+app.j.qmltypeof(app.ci))
                 console.log('app.ci.objectName:'+app.ci.objectName)
@@ -415,8 +431,9 @@ ApplicationWindow {
                     zsm.getPanel('ZoolSabianos').view.visible=false
                     return
                 }
-                if(zsm.getPanelVisible().isFocus()){
-                    zsm.getPanelVisible().toEscape()
+                let pv=zsm.getPanelVisible()
+                if(pv && typeof pv.isFocus==='function' && pv.isFocus()){
+                    if(typeof pv.toEscape==='function')pv.toEscape()
                     return
                 }
                 if(zsm.currentSectionFocusedName!=='ZoolSectionsManager'){
@@ -438,10 +455,6 @@ ApplicationWindow {
             }
             if(log.visible){
                 log.visible=false
-                return
-            }
-            if(!xApp.focus){
-                xApp.focus=true
                 return
             }
             if(app.objInFullWin){

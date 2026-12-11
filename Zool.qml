@@ -787,6 +787,7 @@ ZoolMainWindow{
     //    }
 
     Component.onCompleted: {
+        app.proc('Zool.qml: inicio de Component.onCompleted')
         let c=''
         c='import ZoolDataManager 1.0\n'
         c+='ZoolDataManager{}'
@@ -904,7 +905,10 @@ ZoolMainWindow{
                     log.l('\nEl módulo Python SwissEph se encuentra instalado en '+app.pythonLocation)
                 }
                 if(apps.dev)log.lv('Cargando en modo desarrollo: '+apps.url)
+                app.proc('Cargando el último mapa: '+apps.url)
+                let t0=Date.now()
                 zm.loadJsonFromFilePath(apps.url)
+                app.proc('Último mapa cargado en '+(Date.now()-t0)+' ms')
                 return
             }else{
                 if(apps.url===''){
@@ -940,6 +944,10 @@ ZoolMainWindow{
         return app.ci && app.ci.objectName.indexOf('mm_ModulesLoader')<0 && app.j.qmltypeof(app.ci)!=='ModulesLoader' && app.ci.objectName!=='xApp'
     }
 
+    //Anota un proceso en el informe (F12 / botón "informe")
+    function proc(t){
+        try{ zoolErrorLog.proc(t) }catch(e){ console.log('proc: '+t) }
+    }
     //-->Diálogos, captura y salida
     function hayDialogo(){
         return zoolDialogo.visible
@@ -975,6 +983,7 @@ ZoolMainWindow{
         //Se captura xVisibleItems (toda la app). No sirve app.contentItem: lo crea C++ y
         //grabToImage falla ("no QML Engine"), por eso salía "No se pudo capturar la pantalla".
         let ci=xVisibleItems
+        app.proc('Captura: '+(modo===1?'solo el mapa':'toda la ventana')+' -> '+ruta)
         let ok=ci.grabToImage(function(res){
             if(modo!==1){
                 app.guardarYCompartirCaptura(res, ruta)

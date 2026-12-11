@@ -13,7 +13,15 @@ Item {
     property var source: null
     property color color: 'white'
     property bool cached: false
-    property string imgUrl: source && source.source !== undefined ? ('' + source.source) : ''
+    //Qt 6: Image.source devuelve la ruta tal como se escribió (ej. '../../../imgs/x.svg'),
+    //relativa al archivo QML del Image de origen. Hay que resolverla con ese contexto;
+    //si no, se buscaba relativa a modules/ZoolCompat y no se encontraba (glifos invisibles).
+    property string imgUrl: {
+        if (!source || source.source === undefined) return ''
+        let u = '' + source.source
+        if (u === '') return ''
+        try { return '' + Qt.resolvedUrl(u, source) } catch (e) { return u }
+    }
     property int fillMode: source && source.fillMode !== undefined ? source.fillMode : Image.Stretch
     readonly property bool esSvg: imgUrl.toLowerCase().indexOf('.svg') >= 0
     function requestPaint() { if (!esSvg) cv.requestPaint() }

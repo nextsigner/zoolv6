@@ -635,7 +635,7 @@ Rectangle {
             //let n = parent.objectName
             if(visible){
                 let n = parent.objectName
-                tiData.focus=true
+                tiData.forceActiveFocus()
                 /*let data
                 if(n==='xanio'){
                     data=r.anio

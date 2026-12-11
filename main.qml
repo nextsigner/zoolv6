@@ -38,6 +38,7 @@ Window {
         errorCarga = ""
         cargando = true
         if (zool) { try { zool.destroy() } catch (e) {} ; zool = null }
+        let tc = Date.now()
         let c = Qt.createComponent("Zool.qml")
         if (c.status === Component.Error) {
             cargando = false
@@ -57,6 +58,7 @@ Window {
         }
         cargando = false
         zool = o
+        try { if (o.proc) o.proc('main.qml: Zool.qml compilado y creado en ' + (Date.now() - tc) + ' ms') } catch (e) {}
         //Zool cancela el cierre (close.accepted=false) para preguntar antes de salir:
         //solo se cierra si Zool lo aceptó.
         o.closing.connect(function (close) { if (!close || close.accepted) Qt.quit() })

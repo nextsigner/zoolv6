@@ -74,7 +74,7 @@ ZoolMenus{
     Action {
         text: "Cerrar/Apagar Zool"
         onTriggered: {
-            Qt.quit()
+            app.confirmarSalir() //pregunta antes de cerrar
         }
     }
 }

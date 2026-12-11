@@ -1564,6 +1564,11 @@ Rectangle {
     }
     ZoolNumPitLog{id: zoolNumPitLog; parent: capa101}
     Component.onCompleted: {
+        //Zool v6: el panel ya no se abre en cada carga del mapa; al crearse toma la fecha del mapa
+        try{
+            let pm=zm.currentJson?zm.currentJson.params:null
+            if(pm)Qt.callLater(function(){ r.setCurrentDate(new Date(pm.a, pm.m-1, pm.d, pm.h, pm.min)) })
+        }catch(e){}
         //Runik/TV: zsm.aPanelsIds es una lista fija
         //zsm.aPanelesTits.push('Numerología')
         let date = new Date(Date.now())
