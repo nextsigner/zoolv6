@@ -99,7 +99,24 @@ ZoolMainWindow{
 
     //property string pythonLocation: Qt.platform.os==='linux'?'python3':'python'
 
-    property int fs: apps.fs//Qt.platform.os==='linux'?width*0.02:width*0.02
+    //Tamaño base de letra. Nunca menor al 2.5% del ancho total de la pantalla.
+    //Ctrl++ / Ctrl+- lo agrandan o achican (se guarda en apps.fs).
+    property int fsMin: Math.ceil((Screen.width>0?Screen.width:width)*0.025)
+    property int fsMax: Math.round((Screen.width>0?Screen.width:width)*0.08)
+    property int fs: Math.max(fsMin, apps.fs)
+    function cambiarFs(sentido){
+        let paso=Math.max(1, Math.round(app.fs*0.08))
+        let n=app.fs+(sentido>0?paso:-paso)
+        if(n<app.fsMin)n=app.fsMin
+        if(n>app.fsMax)n=app.fsMax
+        apps.fs=n
+        if(typeof zpn!=='undefined' && zpn.logTemp){
+            let txt='Tamaño de letra: '+n
+            if(n===app.fsMin)txt+=' (mínimo)'
+            if(n===app.fsMax)txt+=' (máximo)'
+            zpn.logTemp(txt, 2000)
+        }
+    }
     property string stringRes: 'Screen'+Screen.width+'x'+Screen.height
     property string url
     property string t: 'vn'

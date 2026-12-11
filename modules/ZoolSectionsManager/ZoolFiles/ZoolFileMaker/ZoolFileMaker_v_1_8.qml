@@ -1050,12 +1050,9 @@ Rectangle {
         cbShared.checked=false
         cbPreview.checked=false
         controlTimeFecha.gmt=0
-        let d = new Date(Date.now())
-        controlTimeFecha.dia=d.getDate()
-        controlTimeFecha.mes=d.getMonth()
-        controlTimeFecha.anio=d.getFullYear()
-        controlTimeFecha.hora=d.getHours()
-        controlTimeFecha.minuto=d.getMinutes()
+        controlTimeFecha.cancelEdit()
+        //Se cambia currentDate (no solo anio/mes/...) para que la fecha quede sincronizada
+        controlTimeFecha.currentDate=new Date(Date.now())
 
         tiNombre.t.focus=true
 
@@ -1202,18 +1199,19 @@ Rectangle {
         }*/
     }
     function toRight(){
-        if(controlTimeFecha.focus){
+        if(controlTimeFecha.isFocus()){
             controlTimeFecha.toRight()
         }
     }
     function toLeft(){
-        if(controlTimeFecha.focus){
+        if(controlTimeFecha.isFocus()){
             controlTimeFecha.toLeft()
         }
     }
     function toUp(){
-        if(controlTimeFecha.focus){
+        if(controlTimeFecha.isFocus()){
             controlTimeFecha.toUp()
+            return
         }
         if(cbGenero.focus){
             if(cbGenero.currentIndex>0){
@@ -1224,8 +1222,9 @@ Rectangle {
         }
     }
     function toDown(){
-        if(controlTimeFecha.focus){
+        if(controlTimeFecha.isFocus()){
             controlTimeFecha.toDown()
+            return
         }
         if(cbGenero.focus){
             if(cbGenero.currentIndex<cbGenero.model.length-1){
@@ -1249,7 +1248,7 @@ Rectangle {
             controlTimeFecha.cFocus=0
         }else if(controlTimeFecha.cFocus<5 && controlTimeFecha.cFocus!==-1){
             cbGenero.focus=false
-            //if(controlTimeFecha.cFocus>=0)controlTimeFecha.setEditData()
+            controlTimeFecha.setEditData()
             controlTimeFecha.cFocus++
         }else if(controlTimeFecha.cFocus===5){
             cbGenero.focus=false
@@ -1325,8 +1324,8 @@ Rectangle {
     function toEscape(){
         tiNombre.t.focus=false
         cbGenero.focus=false
+        controlTimeFecha.cancelEdit()
         controlTimeFecha.focus=false
-        controlTimeFecha.cFocus=-1
         tiCiudad.t.focus=false
         tiLat.t.focus=false
         tiLon.t.focus=false
@@ -1344,7 +1343,7 @@ Rectangle {
     function toHelp(){
         let itemHelpExist=zsm.cleanOneDinamicItems("ItemHelp_"+app.j.qmltypeof(r))
         if(!itemHelpExist){
-            let text='<h2>Ayuda para Crear Mapa o Carta</h2><br><br><b>Presionar TAB: </b>Para saltar de un campo de introducción de datos a otro.<br><br><b>Presionar CTRL+ENTER: </b>Se graba o define el dato y se salta hacia el otro campo de introducción de datos.<br><br><b>Presionar F1: </b>Para ver u ocultar esta ayuda.'
+            let text='<h2>Ayuda para Crear Mapa o Carta</h2><br><br><b>Presionar TAB: </b>Para saltar de un campo de introducción de datos a otro.<br><br><b>Presionar CTRL+ENTER: </b>Se graba o define el dato y se salta hacia el otro campo de introducción de datos.<br><br><b>En la fecha: </b>escribir el número y presionar ENTER o TAB para pasar a la celda siguiente. Con ARRIBA/ABAJO se suma o resta 1. ESC descarta lo escrito.<br><br><b>CTRL y + / CTRL y -: </b>Agrandar o achicar las letras de toda la aplicación.<br><br><b>Presionar F1: </b>Para ver u ocultar esta ayuda.'
 
             let c='import comps.ItemHelp 1.0\n'
             c+='ItemHelp{\n'
@@ -1385,13 +1384,10 @@ Rectangle {
         panel.showSection('ZoolFileMaker')
         let p=zfdm.getJsonAbs().params
         tiNombre.t.text=p.n.replace(/_/g,' ')
-        controlTimeFecha.dia=p.d
-        controlTimeFecha.mes=p.m
-        controlTimeFecha.anio=p.a
-        controlTimeFecha.hora=p.h
-        controlTimeFecha.minuto=p.min
+        controlTimeFecha.cancelEdit()
         controlTimeFecha.gmt=p.gmt
-        let nCtDate= new Date(p.a, p.m-1, p.d, p.h, p.min)
+        let nCtDate= new Date(2000, p.m-1, p.d, p.h, p.min)
+        nCtDate.setFullYear(p.a)
         controlTimeFecha.currentDate=nCtDate
         tiCiudad.t.text=p.c
         cbInputCoords.checked=true
@@ -1557,11 +1553,9 @@ Rectangle {
         }else{
             cbGenero.currentIndex=0
         }
-        controlTimeFecha.anio=a
-        controlTimeFecha.mes=m
-        controlTimeFecha.dia=d
-        controlTimeFecha.hora=h
-        controlTimeFecha.minuto=min
+        let nd=new Date(2000, m-1, d, h, min)
+        nd.setFullYear(a)
+        controlTimeFecha.currentDate=nd
         controlTimeFecha.gmt=gmt
         tiCiudad.t.text=c
     }

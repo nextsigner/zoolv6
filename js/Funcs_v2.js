@@ -6,8 +6,9 @@ function setFs() {
     let w = app.width>0?app.width:Screen.width
     let h = app.height>0?app.height:Screen.height
     let nfs = Math.round(Math.min(w*0.031, h*0.055))
-    if(nfs<15)nfs=15
-    if(nfs>70)nfs=70
+    let nmin=Math.ceil((Screen.width>0?Screen.width:w)*0.025)
+    if(nfs<nmin)nfs=nmin
+    if(nfs>70 && 70>nmin)nfs=70
     apps.fs = nfs
     apps.fsRunikSet = true
 }

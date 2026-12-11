@@ -264,7 +264,19 @@ ApplicationWindow {
             ctrlReturnEnter(true, 'Enter')
         }
     }
+    //Control de fecha (ZoolControlsTime) que se está editando con el teclado, o null
+    function zctActive(){
+        let it=r.activeFocusItem
+        if(it && it.objectName==='zctTiData' && it.zctOwner)return it.zctOwner
+        return null
+    }
     function ctrlReturnEnter(ctrl, tecla){
+        //Si se está escribiendo en una celda de fecha (ej. el año), se guarda y se pasa a la siguiente
+        let zct=zctActive()
+        if(zct){
+            zct.enterCell()
+            return
+        }
         if(apps.zFocus==='cmd'){
             xBottomBar.toEnter()
             return
@@ -289,6 +301,11 @@ ApplicationWindow {
     Shortcut{
         sequence: 'Tab'
         onActivated: {
+            let zct=zctActive()
+            if(zct){
+                zct.enterCell()
+                return
+            }
             if(apps.zFocus==='xLatIzq'){
                 zsm.toTab()
                 return;
@@ -314,6 +331,11 @@ ApplicationWindow {
     Shortcut{
         sequence: 'Esc'
         onActivated: {
+            let zct=zctActive()
+            if(zct){
+                zct.cancelEdit()
+                return
+            }
             //zpn.log('app.ci.objectName: '+app.ci.objectName+' Escape!')
             //zpn.log('app.ci.type: '+app.j.qmltypeof(app.ci))
             //if(app.ci && app.ci.objectName.indexOf('mm_ModulesLoader')<0){
@@ -441,6 +463,11 @@ ApplicationWindow {
                         zoolMap3D.view.cCam.position.y=cp
                     }
                 }
+                return
+            }
+            let zct=zctActive()
+            if(zct){
+                zct.toUp()
                 return
             }
             ctrlUp(false)
@@ -590,6 +617,11 @@ ApplicationWindow {
                         view.cCam.position.y=cp
                     }
                 }
+                return
+            }
+            let zct=zctActive()
+            if(zct){
+                zct.toDown()
                 return
             }
             ctrlDown(false)
@@ -1282,25 +1314,17 @@ ApplicationWindow {
             zm.setPlanetsSize(true, 0)
         }
     }
+    //Tamaño de letra de toda la app (app.fs). Varias combinaciones porque según
+    //la distribución del teclado físico el + puede venir con Shift o desde el teclado numérico.
     Shortcut{
-        sequence: 'Ctrl++'
-        onActivated: {
-            /*if(zsm.getPanel('ZoolNumPit').log.visible&&apps.numPanelLogFs<app.fs*2){
-                apps.numPanelLogFs+=app.fs*0.1
-                return
-            }*/
-            zm.width+=app.fs
-        }
+        sequences: ['Ctrl++', 'Ctrl+=', 'Ctrl+Shift++', 'Ctrl+Shift+=', 'Ctrl+Num++']
+        context: Qt.ApplicationShortcut
+        onActivated: app.cambiarFs(1)
     }
     Shortcut{
-        sequence: 'Ctrl+-'
-        onActivated: {
-            /*if(zsm.getPanel('ZoolNumPit').log.visible&&apps.numPanelLogFs>app.fs*0.5){
-                apps.numPanelLogFs-=app.fs*0.1
-                return
-            }*/
-            zm.width-=app.fs
-        }
+        sequences: ['Ctrl+-', 'Ctrl+_', 'Ctrl+Shift+-', 'Ctrl+Shift+_', 'Ctrl+Num+-']
+        context: Qt.ApplicationShortcut
+        onActivated: app.cambiarFs(-1)
     }
     Shortcut{
         sequence: 'F1'

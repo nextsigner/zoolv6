@@ -29,20 +29,12 @@ Rectangle{
             Button{
                 text: "Reducir"
                 font.pixelSize: app.fs*0.5
-                onClicked: {
-                    if(apps.fs>15){
-                       apps.fs=apps.fs-1
-                    }
-                }
+                onClicked: app.cambiarFs(-1) //Ctrl+-
             }
             Button{
                 text: "Agrandar"
                 font.pixelSize: app.fs*0.5
-                onClicked: {
-                    if(apps.fs<70){
-                       apps.fs=apps.fs+1
-                    }
-                }
+                onClicked: app.cambiarFs(1) //Ctrl++
             }
         }
         //Item{width: 1; height: app.fs*0.5}

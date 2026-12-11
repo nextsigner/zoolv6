@@ -29,8 +29,8 @@ Rectangle {
     property int fsbw: app.fs*0.1 // FocusSen Border Width
 
     onFocusChanged: {
-        if(!focus)controlTimeFecha.cFocus=-1
-        if(focus)controlTimeFecha.cFocus=0
+        if(!focus)r.cFocus=-1
+        if(focus)r.cFocus=0
     }
     onCurrentDateChanged: {
         if(!r.currentDate)return
@@ -39,6 +39,8 @@ Rectangle {
         r.dia=r.currentDate.getDate()
         r.hora=r.currentDate.getHours()
         r.minuto=r.currentDate.getMinutes()
+        //Si se está editando una celda, mostrar el valor nuevo (ej. al usar Arriba/Abajo)
+        editCellData.refresh()
         if(r.setAppTime){
             //log.l('222 Reload CD1...')
             //log.visible=true
@@ -555,7 +557,46 @@ Rectangle {
         clip: true
         visible: parent!==r
         property int max: 1
+        //Celda que se estaba editando y el texto que tenía al empezar.
+        //Al pasar a otra celda (Tab, clic, foco), si el texto cambió se guarda.
+        //Antes se perdía y el año volvía a mostrar el año actual.
+        property Item uCell: null
+        property string uCellText: ''
+        function cellIndex(c){
+            if(c===xAnio)return 0
+            if(c===xMes)return 1
+            if(c===xDia)return 2
+            if(c===xGmt)return 3
+            if(c===xHora)return 4
+            if(c===xMinuto)return 5
+            return -1
+        }
+        function cellValue(c){
+            if(c===xAnio)return r.anio
+            if(c===xMes)return r.mes
+            if(c===xDia)return r.dia
+            if(c===xGmt)return r.gmt
+            if(c===xHora)return r.hora
+            if(c===xMinuto)return r.minuto
+            return ''
+        }
+        function commit(){
+            if(!uCell)return
+            if(tiData.text===uCellText)return
+            let i=cellIndex(uCell)
+            let n=i===3?parseFloat(tiData.text):parseInt(tiData.text)
+            uCellText=tiData.text
+            if(!isNaN(n))r.setCellData(n, i)
+        }
+        function refresh(){
+            if(!uCell || editCellData.parent===r)return
+            tiData.text=''+cellValue(uCell)
+            uCellText=tiData.text
+            tiData.selectAll()
+        }
         onParentChanged: {
+            commit()
+            uCell=null
             if(parent!==r){
                 let n = parent.objectName
                 //log.lv('n: '+n)
@@ -585,6 +626,8 @@ Rectangle {
                     data=r.minuto
                 }
                 tiData.text=''+data
+                uCell=parent
+                uCellText=tiData.text
                 tiData.selectAll()
             }
         }
@@ -660,16 +703,16 @@ Rectangle {
             color: apps.fontColor
             font.pixelSize: r.fs
             maximumLength: editCellData.max
+            //Para que la ventana principal sepa que se está editando una fecha
+            property var zctOwner: r
+            objectName: 'zctTiData'
             validator: IntValidator {
                 bottom: editCellData.parent===xGmt?-12:1  // Opcional: número mínimo aceptado
                 //top: 3000 // Opcional: número máximo aceptado
             }
             Keys.onReturnPressed: sd()
             Keys.onEnterPressed: sd()
-            Keys.onEscapePressed: {
-                editCellData.parent=r
-                tiData.focus=false
-            }
+            Keys.onEscapePressed: r.cancelEdit()
             function sd(){
                 let i=-1
                 let n = parent.parent.objectName
@@ -693,11 +736,8 @@ Rectangle {
                     i=5
                 }
                 //log.lv('i: '+i)
-                if(!isNaN(parseInt(tiData.text))){
-                    setCellData(parseInt(tiData.text), i)
-                }else{
-                    return
-                }
+                if(isNaN(parseInt(tiData.text)))return
+                editCellData.commit()
                 if(!r.verHoraMinuto){
                     //log.lv('r.verHoraMinuto: '+r.verHoraMinuto)
                     if(r.cFocus<2){
@@ -733,7 +773,7 @@ Rectangle {
         MouseArea{
             anchors.fill: parent
             onClicked: {
-                editCellData.parent=r
+                r.cFocus=-1
             }
         }
     }
@@ -759,10 +799,18 @@ Rectangle {
         //Runik: además del campo, se actualiza currentDate (con setCellData). Antes solo
         //cambiaba anio/mes/..., y como currentDate seguía enlazada a la fecha de la app,
         //al cambiar esa fecha se reescribía el año que se había escrito.
-        if(editCellData.parent!==r){
-            let n=parseInt(tiData.text)
-            if(!isNaN(n) && r.cFocus>=0 && r.cFocus<=5)setCellData(n, r.cFocus)
-        }
+        if(editCellData.parent!==r)editCellData.commit()
+    }
+    //Enter/Tab desde el teclado físico mientras se edita una celda
+    function enterCell(){
+        tiData.sd()
+    }
+    //Escape: descarta lo escrito en la celda y sale de la edición
+    function cancelEdit(){
+        editCellData.uCell=null
+        r.cFocus=-1
+        editCellData.parent=r
+        tiData.focus=false
     }
 
     //-->Teclado
@@ -780,151 +828,59 @@ Rectangle {
             r.cFocus=5
         }
     }
+    //Celdas: 0 año, 1 mes, 2 día, 3 GMT, 4 hora, 5 minuto
+    function stepCell(sign){
+        if(r.cFocus<0)return
+        editCellData.commit()
+        if(r.cFocus===3){
+            let cgmt=parseFloat(r.gmt)+sign
+            if(cgmt>12)cgmt=-12
+            if(cgmt<-12)cgmt=12
+            r.gmt=cgmt
+            editCellData.refresh()
+            return
+        }
+        let d2=new Date(r.currentDate.getTime())
+        if(r.cFocus===0)d2.setFullYear(d2.getFullYear()+sign)
+        if(r.cFocus===1)d2.setMonth(d2.getMonth()+sign)
+        if(r.cFocus===2)d2.setDate(d2.getDate()+sign)
+        if(r.cFocus===4)d2.setHours(d2.getHours()+sign)
+        if(r.cFocus===5)d2.setMinutes(d2.getMinutes()+sign)
+        r.currentDate=d2
+    }
     function toUp(){
-        let cgmt
-        if(r.cFocus>=0&&r.cFocus!==2){
-            let d = controlTimeFecha.currentDate
-            let d2
-            if(r.cFocus===0){
-                d2 = new Date(d)
-                d2=d2.setHours(d2.getHours() + 1)
-            }
-            if(r.cFocus===1){
-                d2 = new Date(d)
-                d2=d2.setMinutes(d2.getMinutes() + 1)
-            }
-            if(r.cFocus===2){
-                let cgmt
-                cgmt=r.gmt
-                if(cgmt<12.00){
-                    cgmt+=0.1
-                }else{
-                    cgmt=-12.00
-                }
-                r.gmt=parseFloat(cgmt).toFixed(1)
-            }
-            if(r.cFocus===3){
-                d2 = new Date(d)
-                d2=d2.setDate(d2.getDate() + 1)
-            }
-            if(r.cFocus===4){
-                d2 = new Date(d)
-                d2=d2.setMonth(d2.getMonth() + 1)
-            }
-            if(r.cFocus===5){
-                d2 = new Date(d)
-                d2=d2.setFullYear(d2.getFullYear() + 1)
-            }
-            controlTimeFecha.currentDate=new Date(d2)
-        }
-        if(r.cFocus===2){
-            cgmt=r.gmt
-            if(cgmt<12.00){
-                cgmt+=0.1
-            }else{
-                cgmt=-12.00
-            }
-            r.gmt=parseFloat(cgmt).toFixed(1)
-        }
+        stepCell(1)
     }
     function toDown(){
-        let cgmt
-        if(r.cFocus>=0&&r.cFocus!==2){
-            let d = controlTimeFecha.currentDate
-            let d2
-            if(r.cFocus===0){
-                d2 = new Date(d)
-                d2=d2.setHours(d2.getHours() - 1)
-            }
-            if(r.cFocus===1){
-                d2 = new Date(d)
-                d2=d2.setMinutes(d2.getMinutes() - 1)
-            }
-            if(r.cFocus===2){
-                cgmt=r.gmt
-                if(cgmt>-12.00){
-                    cgmt-=0.1
-                }else{
-                    cgmt=12.00
-                }
-                r.gmt=parseFloat(cgmt).toFixed(1)
-            }
-            if(r.cFocus===3){
-                d2 = new Date(d)
-                d2=d2.setDate(d2.getDate() - 1)
-            }
-            if(r.cFocus===4){
-                d2 = new Date(d)
-                d2=d2.setMonth(d2.getMonth() - 1)
-            }
-            if(r.cFocus===5){
-                d2 = new Date(d)
-                d2=d2.setFullYear(d2.getFullYear() - 1)
-            }
-            controlTimeFecha.currentDate=new Date(d2)
-        }
-        if(r.cFocus===2){
-            cgmt=r.gmt
-            if(cgmt>-12.00){
-                cgmt-=0.1
-            }else{
-                cgmt=12.00
-            }
-            r.gmt=parseFloat(cgmt).toFixed(1)
-        }
+        stepCell(-1)
     }
     function toEscape(){
-        r.cFocus=-1
-        editCellData.parent=r
+        cancelEdit()
     }
     //<--Teclado
 
     function setCellData(n, i){
-        if(isNaN(n)){
-            return
-        }
-        if(editCellData.parent===xAnio && (n<1 || n>3000)){ //antes rechazaba todo año menor a 3000
-            return
-        }
-        if(editCellData.parent===xMes && (n<1 || n>12)){
-            return
-        }
-        if(editCellData.parent===xDia && (n<1 || n>31)){
-            return
-        }
-        if(editCellData.parent===xGmt && (n<-12 || n>12)){
-            return
-        }
-        if(editCellData.parent===xHora && (n<0 || n>24)){
-            return
-        }
-        if(editCellData.parent===xMinuto && (n<0 || n>59)){
+        if(isNaN(n))return
+        if(i===0 && (n<1 || n>3000))return
+        if(i===1 && (n<1 || n>12))return
+        if(i===2 && (n<1 || n>31))return
+        if(i===3 && (n<-12 || n>12))return
+        if(i===4 && (n<0 || n>23))return
+        if(i===5 && (n<0 || n>59))return
+        if(i===3){
+            r.gmt=n
             return
         }
         let d = new Date(r.currentDate)
-        //log.lv('d: '+d.toString())
-        let nd
-        //zpn.log('ZoonControlsTime.setCellData('+n+', '+i+').verHoraMinuto: '+r.verHoraMinuto)
-        if(i!==3){
-            if(i===0){
-                nd = new Date(n, d.getMonth(), d.getDate(), d.getHours(), d.getMinutes())
-            }
-            if(i===1){
-                nd = new Date(d.getFullYear(), n - 1, d.getDate(), d.getHours(), d.getMinutes())
-            }
-            if(i===2){
-                nd = new Date(d.getFullYear(), d.getMonth(), n, d.getHours(), d.getMinutes())
-            }
-            if(i===4){
-                nd = new Date(d.getFullYear(), d.getMonth(), d.getDate(), n, d.getMinutes())
-            }
-            if(i===5){
-                nd = new Date(d.getFullYear(), d.getMonth(), d.getDate(), d.getHours(), n)
-            }
-            r.currentDate = nd
-        }else{
-            r.gmt=n
-        }
+        let a=d.getFullYear(), m=d.getMonth(), dd=d.getDate(), h=d.getHours(), mi=d.getMinutes()
+        if(i===0)a=n
+        if(i===1)m=n-1
+        if(i===2)dd=n
+        if(i===4)h=n
+        if(i===5)mi=n
+        let nd = new Date(2000, m, dd, h, mi)
+        nd.setFullYear(a) //así los años menores a 100 no se convierten en 19xx
+        r.currentDate = nd
     }
     function isFocus(){
         return r.cFocus>=0
