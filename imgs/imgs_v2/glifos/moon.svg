@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!-- Created with Inkscape (http://www.inkscape.org/) -->
 
-<svg
+<svg fill="#ffffff"
    xmlns:dc="http://purl.org/dc/elements/1.1/"
    xmlns:cc="http://creativecommons.org/ns#"
    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
@@ -63,7 +63,7 @@
      id="layer1"
      transform="translate(0,-452.36216)">
     <path
-       style="opacity:1;fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:0;stroke-linejoin:miter;stroke-miterlimit:33.5;stroke-dasharray:none;stroke-opacity:1"
+       style="opacity:1;fill:#ffffff;fill-opacity:1;stroke:#ffffff;stroke-width:0;stroke-linejoin:miter;stroke-miterlimit:33.5;stroke-dasharray:none;stroke-opacity:1"
        d="M 297.85683,503.11305 A 249.26953,249.27029 0 0 0 51.385757,737.06244 249.26953,249.27029 0 0 0 284.85653,1001.1698 249.26953,249.27029 0 0 0 491.82496,911.35764 201.90045,201.90045 0 0 1 355.37043,953.89044 201.90045,201.90045 0 0 1 166.26607,739.97047 201.90045,201.90045 0 0 1 380.17119,550.85126 201.90045,201.90045 0 0 1 491.53283,592.86087 249.26953,249.27029 0 0 0 315.47665,503.57021 249.26953,249.27029 0 0 0 297.85683,503.11305 Z m 69.92801,249.25863 181.30616,11.1832 a 249.26953,249.27029 0 0 0 0.002,-0.0528 L 367.7849,752.37171 Z"
        id="path4902"
        inkscape:connector-curvature="0" />

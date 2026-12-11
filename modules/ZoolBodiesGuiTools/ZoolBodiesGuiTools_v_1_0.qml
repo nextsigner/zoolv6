@@ -124,28 +124,7 @@ Rectangle {
 //                    visible: tAutoMatic.running
 //                }
 //            }
-            ButtonIcon{
-                text:  '<b>T</b>'
-                width: apps.botSize
-                height: width
-                onClicked: {
-                    let jd=u.getFile('./modules/ZoolMap/themes.json')
-                    let t=JSON.parse(jd)
-                    let cant=Object.keys(t).length
-                    if(apps.zmCurrenThemeIndex<cant){
-                        apps.zmCurrenThemeIndex++
-                    }else{
-                        apps.zmCurrenThemeIndex=0
-                    }
-                }
-                Text{
-                    text:'\uf06e'
-                    font.pixelSize: parent.width*0.35
-                    anchors.right:parent.right
-                    anchors.verticalCenter: parent.verticalCenter
-                    visible: zm.automatic
-                }
-            }
+            //Zool v6: sin botón de temas (tema oscuro fijo)
             ButtonIcon{
                 text:  '<b>A</b>'
                 width: apps.botSize
@@ -297,7 +276,9 @@ Rectangle {
             Rectangle{
                 width: rowBotsSabInt.width+app.fs*0.35
                 height: apps.botSize+app.fs*0.35
-                color: apps.houseColor
+                color: apps.backgroundColor
+                border.width: 1
+                border.color: apps.fontColor
                 anchors.verticalCenter: parent.verticalCenterenter
                 Row{
                     id: rowBotsSabInt
@@ -382,7 +363,9 @@ Rectangle {
             Rectangle{
                 width: rowBotsSabIntBack.width+app.fs*0.35
                 height: apps.botSize+app.fs*0.35
-                color: apps.houseColorBack
+                color: apps.backgroundColor
+                border.width: 1
+                border.color: apps.fontColor
                 anchors.verticalCenter: parent.verticalCenter
                 visible: zm.ev
                 Row{

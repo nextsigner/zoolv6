@@ -107,8 +107,6 @@ MenuBar{
 
     }
     ZoolMenuHelp{parent: r}
-    function defColor(object){
-        xSelectColor.visible=true
-        xSelectColor.c=object
-    }
+    //Zool v6: tema oscuro fijo, no se eligen colores
+    function defColor(object){}
 }

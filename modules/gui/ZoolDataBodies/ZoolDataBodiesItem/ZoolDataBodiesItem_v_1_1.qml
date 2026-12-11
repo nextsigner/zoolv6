@@ -20,10 +20,11 @@ Column {
     Rectangle {
         id: headerLv
         width: r.width
-        height: app.fs * 1.5 //Runik/TV: el doble
-        color: zm.themeName === 'Zool' ? (r.isBack ? apps.houseColorBack : apps.houseColor) : (apps.backgroundColor)
+        height: app.fs * 0.9
+        //Tema oscuro: fondo negro, borde y texto blancos
+        color: apps.backgroundColor
         border.width: 1
-        border.color: zm.themeName === 'Zool' ? (r.isBack ? apps.houseColorBack : apps.houseColor) : (apps.fontColor)
+        border.color: apps.fontColor
 
         MouseArea {
             anchors.fill: parent
@@ -31,8 +32,8 @@ Column {
         }
         Text {
             id: txtTit
-            text: 'Lista de Cuerpos'
-            font.pixelSize: app.fs * 1.12 //Runik/TV: el doble
+            text: !r.isBack ? 'Lista de Cuerpos' : 'Carta Exterior'
+            font.pixelSize: app.fs * 0.6 //título más chico que los ítems
             font.bold: true
             fontSizeMode: Text.Fit
             minimumPixelSize: 8
@@ -40,7 +41,7 @@ Column {
             verticalAlignment: Text.AlignVCenter
             width: parent.width - app.fs * 0.2
             horizontalAlignment: Text.AlignHCenter
-            color: zm.themeName === 'Zool' ? (r.isBack ? apps.xAsColorBack : apps.xAsColor) : (apps.xAsColor)
+            color: apps.fontColor
             anchors.centerIn: parent
         }
     }
@@ -76,7 +77,7 @@ Column {
         Rectangle {
             id: xItem
             width: lv.width
-            height: app.fs*1.5 //Runik/TV: dos renglones, letra el doble
+            height: app.fs*2.0 //Runik/TV: dos renglones, letra +40%
 
             //Seleccionado: donde está el cursor (Arriba/Abajo). No activa nada.
             property bool isSelected: !r.isBack ? index === zoolDataBodies.currentIndex : index === zoolDataBodies.currentIndexBack
@@ -87,16 +88,11 @@ Column {
                 return false
             }
 
-            color: zm.themeName === 'Zool' ? (isSelected ? apps.fontColor : apps.backgroundColor) : apps.backgroundColor
-            border.width: isActivated ? Math.max(3, app.fs*0.1) : 1
-            border.color: isActivated ? (isSelected ? apps.backgroundColor : apps.fontColor) : (zm.themeName === 'Zool' ? (!r.isBack ? apps.houseColor : apps.houseColorBack) : (isSelected ? apps.backgroundColor : apps.fontColor))
-
-            Rectangle {
-                anchors.fill: parent
-                color: !r.isBack ? apps.houseColor : apps.houseColorBack
-                opacity: 0.5
-                visible: zm.themeName === 'Zool'
-            }
+            //Tema oscuro: negro con texto blanco; el ítem del cursor se invierte (blanco con texto negro).
+            //El ítem activado en el mapa lleva un borde grueso.
+            color: isSelected ? apps.fontColor : apps.backgroundColor
+            border.width: isActivated ? Math.max(3, app.fs*0.12) : 1
+            border.color: isSelected ? apps.backgroundColor : apps.fontColor
 
             Text {
                 id: txtMain
@@ -109,7 +105,7 @@ Column {
                 text: sd.replace(" @ ", "<br>")
                 textFormat: Text.StyledText
                 wrapMode: Text.NoWrap
-                font.pixelSize: app.fs*0.6 //Runik/TV: el doble
+                font.pixelSize: app.fs*0.84 //Runik/TV: +40%
                 lineHeight: 0.95
                 fontSizeMode: Text.Fit // Ajusta el tamaño para que quepa en el ancho y alto
                 minimumPixelSize: 5

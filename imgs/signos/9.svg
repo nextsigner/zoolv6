@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!-- Created with Inkscape (http://www.inkscape.org/) -->
 
-<svg
+<svg fill="#ffffff"
    xmlns:dc="http://purl.org/dc/elements/1.1/"
    xmlns:cc="http://creativecommons.org/ns#"
    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
@@ -80,7 +80,7 @@
          id="g5397" />
     </g>
     <circle
-       style="fill:none;stroke:#ef7b00;stroke-width:12;stroke-linecap:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       style="fill:none;stroke:#ffffff;stroke-width:12;stroke-linecap:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
        id="path977"
        cx="-384.80359"
        cy="-23.249084"
@@ -93,9 +93,9 @@
          inkscape:connector-curvature="0"
          id="path1077"
          d="m 7.2164453,185.33144 c 3.1059187,-0.24724 6.1313827,-0.0333 8.6434417,1.459 7.063508,4.19623 11.420408,8.48875 15.226985,19.38176 3.622067,10.36502 5.161558,37.45929 5.161558,37.45929"
-         style="fill:none;stroke:#000000;stroke-width:12;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+         style="fill:none;stroke:#ffffff;stroke-width:12;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
       <path
-         style="fill:none;stroke:#000000;stroke-width:12;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+         style="fill:none;stroke:#ffffff;stroke-width:12;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          d="m 36.051895,220.36806 c 3.494454,-7.09281 14.919877,-30.73412 14.919877,-30.73412 16.987776,-15.42483 16.49275,13.32999 19.143746,27.77217 4.638736,25.27106 5.188268,64.79711 -29.495105,63.54919"
          id="path1079"
          inkscape:connector-curvature="0"
@@ -105,10 +105,10 @@
          cy="239.53578"
          cx="91.36393"
          id="path1081"
-         style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:12;stroke-linecap:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+         style="fill:none;fill-opacity:1;stroke:#ffffff;stroke-width:12;stroke-linecap:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
     </g>
     <rect
-       style="fill:none;stroke:#000000;stroke-width:2.81847739;stroke-linecap:square;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       style="fill:none;stroke:#ffffff;stroke-width:2.81847739;stroke-linecap:square;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
        id="rect5134"
        width="103.01485"
        height="103.01485"

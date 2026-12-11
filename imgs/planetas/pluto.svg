@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!-- Created with Inkscape (http://www.inkscape.org/) -->
 
-<svg
+<svg fill="#ffffff"
    xmlns:dc="http://purl.org/dc/elements/1.1/"
    xmlns:cc="http://creativecommons.org/ns#"
    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
@@ -68,12 +68,12 @@
          sodipodi:cx="300"
          sodipodi:type="arc"
          id="path4802"
-         style="opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:85.86199951;stroke-linejoin:miter;stroke-miterlimit:33.5;stroke-dasharray:none;stroke-opacity:1" />
+         style="opacity:1;fill:none;fill-opacity:1;stroke:#ffffff;stroke-width:85.86199951;stroke-linejoin:miter;stroke-miterlimit:33.5;stroke-dasharray:none;stroke-opacity:1" />
       <g
          transform="translate(5.05077,0)"
          id="g6046">
         <path
-           style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:87.85778809;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+           style="fill:none;fill-rule:evenodd;stroke:#ffffff;stroke-width:87.85778809;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
            d="m 294.94923,763.45853 0,270.29737"
            id="path4260"
            inkscape:connector-curvature="0" />
@@ -81,10 +81,10 @@
            inkscape:connector-curvature="0"
            id="path4138"
            d="m 153.73963,885.47524 282.4192,0"
-           style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:89.80622864;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+           style="fill:none;fill-rule:evenodd;stroke:#ffffff;stroke-width:89.80622864;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
       </g>
       <circle
-         style="opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:80;stroke-linejoin:miter;stroke-miterlimit:33.5;stroke-dasharray:none;stroke-opacity:1"
+         style="opacity:1;fill:none;fill-opacity:1;stroke:#ffffff;stroke-width:80;stroke-linejoin:miter;stroke-miterlimit:33.5;stroke-dasharray:none;stroke-opacity:1"
          id="circle6039"
          cx="300"
          cy="534.82043"

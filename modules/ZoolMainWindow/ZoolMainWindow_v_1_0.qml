@@ -264,6 +264,19 @@ ApplicationWindow {
             ctrlReturnEnter(true, 'Enter')
         }
     }
+    //Cuadro de diálogo abierto (ZoolDialogo), o null. Mientras está abierto se queda con las teclas.
+    function dlg(){
+        return (app.hayDialogo && app.hayDialogo())?zoolDialogo:null
+    }
+    //Ctrl+C: captura de pantalla (pregunta si toda la ventana o solo el mapa) y la comparte
+    Shortcut{
+        sequence: 'Ctrl+c'
+        context: Qt.ApplicationShortcut
+        onActivated: {
+            if(dlg())return
+            app.pedirCaptura()
+        }
+    }
     //Control de fecha (ZoolControlsTime) que se está editando con el teclado, o null
     function zctActive(){
         let it=r.activeFocusItem
@@ -276,6 +289,11 @@ ApplicationWindow {
         return apps.showLatDer && (apps.zFocus==='xLatDer' || apps.zFocus==='xMed')
     }
     function ctrlReturnEnter(ctrl, tecla){
+        let d=dlg()
+        if(d){
+            d.aceptar()
+            return
+        }
         //Si se está escribiendo en una celda de fecha (ej. el año), se guarda y se pasa a la siguiente
         let zct=zctActive()
         if(zct){
@@ -311,6 +329,10 @@ ApplicationWindow {
     Shortcut{
         sequence: 'Tab'
         onActivated: {
+            if(dlg()){
+                dlg().toRight()
+                return
+            }
             let zct=zctActive()
             if(zct){
                 zct.enterCell()
@@ -341,6 +363,12 @@ ApplicationWindow {
     Shortcut{
         sequence: 'Esc'
         onActivated: {
+            //1) Si hay un cuadro de diálogo, ESC lo cierra (nunca cierra la app)
+            let d=dlg()
+            if(d){
+                d.cancelar()
+                return
+            }
             let zct=zctActive()
             if(zct){
                 zct.cancelEdit()
@@ -383,12 +411,19 @@ ApplicationWindow {
                 }
                 //Qt.quit()
             }
-            if(log.visible){
-                log.visible=false
+            //2) Si se ve un panel lateral (derecho o izquierdo), ESC lo esconde
+            if(apps.showLatDer){
+                apps.showLatDer=false
+                apps.zFocus='xMed'
                 return
             }
-            if(apps.dev && !log.visible){
-                Qt.quit()
+            if(apps.showLatIzq){
+                apps.showLatIzq=false
+                apps.zFocus='xMed'
+                return
+            }
+            if(log.visible){
+                log.visible=false
                 return
             }
             if(!xApp.focus){
@@ -436,7 +471,8 @@ ApplicationWindow {
                 xInfoData.visible=false
                 return
             }
-            Qt.quit()
+            //3) Para salir, pedir confirmación
+            app.confirmarSalir()
         }
     }
     Shortcut{
@@ -453,6 +489,7 @@ ApplicationWindow {
     Shortcut{
         sequence: 'Up'
         onActivated: {
+            if(dlg())return
             if(app.show3D){
                 if(zoolMap3D.view.camera===zoolMap3D.cameraGiro){
                     if(
@@ -614,6 +651,7 @@ ApplicationWindow {
         sequence: 'Down'
         //enabled: !menuBar.expanded
         onActivated:{
+            if(dlg())return
             if(app.show3D){
                 if(zoolMap3D.view.camera===zoolMap3D.cameraGiro){
                     if(zoolMap3D.zm3d.cbi>-1){
@@ -763,6 +801,10 @@ ApplicationWindow {
     Shortcut{
         sequence: 'Left'
         onActivated: {
+            if(dlg()){
+                dlg().toLeft()
+                return
+            }
             if(app.show3D){
                 zoolMap3D.zm3d.cbi=-4
                 zoolMap3D.rotCam(5, 'l')
@@ -855,6 +897,10 @@ ApplicationWindow {
     Shortcut{
         sequence: 'Right'
         onActivated: {
+            if(dlg()){
+                dlg().toRight()
+                return
+            }
             if(app.show3D){
                 zoolMap3D.zm3d.cbi=-4
                 zoolMap3D.rotCam(5, 'r')
@@ -1001,13 +1047,6 @@ ApplicationWindow {
             }
         }
     }
-    //Cambiar Thema
-    Shortcut{
-        sequence: 'Ctrl+Shift+t'
-        onActivated: {
-            zm.nextTheme()
-        }
-    }
     //Mostrar/Ocultar MenuBar
     Shortcut{
         sequence: 'Ctrl+m'
@@ -1057,13 +1096,6 @@ ApplicationWindow {
         sequence: 'Ctrl+e'
         onActivated: {
             //panelPronEdit.state=panelPronEdit.state==='show'?'hide':'show'
-        }
-    }
-    //Cambiar Tema
-    Shortcut{
-        sequence: 'Ctrl+t'
-        onActivated: {
-            zm.nextTheme()
         }
     }
     //Mostrar Panel para Lineas de Comando

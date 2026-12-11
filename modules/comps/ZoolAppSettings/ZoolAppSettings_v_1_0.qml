@@ -57,23 +57,25 @@ Settings{
     //Houses
     property string defaultHsys: 'T'
     property string currentHsys: 'T'
-    property string houseColor: "#2CB5F9"
-    property string houseColorBack: 'red'
+    //Zool v6: tema oscuro fijo (fondo negro, todo blanco). Los colores son constantes
+    //(readonly) para que no se puedan cambiar ni se restauren de la configuración guardada.
+    readonly property string houseColor: "#ffffff"
+    readonly property string houseColorBack: "#ffffff"
     property bool showHousesAxis: false
     property int widthHousesAxis: 3.0
-    property string houseLineColor: 'white'
-    property string houseLineColorBack: 'red'
+    readonly property string houseLineColor: "#ffffff"
+    readonly property string houseLineColorBack: "#ffffff"
     property int houseLineWidth: 2
     property int houseLineWidthBack: 2
 
     //XAs
-    property color xAsColor: 'white'
-    property color xAsColorBack: 'black'
-    property color xAsBackgroundColorBack: 'white'
+    readonly property color xAsColor: "#ffffff"
+    readonly property color xAsColorBack: "#ffffff"
+    readonly property color xAsBackgroundColorBack: "#000000"
     property real xAsBackgroundOpacityBack: 0.5
     property bool anColorXAs: false
     property bool anRotation3CXAs: false
-    property color pointerLineColor: 'red'
+    readonly property color pointerLineColor: "#ffffff"
     property int pointerLineWidth: 2
     property bool xAsShowIcon: false
 
@@ -83,7 +85,7 @@ Settings{
 
     //ZoolMap
     property bool previewEnabled: true
-    property int zmCurrenThemeIndex: 0
+    readonly property int zmCurrenThemeIndex: 0
     property string swegMod: 'vn'
 
     //NumberLines{}
@@ -92,7 +94,7 @@ Settings{
 
     property bool showDec: false
     property bool showXAsLineCenter: false
-    property color xAsLineCenterColor: 'red'
+    readonly property color xAsLineCenterColor: "#ffffff"
     property real sweMargin: 1.8
     property real signCircleWidth: Screen.width*0.02
     property real signCircleWidthSbValue: 8000
@@ -110,11 +112,11 @@ Settings{
 
     //property bool showLog: false
     property bool showMenuBar: false
-    property int currentThemeIndex: 0
-    property bool enableBackgroundColor: false
-    property string backgroundColor: "black"
+    readonly property int currentThemeIndex: 0
+    readonly property bool enableBackgroundColor: false
+    readonly property string backgroundColor: "#000000"
     property string fontFamily: "ArialMdm"
-    property string fontColor: "white"
+    readonly property string fontColor: "#ffffff"
     property int fontSize: app.fs*0.5
     property int botSize: app.fs*0.5
     property int botSizeSpinBoxValue: 50
@@ -138,7 +140,7 @@ Settings{
 
     property int lupaMod: 2
     property int lupaBorderWidth: 3
-    property string lupaColor: "white"
+    readonly property string lupaColor: "#ffffff"
     property real lupaOpacity: 0.5
     property int lupaRot: 0
     property int lupaX: Screen.width*0.5
@@ -182,7 +184,6 @@ Settings{
     property string numUFirma
     property bool numShowFormula: false
     property int numPanelLogFs: app.width*0.02
-    onCurrentThemeIndexChanged:zm.setTheme(currentThemeIndex)
     onIsJsonsFolderTempChanged: {
         let jf=jsonsFolder
         let jft=jsonsFolderTemp
@@ -206,13 +207,6 @@ Settings{
         }
     }
     onShowLupaChanged: sweg.centerZoomAndPos()
-    onEnableBackgroundColorChanged: {
-        if(enableBackgroundColor){
-            ip.hideSS()
-        }else{
-            ip.showSS()
-        }
-    }
     Component.onCompleted: {
         let fe1=u.fileExist('appid')
         let fe2=u.fileExist(u.getPath(4)+'/appid')

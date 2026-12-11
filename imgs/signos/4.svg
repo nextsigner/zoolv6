@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!-- Created with Inkscape (http://www.inkscape.org/) -->
 
-<svg
+<svg fill="#ffffff"
    xmlns:dc="http://purl.org/dc/elements/1.1/"
    xmlns:cc="http://creativecommons.org/ns#"
    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
@@ -55,7 +55,7 @@
      id="layer1"
      transform="translate(0,-164.70832)">
     <path
-       style="fill:none;stroke:#000000;stroke-width:17.00822258;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       style="fill:none;stroke:#ffffff;stroke-width:17.00822258;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
        d="m 389.14216,956.91688 c 37.24751,-0.20995 38.64081,38.92219 67.58154,36.01931"
        id="path5344-3"
        inkscape:connector-curvature="0"
@@ -75,16 +75,16 @@
          cy="236.87341"
          cx="47.128906"
          id="path915"
-         style="fill:none;stroke:#000000;stroke-width:12.16499996;stroke-linecap:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+         style="fill:none;stroke:#ffffff;stroke-width:12.16499996;stroke-linecap:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
       <path
          sodipodi:nodetypes="ccsssc"
          inkscape:connector-curvature="0"
          id="path917"
          d="m 49.074877,216.47645 c -1.911845,-14.05163 0.405826,-32.16674 22.616545,-34.26299 31.565148,5.79656 22.324218,32.24609 22.324218,32.24609 -2.154118,4.05801 -12.814804,14.6056 -16.136676,25.60344 -3.685017,12.20012 -6.456253,23.72451 5.743368,29.50997 8.980427,4.25882 11.946644,-2.56 11.946644,-2.56"
-         style="fill:none;stroke:#000000;stroke-width:12.06499958;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+         style="fill:none;stroke:#ffffff;stroke-width:12.06499958;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
     </g>
     <rect
-       style="fill:none;stroke:#000000;stroke-width:2.81847739;stroke-linecap:square;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       style="fill:none;stroke:#ffffff;stroke-width:2.81847739;stroke-linecap:square;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
        id="rect5134"
        width="103.01485"
        height="103.01485"

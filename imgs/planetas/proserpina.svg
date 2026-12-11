@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!-- Created with Inkscape (http://www.inkscape.org/) -->
 
-<svg
+<svg fill="#ffffff"
    xmlns:dc="http://purl.org/dc/elements/1.1/"
    xmlns:cc="http://creativecommons.org/ns#"
    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
@@ -55,7 +55,7 @@
      id="layer1"
      transform="translate(0,-452.36216)">
     <path
-       style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:73.95200348;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       style="fill:none;fill-rule:evenodd;stroke:#ffffff;stroke-width:73.95200348;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
        d="m 566.68027,1658.4537 0,191.5055"
        id="path4260"
        inkscape:connector-curvature="0" />
@@ -63,7 +63,7 @@
        inkscape:connector-curvature="0"
        id="path4138"
        d="m 470.92753,1754.2064 191.50547,0"
-       style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:73.95200348;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+       style="fill:none;fill-rule:evenodd;stroke:#ffffff;stroke-width:73.95200348;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
     <g
        id="g4636"
        transform="matrix(6.9226847,0,0,6.9226847,-1776.8054,-4456.0039)">
@@ -80,7 +80,7 @@
              height="71.623932"
              width="8.4096403"
              id="rect4605"
-             style="opacity:1;fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:1.80464506;stroke-linejoin:miter;stroke-miterlimit:33.5;stroke-dasharray:none;stroke-opacity:1" />
+             style="opacity:1;fill:#ffffff;fill-opacity:1;stroke:#ffffff;stroke-width:1.80464506;stroke-linejoin:miter;stroke-miterlimit:33.5;stroke-dasharray:none;stroke-opacity:1" />
           <rect
              ry="1.22532e-06"
              y="537.7193"
@@ -88,9 +88,9 @@
              height="8.2142859"
              width="15.357142"
              id="rect4607"
-             style="opacity:1;fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:2;stroke-linejoin:miter;stroke-miterlimit:33.5;stroke-dasharray:none;stroke-opacity:1" />
+             style="opacity:1;fill:#ffffff;fill-opacity:1;stroke:#ffffff;stroke-width:2;stroke-linejoin:miter;stroke-miterlimit:33.5;stroke-dasharray:none;stroke-opacity:1" />
           <rect
-             style="opacity:1;fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:2;stroke-linejoin:miter;stroke-miterlimit:33.5;stroke-dasharray:none;stroke-opacity:1"
+             style="opacity:1;fill:#ffffff;fill-opacity:1;stroke:#ffffff;stroke-width:2;stroke-linejoin:miter;stroke-miterlimit:33.5;stroke-dasharray:none;stroke-opacity:1"
              id="rect4609"
              width="15.357142"
              height="8.2142859"
@@ -102,7 +102,7 @@
            id="g4616"
            transform="matrix(-1,0,0,1,607.85713,80)">
           <rect
-             style="opacity:1;fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:1.80464506;stroke-linejoin:miter;stroke-miterlimit:33.5;stroke-dasharray:none;stroke-opacity:1"
+             style="opacity:1;fill:#ffffff;fill-opacity:1;stroke:#ffffff;stroke-width:1.80464506;stroke-linejoin:miter;stroke-miterlimit:33.5;stroke-dasharray:none;stroke-opacity:1"
              id="rect4618"
              width="8.4096403"
              height="71.623932"
@@ -110,7 +110,7 @@
              y="537.26453"
              ry="1.2253221e-06" />
           <rect
-             style="opacity:1;fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:2;stroke-linejoin:miter;stroke-miterlimit:33.5;stroke-dasharray:none;stroke-opacity:1"
+             style="opacity:1;fill:#ffffff;fill-opacity:1;stroke:#ffffff;stroke-width:2;stroke-linejoin:miter;stroke-miterlimit:33.5;stroke-dasharray:none;stroke-opacity:1"
              id="rect4620"
              width="15.357142"
              height="8.2142859"
@@ -124,7 +124,7 @@
              height="8.2142859"
              width="15.357142"
              id="rect4622"
-             style="opacity:1;fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:2;stroke-linejoin:miter;stroke-miterlimit:33.5;stroke-dasharray:none;stroke-opacity:1" />
+             style="opacity:1;fill:#ffffff;fill-opacity:1;stroke:#ffffff;stroke-width:2;stroke-linejoin:miter;stroke-miterlimit:33.5;stroke-dasharray:none;stroke-opacity:1" />
         </g>
       </g>
       <ellipse
@@ -133,7 +133,7 @@
          cy="752.36218"
          cx="300"
          id="path4624"
-         style="opacity:1;fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:2;stroke-linejoin:miter;stroke-miterlimit:33.5;stroke-dasharray:none;stroke-opacity:1" />
+         style="opacity:1;fill:#ffffff;fill-opacity:1;stroke:#ffffff;stroke-width:2;stroke-linejoin:miter;stroke-miterlimit:33.5;stroke-dasharray:none;stroke-opacity:1" />
     </g>
   </g>
 </svg>

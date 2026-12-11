@@ -7,12 +7,6 @@ ZoolMenus{
     title: 'Ver'
     //w: r.w
     isContainer: true
-    Action {
-        text: "Cambiar Colores"//apps.fontColor==='white'?qsTr("Tema Claro"):qsTr("Tema Oscuro")
-        onTriggered: {
-            zm.nextTheme()
-        }
-    }
     //Runik/TV: sin vista 3D (para 3D usar la app zoolar)
     Action {
         text: zm.draconiana===1?qsTr("Ver Carta NO Draconiana"):qsTr("Ver Carta Draconiana")
@@ -99,9 +93,6 @@ ZoolMenus{
 
 
     /*Action { text: qsTr("&Panel Zoom"); onTriggered: apps.showSWEZ=!apps.showSWEZ; checkable: true; checked: apps.showSWEZ}
-    Action { text: qsTr("&Fondo Color de Rueda Zodiacal"); onTriggered: apps.enableBackgroundColor=!apps.enableBackgroundColor; checkable: true; checked: apps.enableBackgroundColor}
-    Action { text: qsTr("&Definir Color de Fondo"); onTriggered: defColor('backgroundColor')}
-    Action { text: qsTr("&Definir Color de Texto"); onTriggered: defColor('fontColor')}
     Action { text: qsTr("&Decanatos"); onTriggered: apps.showDec=!apps.showDec; checkable: true; checked: apps.showDec}
     MenuSeparator { }
     Action { text: qsTr("Ver &Lupa"); onTriggered: apps.showLupa=!apps.showLupa; checkable: true; checked: apps.showLupa}*/

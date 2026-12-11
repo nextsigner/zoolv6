@@ -96,7 +96,7 @@ Rectangle{
                         MenuGrupo{
                             width: r.width-app.fs*0.5
                             grupo: 'MenuVer'
-                            aAsuntos: ['Cambiar Colores', 'Mostrar grados']
+                            aAsuntos: ['Mostrar grados']
                             anchors.horizontalCenter: parent.horizontalCenter
                             visible: r.uAsunto==='Menú Ver'
                         }

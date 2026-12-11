@@ -1,14 +1,13 @@
 import QtQuick
 
 // Reemplazo de ColorOverlay (QtGraphicalEffects no está en Qt 6 ni en Runik).
-// Pinta la imagen de "source" (un Image) con el color "color" usando Canvas:
-// dibuja la imagen y después rellena con el color solo donde hay píxeles (source-in).
 //
-// Nitidez con zoom: el mapa se agranda hasta 6 veces con un Scale. Si el Canvas
-// se dibuja al tamaño del ítem, al hacer zoom se ven los píxeles (borroso).
-// Por eso el Canvas interno se dibuja "quality" veces más grande y se achica con
-// scale: en pantalla ocupa lo mismo, pero tiene resolución para el zoom.
-// Los glifos son SVG de 600 px, así que hay detalle de sobra para dibujarlos grandes.
+// Zool v6 usa solo el tema oscuro: los glifos SVG ya son blancos en el archivo,
+// así que un SVG se muestra directo como Image, rasterizado a 6 veces su tamaño
+// (el zoom máximo del mapa) para que se vea nítido al acercar. "color" se ignora.
+//
+// Para imágenes que no son SVG (PNG) se mantiene el Canvas original: dibuja la
+// imagen y la rellena con "color" solo donde hay píxeles (source-in).
 Item {
     id: r
     property var source: null
@@ -16,38 +15,45 @@ Item {
     property bool cached: false
     property string imgUrl: source && source.source !== undefined ? ('' + source.source) : ''
     property int fillMode: source && source.fillMode !== undefined ? source.fillMode : Image.Stretch
-    //Resolución interna: hasta 6x (el zoom máximo del mapa), sin pasar de 1024 px por lado
-    property real quality: {
-        let m = Math.max(width, height)
-        if (m <= 0) return 1
-        return Math.max(1, Math.min(6, 1024 / m))
+    readonly property bool esSvg: imgUrl.toLowerCase().indexOf('.svg') >= 0
+    function requestPaint() { if (!esSvg) cv.requestPaint() }
+
+    Image {
+        id: img
+        anchors.fill: parent
+        visible: r.esSvg
+        source: r.esSvg ? r.imgUrl : ''
+        fillMode: r.fillMode === Image.PreserveAspectFit ? Image.PreserveAspectFit : Image.Stretch
+        sourceSize: Qt.size(Math.min(1024, Math.max(1, r.width * 6)), Math.min(1024, Math.max(1, r.height * 6)))
+        smooth: true
+        mipmap: true
+        antialiasing: true
     }
-    function requestPaint() { cv.requestPaint() }
-    onImgUrlChanged: cv.cargar()
-    onColorChanged: cv.requestPaint()
-    onVisibleChanged: if (visible) cv.requestPaint()
 
     Canvas {
         id: cv
-        width: Math.ceil(r.width * r.quality)
-        height: Math.ceil(r.height * r.quality)
-        scale: 1 / r.quality
-        transformOrigin: Item.TopLeft
-        smooth: true
-        antialiasing: true
+        anchors.fill: parent
+        visible: !r.esSvg
         renderStrategy: Canvas.Immediate
+        property string url: r.esSvg ? '' : r.imgUrl
+        onUrlChanged: cargar()
         onWidthChanged: requestPaint()
         onHeightChanged: requestPaint()
+        onVisibleChanged: if (visible) requestPaint()
         onImageLoaded: requestPaint()
+        Connections {
+            target: r
+            function onColorChanged() { cv.requestPaint() }
+        }
         function cargar() {
-            if (r.imgUrl === '') { requestPaint(); return }
-            if (isImageLoaded(r.imgUrl)) requestPaint()
-            else loadImage(r.imgUrl)
+            if (url === '') { requestPaint(); return }
+            if (isImageLoaded(url)) requestPaint()
+            else loadImage(url)
         }
         onPaint: {
             let ctx = getContext('2d')
             ctx.reset()
-            if (r.imgUrl === '' || !isImageLoaded(r.imgUrl) || width <= 0 || height <= 0) return
+            if (url === '' || !isImageLoaded(url) || width <= 0 || height <= 0) return
             let dx = 0, dy = 0, dw = width, dh = height
             let sw = r.source && r.source.implicitWidth > 0 ? r.source.implicitWidth : width
             let sh = r.source && r.source.implicitHeight > 0 ? r.source.implicitHeight : height
@@ -57,7 +63,7 @@ Item {
                 dx = (width - dw) / 2; dy = (height - dh) / 2
             }
             ctx.globalCompositeOperation = 'source-over'
-            ctx.drawImage(r.imgUrl, dx, dy, dw, dh)
+            ctx.drawImage(url, dx, dy, dw, dh)
             ctx.globalCompositeOperation = 'source-in'
             ctx.fillStyle = r.color
             ctx.fillRect(0, 0, width, height)

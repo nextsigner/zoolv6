@@ -219,10 +219,10 @@ Rectangle{
     //<--ZoomAndPan
 
     //-->Theme
-    property string themeName: 'Zool'
+    property string themeName: 'Oscuro'
     property var aSignsColors: ['red', '#FBE103', '#09F4E2', '#0D9FD6','red', '#FBE103', '#09F4E2', '#0D9FD6','red', '#FBE103', '#09F4E2', '#0D9FD6']
-    property color bodieColor: apps.fontColor
-    property color bodieColorBack: apps.fontColor
+    property color bodieColor: '#ffffff'
+    property color bodieColorBack: '#ffffff'
     property color bodieBgColor: 'transparent'
     property color bodieBgColorBack: 'transparent'
     property int bodieBgBorderWidth: 0
@@ -232,15 +232,15 @@ Rectangle{
     property real bodieBgOpacity: 1.0
     property real bodieBgOpacityExt: 1.0
     property color houseLineColor: 'white'
-    property color houseLineColorBack: '#00ff00'
-    property bool showSignsCircleColors: true
+    property color houseLineColorBack: '#ffffff'
+    property bool showSignsCircleColors: false
     property color iconSignColor: "white"
     property color borderSignColor: "white"
     property int borderSignCircleWidth: 2
-    property color pointerBgColor:"#FFFFFF"
-    property color pointerFontColor:"red"
+    property color pointerBgColor:"#000000"
+    property color pointerFontColor:"#ffffff"
     property int pointerBorderWidth:3
-    property color pointerBorderColor:"#FF0000"
+    property color pointerBorderColor:"#ffffff"
     //<--Theme
 
     property var aTexts: []
@@ -1181,49 +1181,30 @@ Rectangle{
         if(!apps)return
         setTheme(apps.zmCurrenThemeIndex)
     }
-    function nextTheme(){
-        zpn.logTemp('nextTheme()...', 5000)
-        let jd=u.getFile('./modules/ZoolMap/themes.json')
-        let lt=JSON.parse(jd).themes.length
-        if(apps.currentThemeIndex>0){
-            apps.currentThemeIndex--
-        }else{
-            apps.currentThemeIndex=lt-1
-        }
-    }
+    //Zool v6: tema oscuro fijo. No hay más temas ni colores para elegir.
+    function nextTheme(){}
     function setTheme(i){
-        //Set ZoolMap Theme
-        let jd=u.getFile('./modules/ZoolMap/themes.json')
-        let t=JSON.parse(jd).themes[i]
-        //log.lv('Themes: '+JSON.stringify(j.themes[0], null, 2))
-        r.bodieColor=t.bodieColor
-        r.bodieColorBack=t.bodieColorBack
-        r.bodieBgColor=t.bodieBgColor
-        r.bodieBgColorBack=t.bodieBgColorBack
-        r.bodieBgBorderWidth=t.bodieBgBorderWidth
-        r.bodieBgBorderWidthBack=t.bodieBgBorderWidthBack
-        r.bodieBgOpacity=t.bodieBgOpacity
-        r.bodieBgOpacityExt=t.bodieBgOpacityExt
-        r.bodieBgBorderColor=t.bodieBgBorderColor
-        r.bodieBgBorderColorBack=t.bodieBgBorderColorBack
-        r.houseLineColor=t.houseLineColor
-        r.houseLineColorBack=t.houseLineColorBack
-        r.showSignsCircleColors=t.showSignsCircleColors
-        r.iconSignColor=t.iconSignColor
-        r.borderSignColor=t.borderSignColor
-        r.borderSignCircleWidth=t.borderSignCircleWidth
-        r.pointerBgColor=t.pointerBgColor
-        r.pointerFontColor=t.pointerFontColor
-        r.pointerBorderWidth=t.pointerBorderWidth
-        r.pointerBorderColor=t.pointerBorderColor?t.pointerBorderColor:'red'
-        apps.fontColor=t.fontColor
-        apps.backgroundColor=t.backgroundColor
-        r.themeName=t.name
-        let j={}
-        j.id='theme'
-        j.text='Tema N° '+parseInt(i+1)+' Nombre: '+t.name
-        zpn.addNot(j, true, 10000)
-        //log.lv('Themes r.bodieColor: '+r.bodieColor)
+        r.bodieColor='#ffffff'
+        r.bodieColorBack='#ffffff'
+        r.bodieBgColor='transparent'
+        r.bodieBgColorBack='transparent'
+        r.bodieBgBorderWidth=0
+        r.bodieBgBorderWidthBack=0
+        r.bodieBgOpacity=1.0
+        r.bodieBgOpacityExt=1.0
+        r.bodieBgBorderColor='#ffffff'
+        r.bodieBgBorderColorBack='#ffffff'
+        r.houseLineColor='#ffffff'
+        r.houseLineColorBack='#ffffff'
+        r.showSignsCircleColors=false
+        r.iconSignColor='#ffffff'
+        r.borderSignColor='#ffffff'
+        r.borderSignCircleWidth=1
+        r.pointerBgColor='#000000'
+        r.pointerFontColor='#ffffff'
+        r.pointerBorderWidth=1
+        r.pointerBorderColor='#ffffff'
+        r.themeName='Oscuro'
     }
 
     //-->Load Data

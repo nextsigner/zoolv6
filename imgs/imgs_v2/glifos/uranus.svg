@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!-- Created with Inkscape (http://www.inkscape.org/) -->
 
-<svg
+<svg fill="#ffffff"
    xmlns:dc="http://purl.org/dc/elements/1.1/"
    xmlns:cc="http://creativecommons.org/ns#"
    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
@@ -62,12 +62,12 @@
          transform="translate(18,-8.6608852)"
          id="g5124">
         <path
-           style="opacity:1;fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:1.77595758;stroke-linejoin:miter;stroke-miterlimit:33.5;stroke-dasharray:none;stroke-opacity:1"
+           style="opacity:1;fill:#ffffff;fill-opacity:1;stroke:#ffffff;stroke-width:1.77595758;stroke-linejoin:miter;stroke-miterlimit:33.5;stroke-dasharray:none;stroke-opacity:1"
            d="M 282,752.32114 A 90.285675,124.28938 0 0 0 191.71484,876.61021 90.285675,124.28938 0 0 0 282,1000.9012 90.285675,124.28938 0 0 0 372.28516,876.61021 90.285675,124.28938 0 0 0 282,752.32114 Z m 0,60.91993 A 46.367931,63.369507 0 0 1 328.36719,876.61021 46.367931,63.369507 0 0 1 282,939.9813 46.367931,63.369507 0 0 1 235.63281,876.61021 46.367931,63.369507 0 0 1 282,813.24107 Z"
            id="path5113"
            inkscape:connector-curvature="0" />
         <rect
-           style="opacity:1;fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:1.52999997;stroke-linejoin:miter;stroke-miterlimit:33.5;stroke-dasharray:none;stroke-opacity:1"
+           style="opacity:1;fill:#ffffff;fill-opacity:1;stroke:#ffffff;stroke-width:1.52999997;stroke-linejoin:miter;stroke-miterlimit:33.5;stroke-dasharray:none;stroke-opacity:1"
            id="rect5116"
            width="62.629459"
            height="240.41631"
@@ -75,7 +75,7 @@
            y="521.02191"
            ry="1.22198e-06" />
         <rect
-           style="opacity:1;fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:1.52999997;stroke-linejoin:miter;stroke-miterlimit:33.5;stroke-dasharray:none;stroke-opacity:1"
+           style="opacity:1;fill:#ffffff;fill-opacity:1;stroke:#ffffff;stroke-width:1.52999997;stroke-linejoin:miter;stroke-miterlimit:33.5;stroke-dasharray:none;stroke-opacity:1"
            id="rect5118"
            width="150"
            height="65.714287"
@@ -87,7 +87,7 @@
          transform="matrix(0.8763123,0,0,1,49.213716,-16)"
          id="g5129">
         <path
-           style="fill:#000000;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+           style="fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
            d="m 78.286822,485.66658 c 57.640838,1.49047 120.125908,-5.49155 142.936588,141.42136 -1.51047,106.59623 -81.96317,158.0598 -142.936588,158.59395 115.518998,-110.67152 95.670648,-215.1517 0,-300.01531 z"
            id="path5120"
            inkscape:connector-curvature="0"
@@ -97,7 +97,7 @@
            inkscape:connector-curvature="0"
            id="path5122"
            d="m 494.08055,485.66658 c -57.64084,1.49047 -120.12591,-5.49155 -142.93659,141.42136 1.51047,106.59623 81.96317,158.0598 142.93659,158.59395 -115.519,-110.67152 -95.67065,-215.1517 0,-300.01531 z"
-           style="fill:#000000;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+           style="fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
       </g>
     </g>
   </g>

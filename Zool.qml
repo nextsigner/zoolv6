@@ -75,7 +75,7 @@ ZoolMainWindow{
     visibility: Qt.platform.os==='android'?Window.FullScreen:Window.Maximized
     width: Screen.width
     height: Screen.height
-    color: apps.enableBackgroundColor?apps.backgroundColor:'black'
+    color: 'black' //Zool v6: tema oscuro fijo
     title: 'Zool '+version
     property bool dev: Qt.application.arguments.indexOf('-dev')>=0
     //property var qmlListErrors: qmlErrorLogger.messages
@@ -645,10 +645,6 @@ ZoolMainWindow{
             ZoolEvolutionView{id: zev; z: 5000} //Runik/TV: por encima de todo (grilla de aspectos z 1000)
             ZoolIntSplash{id: zis}
         }
-        Comps.XSelectColor{
-            id: xSelectColor
-            c: 'backgroundColor'
-        }
         ZoolLogView{
             id: log;
             width: xLatIzq.width
@@ -735,6 +731,53 @@ ZoolMainWindow{
         anchors.centerIn: parent
         visible: apps.dev
     }
+    //-->Captura de pantalla (Ctrl+C) y diálogos
+    //Recorte para capturar solo el área del mapa (xMed): queda detrás de todo (z negativo).
+    //Se carga la captura de toda la ventana y se recorta con clip al tamaño de xMed.
+    Item{
+        id: recorteCaptura
+        width: 10
+        height: 10
+        clip: true
+        z: -100000
+        property string ruta: ''
+        property bool pendiente: false
+        Image{
+            id: imgRecorteCaptura
+            cache: false
+            smooth: true
+            onStatusChanged: {
+                if(status===Image.Ready && recorteCaptura.pendiente){
+                    recorteCaptura.pendiente=false
+                    tRecorteCaptura.restart()
+                }
+                if(status===Image.Error && recorteCaptura.pendiente){
+                    recorteCaptura.pendiente=false
+                    zpn.logTemp('No se pudo recortar la captura.', 6000)
+                }
+            }
+        }
+        Timer{
+            id: tRecorteCaptura
+            interval: 100
+            onTriggered: {
+                let dpr=Screen.devicePixelRatio>0?Screen.devicePixelRatio:1
+                recorteCaptura.grabToImage(function(res){
+                    app.guardarYCompartirCaptura(res, recorteCaptura.ruta)
+                }, Qt.size(Math.round(recorteCaptura.width*dpr), Math.round(recorteCaptura.height*dpr)))
+            }
+        }
+    }
+    Timer{
+        id: tCaptura
+        interval: 350 //espera a que se cierre el diálogo antes de capturar
+        property int modo: 0
+        onTriggered: app.capturar(modo)
+    }
+    property var uGrabCaptura
+    ZoolDialogo{id: zoolDialogo}
+    //<--Captura de pantalla (Ctrl+C) y diálogos
+
     //    Timer{
     //        id: tLoadModules
     //        running: false
@@ -896,6 +939,71 @@ ZoolMainWindow{
     function isCiActive(){
         return app.ci && app.ci.objectName.indexOf('mm_ModulesLoader')<0 && app.j.qmltypeof(app.ci)!=='ModulesLoader' && app.ci.objectName!=='xApp'
     }
+
+    //-->Diálogos, captura y salida
+    function hayDialogo(){
+        return zoolDialogo.visible
+    }
+    function confirmarSalir(){
+        zoolDialogo.abrir('¿Cerrar Zool?', ['No', 'Sí, cerrar'], 0, function(i){
+            if(i===1)Qt.quit()
+        }, null)
+    }
+    function pedirCaptura(){
+        zoolDialogo.abrir('¿Qué querés capturar?', ['Toda la ventana', 'Solo el mapa'], 0, function(i){
+            tCaptura.modo=i
+            tCaptura.restart()
+        }, null)
+    }
+    function dosDigitos(n){
+        return n<10?'0'+n:''+n
+    }
+    function capturar(modo){
+        let carpeta=u.zoolFolder()+'/capturas'
+        if(!u.folderExist(carpeta))u.mkdir(carpeta)
+        let d=new Date()
+        let nom='zool_'+d.getFullYear()+dosDigitos(d.getMonth()+1)+dosDigitos(d.getDate())
+        nom+='_'+dosDigitos(d.getHours())+dosDigitos(d.getMinutes())+dosDigitos(d.getSeconds())
+        nom+=(modo===1?'_mapa':'_ventana')+'.png'
+        let ruta=carpeta+'/'+nom
+        let dpr=Screen.devicePixelRatio>0?Screen.devicePixelRatio:1
+        let ci=app.contentItem
+        let ok=ci.grabToImage(function(res){
+            if(modo!==1){
+                app.guardarYCompartirCaptura(res, ruta)
+                return
+            }
+            //Solo el mapa: se recorta el área de xMed
+            app.uGrabCaptura=res
+            let p=xMed.mapToItem(ci, 0, 0)
+            recorteCaptura.width=xMed.width
+            recorteCaptura.height=xMed.height
+            imgRecorteCaptura.width=ci.width
+            imgRecorteCaptura.height=ci.height
+            imgRecorteCaptura.x=0-p.x
+            imgRecorteCaptura.y=0-p.y
+            recorteCaptura.ruta=ruta
+            recorteCaptura.pendiente=true
+            imgRecorteCaptura.source=''
+            imgRecorteCaptura.source=res.url
+        }, Qt.size(Math.round(ci.width*dpr), Math.round(ci.height*dpr)))
+        if(!ok)zpn.logTemp('No se pudo capturar la pantalla.', 6000)
+    }
+    function guardarYCompartirCaptura(res, ruta){
+        if(!res || !res.saveToFile(ruta)){
+            zpn.logTemp('No se pudo guardar la captura en '+ruta, 8000)
+            return
+        }
+        //Runik: AndroidShare.compartirArchivo abre el menú Compartir de Android
+        if(typeof AndroidShare!=='undefined' && AndroidShare && typeof AndroidShare.compartirArchivo==='function'){
+            if(!AndroidShare.compartirArchivo(ruta, 'image/png', 'Compartir captura de Zool')){
+                zpn.logTemp('Captura guardada en '+ruta+'\nNo se pudo abrir el menú para compartir.', 8000)
+            }
+        }else{
+            zpn.logTemp('Captura guardada en '+ruta+'\nPara compartirla desde acá hace falta actualizar Runik.', 8000)
+        }
+    }
+    //<--Diálogos, captura y salida
 
 }
 
